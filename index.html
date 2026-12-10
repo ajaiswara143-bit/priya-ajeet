@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Admission Form | छात्र प्रवेश फॉर्म</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: 14px 14px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-top: none;
+      padding: 22px;
+    }
+
+    .card:last-of-type {
+      border-radius: 0 0 14px 14px;
+    }
+
+    .section {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    input[readonly] {
+      background: #e2e8f0;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .photo-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .photo-preview {
+      width: 84px;
+      height: 100px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      object-fit: cover;
+      background: #fff;
+      display: none;
+    }
+
+    .declaration-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .declaration-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Preview Mode */
+    #previewView, #successView, #adminView {
+      display: none;
+    }
+
+    .preview-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .preview-photo {
+      width: 90px;
+      height: 108px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+    }
+
+    .preview-table th, .preview-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .preview-table th {
+      background: #f1f5f9;
+      width: 34%;
+      color: var(--primary-dark);
+    }
+
+    .preview-sec-heading {
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin: 14px 0 8px;
+      font-size: 0.95rem;
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 30px 16px;
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: var(--success);
+      font-size: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 12px;
+    }
+
+    table.admin-table th, table.admin-table td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+    }
+
+    table.admin-table th {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .card { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header no-print">
+      <div>
+        <h1>Student Admission Portal | छात्र प्रवेश फॉर्म</h1>
+        <p>ऑनलाइन प्रवेश आवेदन पत्र — सभी आवश्यक विवरण सही-सही भरें</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleLanguage()">🌐 English / हिंदी</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openAdmin()">🔐 Admin</button>
+      </div>
+    </div>
+
+    <!-- MAIN FORM VIEW -->
+    <div class="card" id="formView">
+      <form id="admissionForm" novalidate>
+        <!-- 1. विद्यार्थी की व्यक्तिगत जानकारी -->
+        <div class="section">
+          <div class="section-title" data-i18n="sec1">1. विद्यार्थी की व्यक्तिगत जानकारी (Student Personal Details)</div>
+          <div class="grid">
+            <div class="form-group">
+              <label data-i18n="fullName">विद्यार्थी का पूरा नाम (Full Name) <span class="req">*</span></label>
+              <input type="text" id="studentName" required placeholder="उदा. राहुल शर्मा / Rahul Sharma" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="dob">जन्म तिथि (Date of Birth) <span class="req">*</span></label>
+              <input type="date" id="dob" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="gender">लिंग (Gender) <span class="req">*</span></label>
+              <select id="gender" required>
+                <option value="">-- चुनें / Select --</option>
+                <option value="Male / पुरुष">Male / पुरुष</option>
+                <option value="Female / महिला">Female / महिला</option>
+                <option value="Other / अन्य">Other / अन्य</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="category">श्रेणी (Category) <span class="req">*</span></label>
+              <select id="category" required>
+                <option value="">-- चुनें / Select --</option>
+                <option value="General / सामान्य">General / सामान्य</option>
+                <option value="OBC / अन्य पिछड़ा वर्ग">OBC / अन्य पिछड़ा वर्ग</option>
+                <option value="SC / अनुसूचित जाति">SC / अनुसूचित जाति</option>
+                <option value="ST / अनुसूचित जनजाति">ST / अनुसूचित जनजाति</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="mobile">मोबाइल नंबर (Mobile Number) <span class="req">*</span></label>
+              <input type="tel" id="mobile" maxlength="10" pattern="[0-9]{10}" required placeholder="10 अंकों का मोबाइल नंबर" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="email">ईमेल आईडी (Email ID)</label>
+              <input type="email" id="email" placeholder="example@mail.com" />
+            </div>
+            <div class="form-group full">
+              <label data-i18n="photo">विद्यार्थी की फोटो (Student Photo)</label>
+              <div class="photo-box">
+                <input type="file" id="photoInput" accept="image/*" style="max-width: 280px;" />
+                <img id="photoPreview" class="photo-preview" alt="Photo Preview" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. माता-पिता की जानकारी -->
+        <div class="section">
+          <div class="section-title" data-i18n="sec2">2. माता-पिता की जानकारी (Parents Details)</div>
+          <div class="grid">
+            <div class="form-group">
+              <label data-i18n="fatherName">पिता का नाम (Father's Name) <span class="req">*</span></label>
+              <input type="text" id="fatherName" required placeholder="पिता का पूरा नाम" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="fatherOcc">पिता का व्यवसाय (Father's Occupation)</label>
+              <input type="text" id="fatherOcc" placeholder="उदा. किसान / व्यवसाय / सेवा" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="motherName">माता का नाम (Mother's Name) <span class="req">*</span></label>
+              <input type="text" id="motherName" required placeholder="माता का पूरा नाम" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="parentMobile">अभिभावक मोबाइल नंबर (Parent Mobile) <span class="req">*</span></label>
+              <input type="tel" id="parentMobile" maxlength="10" pattern="[0-9]{10}" required placeholder="10 अंकों का नंबर" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. कोर्स और विषय -->
+        <div class="section">
+          <div class="section-title" data-i18n="sec3">3. कोर्स और विषय (Course & Subjects)</div>
+          <div class="grid">
+            <div class="form-group">
+              <label data-i18n="course">कोर्स / कक्षा (Course / Class) <span class="req">*</span></label>
+              <select id="course" required>
+                <option value="">-- चुनें / Select --</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+                <option value="Class 11">Class 11</option>
+                <option value="Class 12">Class 12</option>
+                <option value="B.A.">B.A.</option>
+                <option value="B.Sc.">B.Sc.</option>
+                <option value="B.Com.">B.Com.</option>
+                <option value="BCA">BCA</option>
+                <option value="Diploma / Computer Course">Diploma / Computer Course</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="stream">स्ट्रीम / माध्यम (Stream / Medium)</label>
+              <select id="stream">
+                <option value="">-- चुनें / Select --</option>
+                <option value="Hindi Medium">Hindi Medium</option>
+                <option value="English Medium">English Medium</option>
+                <option value="Science (PCM/PCB)">Science (PCM/PCB)</option>
+                <option value="Arts / Humanities">Arts / Humanities</option>
+                <option value="Commerce">Commerce</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label data-i18n="subjects">चयनित विषय (Selected Subjects) <span class="req">*</span></label>
+              <input type="text" id="subjects" required placeholder="उदा. Hindi, English, Physics, Chemistry, Mathematics" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. पता -->
+        <div class="section">
+          <div class="section-title" data-i18n="sec4">4. पता (Address)</div>
+          <div class="grid">
+            <div class="form-group full">
+              <label data-i18n="address">पूरा पता - ग्राम/मोहल्ला, पोस्ट (Address - Village/Locality, Post) <span class="req">*</span></label>
+              <textarea id="address" rows="2" required placeholder="ग्राम / मोहल्ला, पोस्ट ऑफिस, थाना..."></textarea>
+            </div>
+            <div class="form-group">
+              <label data-i18n="district">जिला (District) <span class="req">*</span></label>
+              <input type="text" id="district" required placeholder="जिला का नाम" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="state">राज्य (State) <span class="req">*</span></label>
+              <input type="text" id="state" value="Uttar Pradesh" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="pincode">पिनकोड (Pin Code) <span class="req">*</span></label>
+              <input type="text" id="pincode" maxlength="6" pattern="[0-9]{6}" required placeholder="6 अंकों का पिनकोड" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. नए प्रवेश की जानकारी -->
+        <div class="section">
+          <div class="section-title" data-i18n="sec5">5. नए प्रवेश की जानकारी (New Admission & Previous Qualification)</div>
+          <div class="grid">
+            <div class="form-group">
+              <label data-i18n="session">सत्र (Academic Session) <span class="req">*</span></label>
+              <input type="text" id="session" value="2026-27" required />
+            </div>
+            <div class="form-group">
+              <label data-i18n="admissionType">प्रवेश का प्रकार (Admission Type)</label>
+              <select id="admissionType">
+                <option value="New Admission / नया प्रवेश">New Admission / नया प्रवेश</option>
+                <option value="Transfer / स्थानांतरण">Transfer / स्थानांतरण</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label data-i18n="prevSchool">Previous School / College / पिछला स्कूल या कॉलेज <span class="req">*</span></label>
+              <input type="text" id="prevSchool" required placeholder="पिछले स्कूल या कॉलेज का नाम" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="board">Board / University / बोर्ड या विश्वविद्यालय <span class="req">*</span></label>
+              <input type="text" id="board" required placeholder="उदा. UP Board, CBSE, State University" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="passingYear">Passing Year / उत्तीर्ण वर्ष <span class="req">*</span></label>
+              <input type="number" id="passingYear" min="1990" max="2030" required placeholder="उदा. 2026" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="rollNo">Roll Number / अनुक्रमांक <span class="req">*</span></label>
+              <input type="text" id="rollNo" required placeholder="पिछला रोल नंबर" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="obtainedMarks">Obtained Marks / प्राप्त अंक <span class="req">*</span></label>
+              <input type="number" id="obtainedMarks" step="any" min="0" required placeholder="प्राप्त अंक" oninput="calcPercentage()" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="totalMarks">Total Marks / कुल अंक <span class="req">*</span></label>
+              <input type="number" id="totalMarks" step="any" min="1" required placeholder="कुल अंक" oninput="calcPercentage()" />
+            </div>
+            <div class="form-group">
+              <label data-i18n="percentage">Percentage / प्रतिशत (%)</label>
+              <input type="text" id="percentage" readonly placeholder="0.00%" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Declaration / घोषणा -->
+        <div class="section">
+          <div class="section-title" data-i18n="sec6">6. Declaration / घोषणा</div>
+          <div class="declaration-box">
+            <input type="checkbox" id="declaration" required />
+            <label for="declaration" style="font-weight: 500; cursor: pointer;">
+              मैं घोषणा करता/करती हूँ कि इस प्रवेश फॉर्म में दी गई सभी जानकारी मेरी जानकारी के अनुसार पूर्णतः सत्य और सही है। यदि कोई जानकारी असत्य पाई जाती है, तो मेरा प्रवेश निरस्त करने का अधिकार संस्थान के पास सुरक्षित रहेगा।
+              <br><span style="color: var(--muted); font-size: 0.85rem;">(I hereby declare that all the information furnished in this admission form is true and correct to the best of my knowledge.)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="error-msg" id="formError">कृपया सभी अनिवार्य (*) फ़ील्ड भरें और घोषणा बॉक्स पर टिक करें।</div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" onclick="resetForm()">🔄 Reset</button>
+          <button type="button" class="btn btn-primary" onclick="showPreview()">👁️ Preview & Edit</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- PREVIEW & EDIT VIEW -->
+    <div class="card" id="previewView">
+      <div class="preview-card" id="printableArea">
+        <div class="preview-header">
+          <div>
+            <h2>प्रवेश फॉर्म पूर्वावलोकन (Admission Form Preview)</h2>
+            <p style="color: var(--muted); font-size: 0.9rem;">कृपया अंतिम रूप से सबमिट करने से पहले सभी विवरण जांच लें।</p>
+          </div>
+          <img id="prevPhoto" class="preview-photo" style="display:none;" alt="Student Photo" />
+        </div>
+
+        <div class="preview-sec-heading">1. विद्यार्थी की व्यक्तिगत जानकारी</div>
+        <table class="preview-table" id="prevSec1"></table>
+
+        <div class="preview-sec-heading">2. माता-पिता की जानकारी</div>
+        <table class="preview-table" id="prevSec2"></table>
+
+        <div class="preview-sec-heading">3. कोर्स और विषय</div>
+        <table class="preview-table" id="prevSec3"></table>
+
+        <div class="preview-sec-heading">4. पता</div>
+        <table class="preview-table" id="prevSec4"></table>
+
+        <div class="preview-sec-heading">5. नए प्रवेश की जानकारी</div>
+        <table class="preview-table" id="prevSec5"></table>
+
+        <div class="preview-sec-heading">6. Declaration / घोषणा</div>
+        <p id="prevDeclaration" style="font-size: 0.92rem; padding: 6px 4px;"></p>
+      </div>
+
+      <div class="form-actions no-print">
+        <button type="button" class="btn btn-outline" onclick="backToEdit()">✏️ Edit Form / सुधार करें</button>
+        <button type="button" class="btn btn-success" onclick="submitForm()">✅ Submit / फॉर्म जमा करें</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS VIEW -->
+    <div class="card" id="successView">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h2>आवेदन सफलतापूर्वक जमा हो गया!</h2>
+        <p style="color: var(--muted); margin: 8px 0 18px;">आपका प्रवेश आवेदन दर्ज कर लिया गया है। संदर्भ संख्या नीचे दी गई है:</p>
+        <p style="font-size: 1.15rem; font-weight: 700; color: var(--primary); margin-bottom: 20px;">
+          Application ID: <span id="appIdDisplay"></span>
+        </p>
+        <div class="form-actions" style="justify-content: center;">
+          <button type="button" class="btn btn-accent" onclick="shareOnWhatsApp()">📲 WhatsApp Receipt</button>
+          <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button type="button" class="btn btn-primary" onclick="newAdmission()">➕ नया फॉर्म भरें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div class="card no-print" id="adminView">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h2>Submitted Applications (Admin)</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-success btn-sm" onclick="exportCSV()">⬇️ Export CSV</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeAdmin()">← Back to Form</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>App ID</th>
+              <th>Name</th>
+              <th>Course</th>
+              <th>Mobile</th>
+              <th>%</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let photoDataUrl = "";
+    let lastSubmittedRecord = null;
+    let isEnglish = false;
+
+    const i18nMap = {
+      sec1: ["1. विद्यार्थी की व्यक्तिगत जानकारी (Student Personal Details)", "1. Student Personal Details (विद्यार्थी की व्यक्तिगत जानकारी)"],
+      fullName: ["विद्यार्थी का पूरा नाम (Full Name)", "Student Full Name (विद्यार्थी का पूरा नाम)"],
+      dob: ["जन्म तिथि (Date of Birth)", "Date of Birth (जन्म तिथि)"],
+      gender: ["लिंग (Gender)", "Gender (लिंग)"],
+      category: ["श्रेणी (Category)", "Category (श्रेणी)"],
+      mobile: ["मोबाइल नंबर (Mobile Number)", "Mobile Number (मोबाइल नंबर)"],
+      email: ["ईमेल आईडी (Email ID)", "Email ID (ईमेल आईडी)"],
+      photo: ["विद्यार्थी की फोटो (Student Photo)", "Student Photo (विद्यार्थी की फोटो)"],
+      sec2: ["2. माता-पिता की जानकारी (Parents Details)", "2. Parents Details (माता-पिता की जानकारी)"],
+      fatherName: ["पिता का नाम (Father's Name)", "Father's Name (पिता का नाम)"],
+      fatherOcc: ["पिता का व्यवसाय (Father's Occupation)", "Father's Occupation (पिता का व्यवसाय)"],
+      motherName: ["माता का नाम (Mother's Name)", "Mother's Name (माता का नाम)"],
+      parentMobile: ["अभिभावक मोबाइल नंबर (Parent Mobile)", "Parent Mobile (अभिभावक मोबाइल नंबर)"],
+      sec3: ["3. कोर्स और विषय (Course & Subjects)", "3. Course & Subjects (कोर्स और विषय)"],
+      course: ["कोर्स / कक्षा (Course / Class)", "Course / Class (कोर्स / कक्षा)"],
+      stream: ["स्ट्रीम / माध्यम (Stream / Medium)", "Stream / Medium (स्ट्रीम / माध्यम)"],
+      subjects: ["चयनित विषय (Selected Subjects)", "Selected Subjects (चयनित विषय)"],
+      sec4: ["4. पता (Address)", "4. Address (पता)"],
+      address: ["पूरा पता - ग्राम/मोहल्ला, पोस्ट (Address - Village/Locality, Post)", "Full Address - Village/Locality, Post (पूरा पता)"],
+      district: ["जिला (District)", "District (जिला)"],
+      state: ["राज्य (State)", "State (राज्य)"],
+      pincode: ["पिनकोड (Pin Code)", "Pin Code (पिनकोड)"],
+      sec5: ["5. नए प्रवेश की जानकारी (New Admission & Previous Qualification)", "5. New Admission & Previous Qualification (नए प्रवेश की जानकारी)"],
+      session: ["सत्र (Academic Session)", "Academic Session (सत्र)"],
+      admissionType: ["प्रवेश का प्रकार (Admission Type)", "Admission Type (प्रवेश का प्रकार)"],
+      prevSchool: ["Previous School / College / पिछला स्कूल या कॉलेज", "Previous School / College (पिछला स्कूल या कॉलेज)"],
+      board: ["Board / University / बोर्ड या विश्वविद्यालय", "Board / University (बोर्ड या विश्वविद्यालय)"],
+      passingYear: ["Passing Year / उत्तीर्ण वर्ष", "Passing Year (उत्तीर्ण वर्ष)"],
+      rollNo: ["Roll Number / अनुक्रमांक", "Roll Number (अनुक्रमांक)"],
+      obtainedMarks: ["Obtained Marks / प्राप्त अंक", "Obtained Marks (प्राप्त अंक)"],
+      totalMarks: ["Total Marks / कुल अंक", "Total Marks (कुल अंक)"],
+      percentage: ["Percentage / प्रतिशत (%)", "Percentage (%) (प्रतिशत)"],
+      sec6: ["6. Declaration / घोषणा", "6. Declaration (घोषणा)"]
+    };
+
+    function toggleLanguage() {
+      isEnglish = !isEnglish;
+      const idx = isEnglish ? 1 : 0;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (!i18nMap[key]) return;
+        const reqSpan = el.querySelector(".req");
+        el.textContent = i18nMap[key][idx];
+        if (reqSpan) {
+          el.appendChild(document.createTextNode(" "));
+          el.appendChild(reqSpan);
+        }
+      });
+    }
+
+    document.getElementById("photoInput").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        photoDataUrl = ev.target.result;
+        const img = document.getElementById("photoPreview");
+        img.src = photoDataUrl;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function calcPercentage() {
+      const obt = parseFloat(document.getElementById("obtainedMarks").value);
+      const tot = parseFloat(document.getElementById("totalMarks").value);
+      const pctInput = document.getElementById("percentage");
+      if (!isNaN(obt) && !isNaN(tot) && tot > 0 && obt >= 0 && obt <= tot) {
+        pctInput.value = ((obt / tot) * 100).toFixed(2) + "%";
+      } else {
+        pctInput.value = "";
+      }
+    }
+
+    function getFormData() {
+      return {
+        studentName: document.getElementById("studentName").value.trim(),
+        dob: document.getElementById("dob").value,
+        gender: document.getElementById("gender").value,
+        category: document.getElementById("category").value,
+        mobile: document.getElementById("mobile").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        fatherName: document.getElementById("fatherName").value.trim(),
+        fatherOcc: document.getElementById("fatherOcc").value.trim(),
+        motherName: document.getElementById("motherName").value.trim(),
+        parentMobile: document.getElementById("parentMobile").value.trim(),
+        course: document.getElementById("course").value,
+        stream: document.getElementById("stream").value,
+        subjects: document.getElementById("subjects").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        district: document.getElementById("district").value.trim(),
+        state: document.getElementById("state").value.trim(),
+        pincode: document.getElementById("pincode").value.trim(),
+        session: document.getElementById("session").value.trim(),
+        admissionType: document.getElementById("admissionType").value,
+        prevSchool: document.getElementById("prevSchool").value.trim(),
+        board: document.getElementById("board").value.trim(),
+        passingYear: document.getElementById("passingYear").value.trim(),
+        rollNo: document.getElementById("rollNo").value.trim(),
+        obtainedMarks: document.getElementById("obtainedMarks").value.trim(),
+        totalMarks: document.getElementById("totalMarks").value.trim(),
+        percentage: document.getElementById("percentage").value.trim(),
+        declaration: document.getElementById("declaration").checked,
+        photo: photoDataUrl
+      };
+    }
+
+    function fillTable(tableId, rows) {
+      const tbody = document.getElementById(tableId);
+      tbody.innerHTML = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v || "-"}</td></tr>`).join("");
+    }
+
+    function showPreview() {
+      const form = document.getElementById("admissionForm");
+      const errEl = document.getElementById("formError");
+      if (!form.checkValidity()) {
+        errEl.style.display = "block";
+        form.reportValidity();
+        return;
+      }
+      errEl.style.display = "none";
+      const d = getFormData();
+
+      fillTable("prevSec1", [
+        ["विद्यार्थी का पूरा नाम (Full Name)", d.studentName],
+        ["जन्म तिथि (DOB)", d.dob],
+        ["लिंग (Gender)", d.gender],
+        ["श्रेणी (Category)", d.category],
+        ["मोबाइल नंबर (Mobile)", d.mobile],
+        ["ईमेल आईडी (Email)", d.email]
+      ]);
+
+      fillTable("prevSec2", [
+        ["पिता का नाम (Father's Name)", d.fatherName],
+        ["पिता का व्यवसाय (Occupation)", d.fatherOcc],
+        ["माता का नाम (Mother's Name)", d.motherName],
+        ["अभिभावक मोबाइल (Parent Mobile)", d.parentMobile]
+      ]);
+
+      fillTable("prevSec3", [
+        ["कोर्स / कक्षा (Course)", d.course],
+        ["स्ट्रीम / माध्यम (Stream)", d.stream],
+        ["चयनित विषय (Subjects)", d.subjects]
+      ]);
+
+      fillTable("prevSec4", [
+        ["पूरा पता (Address)", d.address],
+        ["जिला (District)", d.district],
+        ["राज्य (State)", d.state],
+        ["पिनकोड (Pin Code)", d.pincode]
+      ]);
+
+      fillTable("prevSec5", [
+        ["सत्र (Session)", d.session],
+        ["प्रवेश का प्रकार (Admission Type)", d.admissionType],
+        ["पिछला स्कूल या कॉलेज (Previous School/College)", d.prevSchool],
+        ["बोर्ड या विश्वविद्यालय (Board/University)", d.board],
+        ["उत्तीर्ण वर्ष (Passing Year)", d.passingYear],
+        ["अनुक्रमांक (Roll Number)", d.rollNo],
+        ["प्राप्त अंक (Obtained Marks)", d.obtainedMarks],
+        ["कुल अंक (Total Marks)", d.totalMarks],
+        ["प्रतिशत (Percentage)", d.percentage]
+      ]);
+
+      document.getElementById("prevDeclaration").textContent = d.declaration
+        ? "✓ स्वीकृत (Accepted): विद्यार्थी द्वारा दी गई सभी जानकारी सही होने की घोषणा की गई है।"
+        : "✗ अस्वीकृत";
+
+      const prevPhoto = document.getElementById("prevPhoto");
+      if (d.photo) {
+        prevPhoto.src = d.photo;
+        prevPhoto.style.display = "block";
+      } else {
+        prevPhoto.style.display = "none";
+      }
+
+      document.getElementById("formView").style.display = "none";
+      document.getElementById("previewView").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToEdit() {
+      document.getElementById("previewView").style.display = "none";
+      document.getElementById("formView").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function submitForm() {
+      const d = getFormData();
+      const appId = "ADM-" + Date.now().toString().slice(-6);
+      const record = {
+        appId,
+        submittedAt: new Date().toLocaleString("en-IN"),
+        studentName: d.studentName,
+        dob: d.dob,
+        gender: d.gender,
+        category: d.category,
+        mobile: d.mobile,
+        email: d.email,
+        fatherName: d.fatherName,
+        fatherOcc: d.fatherOcc,
+        motherName: d.motherName,
+        parentMobile: d.parentMobile,
+        course: d.course,
+        stream: d.stream,
+        subjects: d.subjects,
+        address: d.address,
+        district: d.district,
+        state: d.state,
+        pincode: d.pincode,
+        session: d.session,
+        admissionType: d.admissionType,
+        prevSchool: d.prevSchool,
+        board: d.board,
+        passingYear: d.passingYear,
+        rollNo: d.rollNo,
+        obtainedMarks: d.obtainedMarks,
+        totalMarks: d.totalMarks,
+        percentage: d.percentage
+      };
+
+      const existing = JSON.parse(localStorage.getItem("admissions_v1") || "[]");
+      existing.unshift(record);
+      localStorage.setItem("admissions_v1", JSON.stringify(existing));
+      lastSubmittedRecord = record;
+
+      document.getElementById("appIdDisplay").textContent = appId;
+      document.getElementById("previewView").style.display = "none";
+      document.getElementById("successView").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function shareOnWhatsApp() {
+      if (!lastSubmittedRecord) return;
+      const r = lastSubmittedRecord;
+      const msg = `नमस्ते *${r.studentName}*, आपका प्रवेश आवेदन सफलतापूर्वक दर्ज हो गया है।%0A*Application ID:* ${r.appId}%0A*Course:* ${r.course}%0A*Session:* ${r.session}%0A*Percentage:* ${r.percentage || "-"}`;
+      window.open(`https://wa.me/91${r.mobile}?text=${msg}`, "_blank");
+    }
+
+    function resetForm() {
+      document.getElementById("admissionForm").reset();
+      document.getElementById("percentage").value = "";
+      document.getElementById("photoPreview").style.display = "none";
+      document.getElementById("formError").style.display = "none";
+      photoDataUrl = "";
+    }
+
+    function newAdmission() {
+      resetForm();
+      document.getElementById("successView").style.display = "none";
+      document.getElementById("formView").style.display = "block";
+    }
+
+    function openAdmin() {
+      const pass = prompt("Admin Password darj karein:");
+      if (pass === null) return;
+      if (pass !== "admin123") {
+        alert("Galat password!");
+        return;
+      }
+      renderAdminTable();
+      document.getElementById("formView").style.display = "none";
+      document.getElementById("previewView").style.display = "none";
+      document.getElementById("successView").style.display = "none";
+      document.getElementById("adminView").style.display = "block";
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminView").style.display = "none";
+      document.getElementById("formView").style.display = "block";
+    }
+
+    function renderAdminTable() {
+      const list = JSON.parse(localStorage.getItem("admissions_v1") || "[]");
+      const tbody = document.getElementById("adminTableBody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">Abhi koi application nahi hai.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((item, idx) => `
+        <tr>
+          <td>${item.appId}</td>
+          <td>${item.studentName}</td>
+          <td>${item.course}</td>
+          <td>${item.mobile}</td>
+          <td>${item.percentage || "-"}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteRecord(${idx})">Delete</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function deleteRecord(idx) {
+      const list = JSON.parse(localStorage.getItem("admissions_v1") || "[]");
+      list.splice(idx, 1);
+      localStorage.setItem("admissions_v1", JSON.stringify(list));
+      renderAdminTable();
+    }
+
+    function exportCSV() {
+      const list = JSON.parse(localStorage.getItem("admissions_v1") || "[]");
+      if (!list.length) {
+        alert("Export karne ke liye koi data nahi hai.");
+        return;
+      }
+      const headers = Object.keys(list[0]);
+      const csvRows = [
+        headers.join(","),
+        ...list.map(row => headers.map(h => `"${String(row[h] || "").replace(/"/g, '""')}"`).join(","))
+      ];
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "admissions_data.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
