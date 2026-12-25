@@ -1,3 +1,4 @@
+Zaroor Priya! Neeche poora index.html copy-paste ke liye ready hai — isme auto-fill English Declaration, Print Header edit options, aur print/PDF mein har field ke liye alag-alag boxes shamil hain:
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -156,22 +157,83 @@
       padding: 14px; z-index: 999; overflow-y: auto;
     }
     .modal {
-      background: #fff; border-radius: 10px; max-width: 920px; width: 100%;
+      background: #fff; border-radius: 10px; max-width: 960px; width: 100%;
       max-height: 92vh; overflow-y: auto; padding: 20px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.25);
     }
 
-    /* Separate tables & single A4 page print layout */
+    /* Separate boxes & single A4 page print layout */
     .print-sheet { border: 1.5px solid #0f172a; padding: 10px 12px; background: #fff; }
     .print-header { text-align: center; border-bottom: 1.5px solid #0f172a; padding-bottom: 5px; margin-bottom: 6px; }
     .print-header h2 { margin: 0; color: var(--primary); font-size: 1.04rem; }
-    .print-sec-title { font-size: 0.76rem; font-weight: 700; color: var(--primary); background: #eff6ff; border: 1px solid #94a3b8; border-bottom: none; padding: 2px 6px; margin-top: 5px; }
-    .print-table { width: 100%; border-collapse: collapse; margin-bottom: 5px; font-size: 0.73rem; }
+    .print-sec-title { font-size: 0.74rem; font-weight: 700; color: var(--primary); background: #eff6ff; border: 1px solid #64748b; border-bottom: none; padding: 2px 6px; margin-top: 5px; }
+
+    .print-box-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      border: 1px solid #64748b;
+      padding: 4px;
+      margin-bottom: 5px;
+      background: #fff;
+    }
+    .print-field-box {
+      border: 1px solid #64748b;
+      border-radius: 3px;
+      padding: 3px 5px;
+      background: #f8fafc;
+      min-width: 0;
+    }
+    .print-field-box.span-2 { grid-column: span 2; }
+    .print-field-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #475569;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+    .print-field-val {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-top: 1.5px;
+      word-break: break-word;
+      line-height: 1.2;
+    }
+    .print-photo-layout {
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      gap: 6px;
+      align-items: stretch;
+      margin-bottom: 5px;
+    }
+    .print-media-box {
+      border: 1px solid #64748b;
+      border-radius: 3px;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      gap: 4px;
+    }
+    .print-media-slot {
+      width: 100%;
+      border: 1px solid #94a3b8;
+      background: #fff;
+      padding: 2px;
+      text-align: center;
+      border-radius: 2px;
+    }
+
+    .print-table { width: 100%; border-collapse: collapse; margin-bottom: 5px; font-size: 0.72rem; }
     .print-table th, .print-table td { border: 1px solid #64748b; padding: 2.5px 5px; line-height: 1.2; }
-    .print-table th { background: #f1f5f9; color: #0f172a; width: 19%; }
-    .print-decl-box { border: 1px solid #0f172a; padding: 6px 8px; margin-top: 5px; font-size: 0.75rem; line-height: 1.3; background: #fafafa; }
-    .print-sign-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; gap: 12px; }
-    .print-sign-slot { text-align: center; min-width: 160px; border-top: 1px solid #334155; padding-top: 3px; font-size: 0.72rem; }
+    .print-table th { background: #f1f5f9; color: #0f172a; }
+    .print-decl-box { border: 1px solid #0f172a; padding: 6px 8px; margin-top: 5px; font-size: 0.73rem; line-height: 1.32; background: #fafafa; }
+    .print-sign-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 9px; gap: 12px; }
+    .print-sign-slot { text-align: center; min-width: 165px; border-top: 1px solid #334155; padding-top: 3px; font-size: 0.71rem; }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
     .tab-btn { background: #e2e8f0; border: none; padding: 8px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; color: #334155; font-size: 0.85rem; }
@@ -212,16 +274,20 @@
         transform-origin: top left;
       }
       .print-header { padding-bottom: 2px !important; margin-bottom: 3px !important; }
-      .print-header h2 { font-size: 12.5px !important; }
-      .print-header div { font-size: 9.5px !important; }
-      .print-sec-title { font-size: 8.8px !important; padding: 1.5px 5px !important; margin-top: 3.5px !important; }
-      .print-table { margin-bottom: 3px !important; font-size: 8.6px !important; }
-      .print-table th, .print-table td { padding: 1.8px 4px !important; line-height: 1.12 !important; }
-      .print-photo { max-height: 54px !important; max-width: 62px !important; }
-      .print-sign-side { max-height: 22px !important; max-width: 66px !important; }
+      .print-header h2 { font-size: 12.2px !important; }
+      .print-header div { font-size: 9.2px !important; }
+      .print-sec-title { font-size: 8.5px !important; padding: 1.5px 5px !important; margin-top: 3px !important; }
+      .print-box-grid { gap: 3px !important; padding: 3px !important; margin-bottom: 3px !important; }
+      .print-field-box { padding: 2px 4px !important; }
+      .print-field-label { font-size: 7px !important; }
+      .print-field-val { font-size: 8.4px !important; }
+      .print-table { margin-bottom: 3px !important; font-size: 8.2px !important; }
+      .print-table th, .print-table td { padding: 1.6px 4px !important; line-height: 1.12 !important; }
+      .print-photo { max-height: 58px !important; max-width: 72px !important; }
+      .print-sign-side { max-height: 24px !important; max-width: 82px !important; }
       .print-sign-decl { max-height: 26px !important; max-width: 110px !important; }
-      .print-decl-box { padding: 4px 6px !important; margin-top: 3.5px !important; font-size: 8.7px !important; line-height: 1.22 !important; }
-      .print-sign-row { margin-top: 6px !important; }
+      .print-decl-box { padding: 4px 6px !important; margin-top: 3px !important; font-size: 8.3px !important; line-height: 1.2 !important; }
+      .print-sign-row { margin-top: 5px !important; }
       .no-print { display: none !important; }
     }
   </style>
@@ -306,7 +372,6 @@
           <div class="form-group"><label>First Name <span class="req">*</span></label><input type="text" id="firstName" required /></div>
           <div class="form-group"><label>Last Name</label><input type="text" id="lastName" /></div>
 
-          <!-- Separate DOB and Age boxes -->
           <div class="form-group"><label>Date of Birth (DOB) <span class="req">*</span></label><input type="date" id="dob" required onchange="calculateAge()" /></div>
           <div class="form-group"><label>Age (Separate Box)</label><input type="text" id="age" readonly placeholder="Auto Age" /></div>
 
@@ -315,7 +380,6 @@
             <select id="gender" required><option value="">-- Select --</option><option>Male</option><option>Female</option><option>Other</option></select>
           </div>
 
-          <!-- Separate Nationality and Religion boxes -->
           <div class="form-group">
             <label>Nationality <span class="req">*</span></label>
             <select id="nationality" required><option value="Indian" selected>Indian</option><option value="Other">Other</option></select>
@@ -534,20 +598,18 @@
       <button class="tab-btn" onclick="switchAdminTab('tabTrash', this)">
         Deleted / Wrong Forms <span class="badge-notif" id="trashCountBadge">0</span>
       </button>
-      <button class="tab-btn" onclick="switchAdminTab('tabPrintHeader', this)">Print Header Settings</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabPrintHeader', this)">Print Header Edit</button>
       <button class="tab-btn" onclick="switchAdminTab('tabScholarship', this)">Scholarship List (Caste-wise)</button>
       <button class="tab-btn" onclick="switchAdminTab('tabExam', this)">Examination Data</button>
       <button class="tab-btn" onclick="switchAdminTab('tabResult', this)">Result / Marksheet</button>
       <button class="tab-btn" onclick="switchAdminTab('tabCourses', this)">Course &amp; Stream Manager</button>
     </div>
 
-    <!-- Tab 1: OTP Notifications -->
     <div id="tabNotifications" class="card admin-tab">
       <h3>New Admission OTP Requests</h3>
       <div id="adminNotifContainer"></div>
     </div>
 
-    <!-- Tab 2: Students List -->
     <div id="tabStudents" class="card admin-tab hidden">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:12px;">
         <h3 style="margin:0;">Students List (Submit Date &amp; Time ke anusar)</h3>
@@ -567,7 +629,6 @@
       </div>
     </div>
 
-    <!-- Tab 3: Deleted / Wrong Forms + Recover by Application ID -->
     <div id="tabTrash" class="card admin-tab hidden">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px; margin-bottom:14px; background:#fef2f2; padding:12px; border-radius:8px; border:1px solid #fecaca;">
         <div>
@@ -593,10 +654,9 @@
       </div>
     </div>
 
-    <!-- Tab 4: Editable Print Header -->
     <div id="tabPrintHeader" class="card admin-tab hidden">
-      <h3>Print / PDF Header Settings</h3>
-      <div class="hint" style="margin-bottom:12px;">Yahan jo Title, Address aur Sub-heading likhenge, wahi Print/PDF Admission Form ke upar aayegi.</div>
+      <h3>Print / PDF Header Edit</h3>
+      <div class="hint" style="margin-bottom:12px;">Yahan jo Title, Address aur Sub-heading likhenge, wahi Portal Header aur Print/PDF Admission Form ke upar aayegi.</div>
       <div class="grid">
         <div class="form-group">
           <label>Center / Institute Title</label>
@@ -611,12 +671,12 @@
           <input type="text" id="cfgPrintSubTitle" />
         </div>
       </div>
-      <div style="margin-top:14px;">
+      <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-success" onclick="savePrintHeaderConfig()">Save Print Header</button>
+        <button type="button" class="btn btn-secondary" onclick="resetPrintHeaderConfig()">Reset Default</button>
       </div>
     </div>
 
-    <!-- Tab 5: Scholarship Caste-wise -->
     <div id="tabScholarship" class="card admin-tab hidden">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
         <h3 style="margin:0;">Scholarship Students List (Caste-wise)</h3>
@@ -627,7 +687,6 @@
       <div id="scholarshipCasteWiseContainer" style="margin-top:12px;"></div>
     </div>
 
-    <!-- Tab 6: Exam -->
     <div id="tabExam" class="card admin-tab hidden">
       <h3>Examination Data</h3>
       <div class="table-wrap">
@@ -638,7 +697,6 @@
       </div>
     </div>
 
-    <!-- Tab 7: Result -->
     <div id="tabResult" class="card admin-tab hidden">
       <h3>Result / Marksheet</h3>
       <div class="table-wrap">
@@ -649,7 +707,6 @@
       </div>
     </div>
 
-    <!-- Tab 8: Courses -->
     <div id="tabCourses" class="card admin-tab hidden">
       <h3>Course, Stream &amp; Subject Manager</h3>
       <div class="grid" style="background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:16px;">
@@ -675,6 +732,7 @@
     <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
       <strong style="color:var(--primary);">Admission Form Preview (Single A4 Page Print / PDF)</strong>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" style="color:var(--primary); border-color:var(--primary);" onclick="openQuickHeaderEdit()">Edit Print Header</button>
         <button type="button" class="btn btn-warning btn-sm" id="previewEditBtn" onclick="closePreviewModal()">Edit / Correction</button>
         <button type="button" class="btn btn-secondary btn-sm" onclick="printSingleA4()">Print / Save PDF (1 A4 Page)</button>
         <button type="button" class="btn btn-success btn-sm" id="finalSubmitBtn" onclick="finalSubmitForm()">Confirm &amp; Final Submit</button>
@@ -682,6 +740,32 @@
       </div>
     </div>
     <div id="printArea" class="print-sheet"></div>
+  </div>
+</div>
+
+<!-- ==================== QUICK HEADER EDIT MODAL ==================== -->
+<div class="modal-backdrop" id="headerEditModal">
+  <div class="modal" style="max-width:540px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="margin:0; color:var(--primary);">Edit Print Header</h3>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="closeQuickHeaderEdit()">Close</button>
+    </div>
+    <div class="form-group" style="margin-bottom:10px;">
+      <label>Center / Institute Title</label>
+      <input type="text" id="quickPrintTitle" />
+    </div>
+    <div class="form-group" style="margin-bottom:10px;">
+      <label>Center Address &amp; Contact Line</label>
+      <input type="text" id="quickPrintAddress" />
+    </div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label>Form Sub-Title</label>
+      <input type="text" id="quickPrintSubTitle" />
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-success" onclick="saveQuickHeaderEdit()">Apply &amp; Save Header</button>
+      <button type="button" class="btn btn-secondary" onclick="closeQuickHeaderEdit()">Cancel</button>
+    </div>
   </div>
 </div>
 
@@ -808,6 +892,7 @@
   let uploadedFiles = { photoData: '', signData: '' };
   let editingAppId = null;
   let pendingSubmissionData = null;
+  let activePrintRecord = null;
 
   const getConfig = () => ({ ...DEFAULT_CONFIG, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG)) || {}) });
   const saveConfig = c => localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(c));
@@ -839,7 +924,48 @@
     cfg.printSubTitle = document.getElementById('cfgPrintSubTitle').value.trim() || DEFAULT_CONFIG.printSubTitle;
     saveConfig(cfg);
     applyHeaderConfig();
+    if (activePrintRecord) {
+      document.getElementById('printArea').innerHTML = renderFullAdmissionFormSheet(activePrintRecord);
+    }
     alert('Print Header settings save ho gayi hain! Ab Print/PDF par yahi header aayega.');
+  }
+
+  function resetPrintHeaderConfig() {
+    const cfg = getConfig();
+    cfg.printTitle = DEFAULT_CONFIG.printTitle;
+    cfg.printAddress = DEFAULT_CONFIG.printAddress;
+    cfg.printSubTitle = DEFAULT_CONFIG.printSubTitle;
+    saveConfig(cfg);
+    applyHeaderConfig();
+    if (activePrintRecord) {
+      document.getElementById('printArea').innerHTML = renderFullAdmissionFormSheet(activePrintRecord);
+    }
+    alert('Default Print Header restore ho gaya.');
+  }
+
+  function openQuickHeaderEdit() {
+    const cfg = getConfig();
+    document.getElementById('quickPrintTitle').value = cfg.printTitle;
+    document.getElementById('quickPrintAddress').value = cfg.printAddress;
+    document.getElementById('quickPrintSubTitle').value = cfg.printSubTitle;
+    document.getElementById('headerEditModal').style.display = 'flex';
+  }
+
+  function closeQuickHeaderEdit() {
+    document.getElementById('headerEditModal').style.display = 'none';
+  }
+
+  function saveQuickHeaderEdit() {
+    const cfg = getConfig();
+    cfg.printTitle = document.getElementById('quickPrintTitle').value.trim() || DEFAULT_CONFIG.printTitle;
+    cfg.printAddress = document.getElementById('quickPrintAddress').value.trim() || DEFAULT_CONFIG.printAddress;
+    cfg.printSubTitle = document.getElementById('quickPrintSubTitle').value.trim() || DEFAULT_CONFIG.printSubTitle;
+    saveConfig(cfg);
+    applyHeaderConfig();
+    closeQuickHeaderEdit();
+    if (activePrintRecord) {
+      document.getElementById('printArea').innerHTML = renderFullAdmissionFormSheet(activePrintRecord);
+    }
   }
 
   function generateNextAppId() {
@@ -1116,9 +1242,13 @@
     const presAddr = `Village: ${presVillage}, Post: ${presPost}, Block/Tehsil: ${presBlock}, District: ${presDist}, State: ${presState} - ${presPin}`;
 
     const sameAddr = document.getElementById('sameAddressCheck').checked;
-    const permAddr = sameAddr
-      ? presAddr
-      : `Village: ${document.getElementById('permVillage').value.trim()}, Post: ${document.getElementById('permPost').value.trim()}, Block/Tehsil: ${document.getElementById('permBlock').value}, District: ${document.getElementById('permDist').value}, State: ${document.getElementById('permState').value} - ${document.getElementById('permPin').value.trim()}`;
+    const permVillage = sameAddr ? presVillage : document.getElementById('permVillage').value.trim();
+    const permPost = sameAddr ? presPost : document.getElementById('permPost').value.trim();
+    const permBlock = sameAddr ? presBlock : document.getElementById('permBlock').value;
+    const permDist = sameAddr ? presDist : document.getElementById('permDist').value;
+    const permState = sameAddr ? presState : document.getElementById('permState').value;
+    const permPin = sameAddr ? presPin : document.getElementById('permPin').value.trim();
+    const permAddr = `Village: ${permVillage}, Post: ${permPost}, Block/Tehsil: ${permBlock}, District: ${permDist}, State: ${permState} - ${permPin}`;
 
     const isHighSchool = document.getElementById('course').value === 'High School';
     const academics = isHighSchool ? [] : Array.from(document.querySelectorAll('#academicTbody tr')).map(tr => ({
@@ -1147,8 +1277,14 @@
       studentMobile: `+91 ${studentMobileRaw}`,
       parentsMobileRaw,
       parentsMobile: `+91 ${parentsMobileRaw}`,
+      fatherFirst: document.getElementById('fatherFirst').value.trim(),
+      fatherLast: document.getElementById('fatherLast').value.trim(),
       fatherName: `${document.getElementById('fatherFirst').value.trim()} ${document.getElementById('fatherLast').value.trim()}`.trim(),
+      motherFirst: document.getElementById('motherFirst').value.trim(),
+      motherLast: document.getElementById('motherLast').value.trim(),
       motherName: `${document.getElementById('motherFirst').value.trim()} ${document.getElementById('motherLast').value.trim()}`.trim(),
+      presVillage, presPost, presBlock, presDist, presState, presPin,
+      permVillage, permPost, permBlock, permDist, permState, permPin,
       presentAddress: presAddr, permanentAddress: permAddr, academics, files: { ...uploadedFiles },
       examData: { examRoll: '', examCenter: '', admitStatus: 'Not Issued' },
       resultData: { totalMarks: '', obtainedMarks: '', resultStatus: 'Awaited' },
@@ -1156,75 +1292,120 @@
     };
   }
 
+  function escHtml(val) {
+    return String(val ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function fieldBox(label, value, extraClass = '') {
+    return `<div class="print-field-box ${extraClass}"><div class="print-field-label">${escHtml(label)}</div><div class="print-field-val">${value || '-'}</div></div>`;
+  }
+
   function renderFullAdmissionFormSheet(data) {
     const cfg = getConfig();
-    const fullName = `${data.title} ${data.firstName} ${data.lastName}`.trim();
+    const fullName = `${data.title || ''} ${data.firstName || ''} ${data.lastName || ''}`.trim();
     const cc = data.countryCode || '+91';
     const sMob = data.studentMobileRaw || (data.studentMobile || '').replace(/^\+91\s*/, '');
     const pMob = data.parentsMobileRaw || (data.parentsMobile || '').replace(/^\+91\s*/, '');
 
     const acadTable = (data.academics && data.academics.length)
-      ? `<div class="print-sec-title">Previous Academic Qualifications</div>
+      ? `<div class="print-sec-title">5. Previous Academic Qualifications</div>
          <table class="print-table">
            <tr><th>Exam</th><th>School / College</th><th>Board / Univ</th><th>Year</th><th>Roll No</th><th>Max Marks</th><th>Obt. Marks</th><th>%</th></tr>
-           ${data.academics.map(a => `<tr><td>${a.course}</td><td>${a.school}</td><td>${a.board}</td><td>${a.year}</td><td>${a.roll}</td><td>${a.mm}</td><td>${a.obt}</td><td>${a.per}</td></tr>`).join('')}
+           ${data.academics.map(a => `<tr><td>${escHtml(a.course)}</td><td>${escHtml(a.school)}</td><td>${escHtml(a.board)}</td><td>${escHtml(a.year)}</td><td>${escHtml(a.roll)}</td><td>${escHtml(a.mm)}</td><td>${escHtml(a.obt)}</td><td>${escHtml(a.per)}</td></tr>`).join('')}
          </table>`
-      : `<div class="print-sec-title">Previous Academic Qualifications</div>
+      : `<div class="print-sec-title">5. Previous Academic Qualifications</div>
          <table class="print-table"><tr><td>Not Applicable (High School Admission)</td></tr></table>`;
 
-    const declarationEnglish = `I, <strong>${fullName}</strong>, Son/Daughter/Ward of <strong>${data.fatherName}</strong>, resident of <strong>${data.presentAddress}</strong>, hereby declare that all the information and particulars furnished above are true, correct, and complete to the best of my knowledge and belief. I understand that any false statement or suppressed fact may lead to cancellation of my admission.`;
+    const declarationEnglish = `I, <strong>${escHtml(fullName)}</strong>, Son/Daughter/Ward of <strong>${escHtml(data.fatherName)}</strong>, resident of <strong>${escHtml(data.presentAddress)}</strong>, applying for <strong>${escHtml(data.course)}</strong> (<strong>${escHtml(data.stream)}</strong>, Session <strong>${escHtml(data.session)}</strong>, Application ID: <strong>${escHtml(data.appId)}</strong>), hereby declare that all the information, academic records, and documents furnished above are true, correct, and complete to the best of my knowledge and belief. I understand that any false statement, forged document, or suppressed fact may result in the cancellation of my admission or disciplinary action as per rules.`;
 
     return `
       <div class="print-header">
-        <h2>${cfg.printTitle}</h2>
-        <div>${cfg.printAddress} | <strong>${cfg.printSubTitle}</strong></div>
-        <div>App ID: <strong>${data.appId}</strong> | Session: ${data.session} | Status: ${data.status} | Submitted: ${data.submittedAt}</div>
+        <h2>${escHtml(cfg.printTitle)}</h2>
+        <div>${escHtml(cfg.printAddress)} | <strong>${escHtml(cfg.printSubTitle)}</strong></div>
       </div>
 
-      <div class="print-sec-title">1. Course &amp; Subjects</div>
-      <table class="print-table">
-        <tr><th>Course</th><td>${data.course}</td><th>Stream / Branch</th><td>${data.stream}</td></tr>
-        <tr><th>Selected Subjects</th><td colspan="3"><strong>${data.subjects.join(', ')}</strong></td></tr>
-      </table>
+      <div class="print-sec-title">Form Meta &amp; Course Details</div>
+      <div class="print-box-grid">
+        ${fieldBox('Application ID', `<strong>${escHtml(data.appId)}</strong>`)}
+        ${fieldBox('Academic Session', escHtml(data.session))}
+        ${fieldBox('Status', escHtml(data.status))}
+        ${fieldBox('Submitted At', escHtml(data.submittedAt))}
+        ${fieldBox('Course', escHtml(data.course))}
+        ${fieldBox('Stream / Branch', escHtml(data.stream))}
+        ${fieldBox('Selected Subjects', `<strong>${escHtml((data.subjects || []).join(', '))}</strong>`, 'span-2')}
+      </div>
 
-      <div class="print-sec-title">2. Student Personal Details</div>
-      <table class="print-table">
-        <tr>
-          <th>Student Name</th><td><strong>${fullName}</strong></td>
-          <th>Aadhaar (Last 4)</th><td><strong>${data.aadhaarLast4}</strong></td>
-          <td rowspan="4" style="width:82px; text-align:center;">
-            ${data.files?.photoData ? `<img src="${data.files.photoData}" class="print-photo" />` : 'Photo'}
-            ${data.files?.signData ? `<div style="margin-top:2px;"><img src="${data.files.signData}" class="print-sign-side" /></div>` : ''}
-          </td>
-        </tr>
-        <tr><th>Date of Birth</th><td>${data.dob}</td><th>Age</th><td>${data.age}</td></tr>
-        <tr><th>Gender</th><td>${data.gender}</td><th>Blood Group</th><td>${data.bloodGroup || '-'}</td></tr>
-        <tr><th>Nationality</th><td>${data.nationality}</td><th>Religion</th><td>${data.religion}</td></tr>
-        <tr><th>Category</th><td>${data.category}</td><th>Caste</th><td colspan="2">${data.caste}</td></tr>
-        <tr><th>Marital Status</th><td>${data.maritalStatus}${data.spouseName ? ` (${data.spouseName})` : ''}</td><th>Email ID</th><td colspan="2">${data.email || '-'}</td></tr>
-      </table>
+      <div class="print-sec-title">1. Student Personal Details (Separate Boxes)</div>
+      <div class="print-photo-layout">
+        <div class="print-box-grid" style="margin-bottom:0;">
+          ${fieldBox('Title', escHtml(data.title))}
+          ${fieldBox('First Name', escHtml(data.firstName))}
+          ${fieldBox('Last Name', escHtml(data.lastName))}
+          ${fieldBox('Aadhaar (Last 4)', `<strong>${escHtml(data.aadhaarLast4)}</strong>`)}
+          ${fieldBox('Date of Birth', escHtml(data.dob))}
+          ${fieldBox('Age', escHtml(data.age))}
+          ${fieldBox('Gender', escHtml(data.gender))}
+          ${fieldBox('Blood Group', escHtml(data.bloodGroup))}
+          ${fieldBox('Nationality', escHtml(data.nationality))}
+          ${fieldBox('Religion', escHtml(data.religion))}
+          ${fieldBox('Category', escHtml(data.category))}
+          ${fieldBox('Caste / Sub-Category', escHtml(data.caste))}
+          ${fieldBox('Marital Status', escHtml(data.maritalStatus))}
+          ${fieldBox('Spouse Name', escHtml(data.spouseName))}
+          ${fieldBox('Email ID', escHtml(data.email), 'span-2')}
+        </div>
+        <div class="print-media-box">
+          <div class="print-media-slot">
+            <div class="print-field-label">Photo</div>
+            ${data.files?.photoData ? `<img src="${data.files.photoData}" class="print-photo" alt="Photo" />` : '<div style="height:52px;font-size:0.7rem;color:#64748b;display:flex;align-items:center;justify-content:center;">No Photo</div>'}
+          </div>
+          <div class="print-media-slot">
+            <div class="print-field-label">Signature</div>
+            ${data.files?.signData ? `<img src="${data.files.signData}" class="print-sign-side" alt="Signature" />` : '<div style="height:22px;font-size:0.7rem;color:#64748b;display:flex;align-items:center;justify-content:center;">No Sign</div>'}
+          </div>
+        </div>
+      </div>
 
-      <div class="print-sec-title">3. Parents &amp; Contact Details</div>
-      <table class="print-table">
-        <tr><th>Father's Name</th><td>${data.fatherName}</td><th>Mother's Name</th><td>${data.motherName}</td></tr>
-        <tr>
-          <th>Student Mobile</th><td><strong>${cc}</strong> | ${sMob}</td>
-          <th>Parents Mobile</th><td><strong>${cc}</strong> | ${pMob}</td>
-        </tr>
-      </table>
+      <div class="print-sec-title">2. Parents &amp; Contact Details (Separate Boxes)</div>
+      <div class="print-box-grid">
+        ${fieldBox("Father's First Name", escHtml(data.fatherFirst || (data.fatherName || '').split(' ')[0]))}
+        ${fieldBox("Father's Last Name", escHtml(data.fatherLast || (data.fatherName || '').split(' ').slice(1).join(' ')))}
+        ${fieldBox("Mother's First Name", escHtml(data.motherFirst || (data.motherName || '').split(' ')[0]))}
+        ${fieldBox("Mother's Last Name", escHtml(data.motherLast || (data.motherName || '').split(' ').slice(1).join(' ')))}
+        ${fieldBox('Student Country Code', `<strong>${escHtml(cc)}</strong>`)}
+        ${fieldBox('Student Mobile No.', `<strong>${escHtml(sMob)}</strong>`)}
+        ${fieldBox('Parents Country Code', `<strong>${escHtml(cc)}</strong>`)}
+        ${fieldBox('Parents Mobile No.', `<strong>${escHtml(pMob)}</strong>`)}
+      </div>
 
-      <div class="print-sec-title">4. Address Details</div>
-      <table class="print-table">
-        <tr><th>Present Address</th><td>${data.presentAddress}</td></tr>
-        <tr><th>Permanent Address</th><td>${data.permanentAddress}</td></tr>
-      </table>
+      <div class="print-sec-title">3. Present Address (Separate Boxes)</div>
+      <div class="print-box-grid">
+        ${fieldBox('Village / Mohalla', escHtml(data.presVillage))}
+        ${fieldBox('Post Office', escHtml(data.presPost))}
+        ${fieldBox('Block / Tehsil', escHtml(data.presBlock))}
+        ${fieldBox('District', escHtml(data.presDist))}
+        ${fieldBox('State', escHtml(data.presState))}
+        ${fieldBox('Pincode', escHtml(data.presPin))}
+        ${fieldBox('Full Present Address', escHtml(data.presentAddress), 'span-2')}
+      </div>
+
+      <div class="print-sec-title">4. Permanent Address (Separate Boxes)</div>
+      <div class="print-box-grid">
+        ${fieldBox('Village / Mohalla', escHtml(data.permVillage))}
+        ${fieldBox('Post Office', escHtml(data.permPost))}
+        ${fieldBox('Block / Tehsil', escHtml(data.permBlock))}
+        ${fieldBox('District', escHtml(data.permDist))}
+        ${fieldBox('State', escHtml(data.permState))}
+        ${fieldBox('Pincode', escHtml(data.permPin))}
+        ${fieldBox('Full Permanent Address', escHtml(data.permanentAddress), 'span-2')}
+      </div>
 
       ${acadTable}
 
       <div class="print-decl-box">
         <div><strong>DECLARATION:</strong> ${declarationEnglish}</div>
         <div class="print-sign-row">
-          <div style="font-size:0.72rem;">Date: ${new Date().toLocaleDateString('en-IN')}<br/>Place: ${data.presentAddress.split(',')[0] || 'Azamgarh'}</div>
+          <div style="font-size:0.71rem;">Date: ${escHtml(new Date().toLocaleDateString('en-IN'))}<br/>Place: ${escHtml(data.presDist || 'Azamgarh')}</div>
           <div class="print-sign-slot">
             ${data.files?.signData ? `<img src="${data.files.signData}" class="print-sign-decl" /><br/>` : '<div style="height:24px;"></div>'}
             Signature of Applicant / Student
@@ -1245,6 +1426,7 @@
     const data = collectFormData();
     if (!data) return;
     pendingSubmissionData = data;
+    activePrintRecord = data;
     document.getElementById('printArea').innerHTML = renderFullAdmissionFormSheet(data);
     document.getElementById('previewEditBtn').classList.remove('hidden');
     document.getElementById('finalSubmitBtn').classList.remove('hidden');
@@ -1283,6 +1465,7 @@
     const found = getApps().find(a => a.appId.toLowerCase() === q.toLowerCase() || a.aadhaar === q);
     if (!found) { document.getElementById('trackError').textContent = 'Koi application nahi mili.'; return; }
     document.getElementById('trackModal').style.display = 'none';
+    activePrintRecord = found;
     document.getElementById('printArea').innerHTML = renderFullAdmissionFormSheet(found);
     document.getElementById('previewEditBtn').classList.add('hidden');
     document.getElementById('finalSubmitBtn').classList.add('hidden');
@@ -1422,6 +1605,7 @@
 
   function adminViewPrint(appId) {
     const app = getApps().find(a => a.appId === appId); if (!app) return;
+    activePrintRecord = app;
     document.getElementById('printArea').innerHTML = renderFullAdmissionFormSheet(app);
     document.getElementById('previewEditBtn').classList.add('hidden');
     document.getElementById('finalSubmitBtn').classList.add('hidden');
@@ -1530,3 +1714,4 @@
 </script>
 </body>
 </html>
+
