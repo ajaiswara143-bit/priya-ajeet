@@ -19,7 +19,7 @@
       --warning: #d97706;
     }
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
@@ -55,11 +55,10 @@
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-accent:hover { background: #115e59; }
     .btn-outline { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
-    .btn-outline:hover { background: rgba(255,255,255,0.25); }
     .btn-secondary { background: #e2e8f0; color: var(--text); }
-    .btn-secondary:hover { background: #cbd5e1; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-warning { background: var(--warning); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
     .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
 
     .container { max-width: 1120px; margin: 20px auto; padding: 0 14px 40px; }
@@ -113,11 +112,6 @@
       color: var(--text);
       width: 100%;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
-    }
     input[readonly] { background: #f8fafc; color: #475569; }
     .hint { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
     .error-text { font-size: 0.78rem; color: var(--danger); margin-top: 3px; font-weight: 600; }
@@ -136,6 +130,10 @@
 
     .aadhaar-wrap { display: flex; gap: 6px; align-items: center; }
     .aadhaar-mask-preview { font-family: monospace; font-size: 0.85rem; color: var(--primary); font-weight: 700; margin-top: 3px; }
+
+    .mobile-split { display: flex; gap: 6px; align-items: center; }
+    .cc-box { width: 66px !important; flex: 0 0 66px; text-align: center; font-weight: 700; }
+    .mob-box { flex: 1; }
 
     .otp-row { display: flex; gap: 8px; align-items: stretch; }
     .otp-panel {
@@ -158,16 +156,22 @@
       padding: 14px; z-index: 999; overflow-y: auto;
     }
     .modal {
-      background: #fff; border-radius: 10px; max-width: 880px; width: 100%;
-      max-height: 92vh; overflow-y: auto; padding: 22px;
+      background: #fff; border-radius: 10px; max-width: 920px; width: 100%;
+      max-height: 92vh; overflow-y: auto; padding: 20px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.25);
     }
-    .print-sheet { border: 2px solid #0f172a; padding: 18px; background: #fff; }
-    .print-header { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
-    .print-header h2 { margin: 0; color: var(--primary); font-size: 1.25rem; }
-    .print-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 0.84rem; }
-    .print-table th, .print-table td { border: 1px solid #64748b; padding: 6px 8px; }
-    .print-table th { background: #f1f5f9; color: #0f172a; width: 20%; }
+
+    /* Separate tables & single A4 page print layout */
+    .print-sheet { border: 1.5px solid #0f172a; padding: 10px 12px; background: #fff; }
+    .print-header { text-align: center; border-bottom: 1.5px solid #0f172a; padding-bottom: 5px; margin-bottom: 6px; }
+    .print-header h2 { margin: 0; color: var(--primary); font-size: 1.04rem; }
+    .print-sec-title { font-size: 0.76rem; font-weight: 700; color: var(--primary); background: #eff6ff; border: 1px solid #94a3b8; border-bottom: none; padding: 2px 6px; margin-top: 5px; }
+    .print-table { width: 100%; border-collapse: collapse; margin-bottom: 5px; font-size: 0.73rem; }
+    .print-table th, .print-table td { border: 1px solid #64748b; padding: 2.5px 5px; line-height: 1.2; }
+    .print-table th { background: #f1f5f9; color: #0f172a; width: 19%; }
+    .print-decl-box { border: 1px solid #0f172a; padding: 6px 8px; margin-top: 5px; font-size: 0.75rem; line-height: 1.3; background: #fafafa; }
+    .print-sign-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px; gap: 12px; }
+    .print-sign-slot { text-align: center; min-width: 160px; border-top: 1px solid #334155; padding-top: 3px; font-size: 0.72rem; }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
     .tab-btn { background: #e2e8f0; border: none; padding: 8px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; color: #334155; font-size: 0.85rem; }
@@ -175,16 +179,49 @@
     .status-pill { padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; display: inline-block; }
     .st-Pending { background: #fef3c7; color: #92400e; }
     .st-Confirmed { background: #dcfce7; color: #166534; }
-    .st-Approved { background: #dcfce7; color: #166534; }
     .st-Rejected { background: #fee2e2; color: #991b1b; }
     .notif-card { border: 1px solid #bfdbfe; background: #eff6ff; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .caste-group-title { background: #e0f2fe; color: #0c4a6e; padding: 7px 12px; border-radius: 6px; font-weight: 700; margin: 14px 0 6px; }
     .hidden { display: none !important; }
 
+    @page {
+      size: A4 portrait;
+      margin: 5mm;
+    }
     @media print {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: hidden;
+      }
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
-      #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+      #printArea {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 200mm;
+        max-height: 287mm;
+        overflow: hidden;
+        padding: 2.5mm 3.5mm !important;
+        border: 1px solid #0f172a !important;
+        transform: scale(var(--print-scale, 1));
+        transform-origin: top left;
+      }
+      .print-header { padding-bottom: 2px !important; margin-bottom: 3px !important; }
+      .print-header h2 { font-size: 12.5px !important; }
+      .print-header div { font-size: 9.5px !important; }
+      .print-sec-title { font-size: 8.8px !important; padding: 1.5px 5px !important; margin-top: 3.5px !important; }
+      .print-table { margin-bottom: 3px !important; font-size: 8.6px !important; }
+      .print-table th, .print-table td { padding: 1.8px 4px !important; line-height: 1.12 !important; }
+      .print-photo { max-height: 54px !important; max-width: 62px !important; }
+      .print-sign-side { max-height: 22px !important; max-width: 66px !important; }
+      .print-sign-decl { max-height: 26px !important; max-width: 110px !important; }
+      .print-decl-box { padding: 4px 6px !important; margin-top: 3.5px !important; font-size: 8.7px !important; line-height: 1.22 !important; }
+      .print-sign-row { margin-top: 6px !important; }
       .no-print { display: none !important; }
     }
   </style>
@@ -194,8 +231,8 @@
 <header class="no-print">
   <div class="header-inner">
     <div class="brand">
-      <h1>Aradhya Digital Admission Form &amp; CSC Center</h1>
-      <p>Chewar purab, Lalganj, Azamgarh (UP) | Online Student Admission Portal</p>
+      <h1 id="portalHeaderTitle">Aradhya Digital Admission Form &amp; CSC Center</h1>
+      <p id="portalHeaderSubtitle">Chewar purab, Lalganj, Azamgarh (UP) | Online Student Admission Portal</p>
     </div>
     <div class="nav-btns">
       <button type="button" class="btn btn-outline" onclick="showView('formView')">Admission Form</button>
@@ -226,7 +263,6 @@
           <div class="form-group">
             <label>Academic Session <span class="req">*</span></label>
             <select id="session" required>
-              <option value="">-- Select Session --</option>
               <option value="2025-26">2025-26</option>
               <option value="2026-27" selected>2026-27</option>
               <option value="2027-28">2027-28</option>
@@ -234,15 +270,11 @@
           </div>
           <div class="form-group">
             <label>Course <span class="req">*</span></label>
-            <select id="course" required onchange="onCourseChange()">
-              <option value="">-- Select Course --</option>
-            </select>
+            <select id="course" required onchange="onCourseChange()"><option value="">-- Select Course --</option></select>
           </div>
           <div class="form-group">
             <label>Stream / Branch <span class="req">*</span></label>
-            <select id="stream" required onchange="onStreamChange()">
-              <option value="">-- Select Stream --</option>
-            </select>
+            <select id="stream" required onchange="onStreamChange()"><option value="">-- Select Stream --</option></select>
           </div>
         </div>
         <div class="form-group" style="margin-top:14px;">
@@ -267,109 +299,71 @@
             <label>Title <span class="req">*</span></label>
             <select id="title" required>
               <option value="">-- Select --</option>
-              <option value="Mr.">Mr.</option>
-              <option value="Ms.">Ms.</option>
-              <option value="Mrs.">Mrs.</option>
-              <option value="Km.">Km.</option>
+              <option value="Mr.">Mr.</option><option value="Ms.">Ms.</option>
+              <option value="Mrs.">Mrs.</option><option value="Km.">Km.</option>
             </select>
           </div>
-          <div class="form-group">
-            <label>First Name <span class="req">*</span></label>
-            <input type="text" id="firstName" required placeholder="First Name" />
-          </div>
-          <div class="form-group">
-            <label>Last Name</label>
-            <input type="text" id="lastName" placeholder="Last Name" />
-          </div>
-          <div class="form-group">
-            <label>Date of Birth (DOB) <span class="req">*</span></label>
-            <input type="date" id="dob" required onchange="calculateAge()" />
-          </div>
-          <div class="form-group">
-            <label>Age (Auto Calculated)</label>
-            <input type="text" id="age" readonly placeholder="DOB se auto aayega" />
-          </div>
+          <div class="form-group"><label>First Name <span class="req">*</span></label><input type="text" id="firstName" required /></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="lastName" /></div>
+
+          <!-- Separate DOB and Age boxes -->
+          <div class="form-group"><label>Date of Birth (DOB) <span class="req">*</span></label><input type="date" id="dob" required onchange="calculateAge()" /></div>
+          <div class="form-group"><label>Age (Separate Box)</label><input type="text" id="age" readonly placeholder="Auto Age" /></div>
+
           <div class="form-group">
             <label>Gender <span class="req">*</span></label>
-            <select id="gender" required>
-              <option value="">-- Select Gender --</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
-            </select>
+            <select id="gender" required><option value="">-- Select --</option><option>Male</option><option>Female</option><option>Other</option></select>
           </div>
+
+          <!-- Separate Nationality and Religion boxes -->
           <div class="form-group">
             <label>Nationality <span class="req">*</span></label>
-            <select id="nationality" required>
-              <option value="Indian" selected>Indian</option>
-              <option value="Other">Other</option>
-            </select>
+            <select id="nationality" required><option value="Indian" selected>Indian</option><option value="Other">Other</option></select>
           </div>
           <div class="form-group">
             <label>Religion <span class="req">*</span></label>
             <select id="religion" required>
-              <option value="">-- Select Religion --</option>
-              <option value="Hindu">Hindu</option>
-              <option value="Muslim">Muslim</option>
-              <option value="Sikh">Sikh</option>
-              <option value="Christian">Christian</option>
-              <option value="Buddhist">Buddhist</option>
-              <option value="Jain">Jain</option>
-              <option value="Other">Other</option>
+              <option value="">-- Select --</option><option>Hindu</option><option>Muslim</option>
+              <option>Sikh</option><option>Christian</option><option>Buddhist</option><option>Jain</option><option>Other</option>
             </select>
           </div>
+
           <div class="form-group">
             <label>Category <span class="req">*</span></label>
             <select id="category" required onchange="updateCasteOptions()">
-              <option value="">-- Select Category --</option>
-              <option value="General">General</option>
-              <option value="OBC">OBC</option>
-              <option value="SC">SC</option>
-              <option value="ST">ST</option>
-              <option value="EWS">EWS</option>
+              <option value="">-- Select --</option><option>General</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option>
             </select>
           </div>
           <div class="form-group">
-            <label>Caste <span class="req">*</span></label>
-            <select id="caste" required onchange="toggleManualCaste()">
-              <option value="">-- Pehle Category Chunein --</option>
-            </select>
+            <label>Caste / Sub-Category <span class="req">*</span></label>
+            <select id="caste" required onchange="toggleManualCaste()"><option value="">-- Pehle Category Chunein --</option></select>
             <input type="text" id="manualCaste" class="hidden" style="margin-top:6px;" placeholder="Apni Caste likhein" />
           </div>
           <div class="form-group">
             <label>Marital Status <span class="req">*</span></label>
             <select id="maritalStatus" required onchange="toggleSpouseField()">
-              <option value="Unmarried" selected>Unmarried</option>
-              <option value="Married">Married</option>
-              <option value="Other">Other</option>
+              <option value="Unmarried" selected>Unmarried</option><option value="Married">Married</option><option value="Other">Other</option>
             </select>
           </div>
           <div class="form-group hidden" id="spouseGroup">
             <label>Spouse Name <span class="req">*</span></label>
-            <input type="text" id="spouseName" placeholder="Spouse ka poora naam" />
+            <input type="text" id="spouseName" />
           </div>
           <div class="form-group">
             <label>Aadhaar Number (12 Digit) <span class="req">*</span></label>
             <div class="aadhaar-wrap">
-              <input type="password" id="aadhaar" maxlength="12" inputmode="numeric" required placeholder="12 digit Aadhaar" oninput="handleAadhaarInput()" />
+              <input type="password" id="aadhaar" maxlength="12" inputmode="numeric" required oninput="handleAadhaarInput()" />
               <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAadhaarVisibility()" id="aadhaarToggleBtn">Show</button>
             </div>
             <div class="aadhaar-mask-preview" id="aadhaarMaskDisplay">Print/PDF Masked: XXXX-XXXX-XXXX</div>
             <div class="error-text" id="aadhaarError"></div>
           </div>
-          <div class="form-group">
-            <label>Email ID</label>
-            <input type="email" id="email" placeholder="example@gmail.com" />
-          </div>
+          <div class="form-group"><label>Email ID</label><input type="email" id="email" /></div>
           <div class="form-group">
             <label>Blood Group</label>
             <select id="bloodGroup">
-              <option value="">-- Select Blood Group --</option>
-              <option value="A+">A+</option><option value="A-">A-</option>
-              <option value="B+">B+</option><option value="B-">B-</option>
-              <option value="O+">O+</option><option value="O-">O-</option>
-              <option value="AB+">AB+</option><option value="AB-">AB-</option>
-              <option value="Not Known">Not Known</option>
+              <option value="">-- Select --</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option><option>Not Known</option>
             </select>
           </div>
         </div>
@@ -379,107 +373,57 @@
       <div class="card">
         <h3 class="section-title">3. Parents Details <span class="badge">Step 3</span></h3>
         <div class="grid">
-          <div class="form-group">
-            <label>Father's First Name <span class="req">*</span></label>
-            <input type="text" id="fatherFirst" required placeholder="Father First Name" />
-          </div>
-          <div class="form-group">
-            <label>Father's Last Name</label>
-            <input type="text" id="fatherLast" placeholder="Father Last Name" />
-          </div>
-          <div class="form-group">
-            <label>Mother's First Name <span class="req">*</span></label>
-            <input type="text" id="motherFirst" required placeholder="Mother First Name" />
-          </div>
-          <div class="form-group">
-            <label>Mother's Last Name</label>
-            <input type="text" id="motherLast" placeholder="Mother Last Name" />
-          </div>
+          <div class="form-group"><label>Father's First Name <span class="req">*</span></label><input type="text" id="fatherFirst" required /></div>
+          <div class="form-group"><label>Father's Last Name</label><input type="text" id="fatherLast" /></div>
+          <div class="form-group"><label>Mother's First Name <span class="req">*</span></label><input type="text" id="motherFirst" required /></div>
+          <div class="form-group"><label>Mother's Last Name</label><input type="text" id="motherLast" /></div>
         </div>
       </div>
 
-      <!-- 4. Present & Permanent Address -->
+      <!-- 4. Address -->
       <div class="card">
         <h3 class="section-title">4. Address Details <span class="badge">Step 4</span></h3>
-        <h4 style="margin:0 0 10px; color:#334155;">Present Address</h4>
+        <h4 style="margin:0 0 10px;">Present Address</h4>
         <div class="grid">
-          <div class="form-group">
-            <label>Village / Mohalla <span class="req">*</span></label>
-            <input type="text" id="presVillage" required />
-          </div>
-          <div class="form-group">
-            <label>Post Office <span class="req">*</span></label>
-            <input type="text" id="presPost" required />
-          </div>
+          <div class="form-group"><label>Village / Mohalla <span class="req">*</span></label><input type="text" id="presVillage" required /></div>
+          <div class="form-group"><label>Post Office <span class="req">*</span></label><input type="text" id="presPost" required /></div>
           <div class="form-group">
             <label>State <span class="req">*</span></label>
             <select id="presState" required onchange="onStateChange('pres')">
-              <option value="Uttar Pradesh" selected>Uttar Pradesh</option>
-              <option value="Bihar">Bihar</option>
-              <option value="Madhya Pradesh">Madhya Pradesh</option>
-              <option value="Delhi">Delhi</option>
-              <option value="Other">Other</option>
+              <option value="Uttar Pradesh" selected>Uttar Pradesh</option><option>Bihar</option><option>Madhya Pradesh</option><option>Delhi</option><option>Other</option>
             </select>
           </div>
-          <div class="form-group">
-            <label>District <span class="req">*</span></label>
-            <select id="presDist" required onchange="onDistChange('pres')"></select>
-          </div>
-          <div class="form-group">
-            <label>Block <span class="req">*</span></label>
-            <select id="presBlock" required></select>
-          </div>
-          <div class="form-group">
-            <label>Pincode <span class="req">*</span></label>
-            <input type="text" id="presPin" maxlength="6" inputmode="numeric" required />
-          </div>
+          <div class="form-group"><label>District <span class="req">*</span></label><select id="presDist" required onchange="onDistChange('pres')"></select></div>
+          <div class="form-group"><label>Block / Tehsil <span class="req">*</span></label><select id="presBlock" required></select></div>
+          <div class="form-group"><label>Pincode <span class="req">*</span></label><input type="text" id="presPin" maxlength="6" inputmode="numeric" required /></div>
         </div>
 
         <div style="margin:16px 0 10px; padding:10px; background:#f8fafc; border-radius:6px; border:1px solid #e2e8f0;">
           <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin:0;">
             <input type="checkbox" id="sameAddressCheck" style="width:auto;" onchange="toggleSameAddress()" />
-            <span><strong>Same as Present Address</strong> (Tick karne par neeche ka Permanent Address auto-copy aur hide ho jayega)</span>
+            <span><strong>Same as Present Address</strong> (Tick karne par neeche ka Permanent Address hide ho jayega)</span>
           </label>
         </div>
 
         <div id="permAddressWrapper">
-          <h4 style="margin:0 0 10px; color:#334155;">Permanent Address</h4>
+          <h4 style="margin:0 0 10px;">Permanent Address</h4>
           <div class="grid">
-            <div class="form-group">
-              <label>Village / Mohalla <span class="req">*</span></label>
-              <input type="text" id="permVillage" required />
-            </div>
-            <div class="form-group">
-              <label>Post Office <span class="req">*</span></label>
-              <input type="text" id="permPost" required />
-            </div>
+            <div class="form-group"><label>Village / Mohalla <span class="req">*</span></label><input type="text" id="permVillage" required /></div>
+            <div class="form-group"><label>Post Office <span class="req">*</span></label><input type="text" id="permPost" required /></div>
             <div class="form-group">
               <label>State <span class="req">*</span></label>
               <select id="permState" required onchange="onStateChange('perm')">
-                <option value="Uttar Pradesh" selected>Uttar Pradesh</option>
-                <option value="Bihar">Bihar</option>
-                <option value="Madhya Pradesh">Madhya Pradesh</option>
-                <option value="Delhi">Delhi</option>
-                <option value="Other">Other</option>
+                <option value="Uttar Pradesh" selected>Uttar Pradesh</option><option>Bihar</option><option>Madhya Pradesh</option><option>Delhi</option><option>Other</option>
               </select>
             </div>
-            <div class="form-group">
-              <label>District <span class="req">*</span></label>
-              <select id="permDist" required onchange="onDistChange('perm')"></select>
-            </div>
-            <div class="form-group">
-              <label>Block <span class="req">*</span></label>
-              <select id="permBlock" required></select>
-            </div>
-            <div class="form-group">
-              <label>Pincode <span class="req">*</span></label>
-              <input type="text" id="permPin" maxlength="6" inputmode="numeric" required />
-            </div>
+            <div class="form-group"><label>District <span class="req">*</span></label><select id="permDist" required onchange="onDistChange('perm')"></select></div>
+            <div class="form-group"><label>Block / Tehsil <span class="req">*</span></label><select id="permBlock" required></select></div>
+            <div class="form-group"><label>Pincode <span class="req">*</span></label><input type="text" id="permPin" maxlength="6" inputmode="numeric" required /></div>
           </div>
         </div>
       </div>
 
-      <!-- 5. Previous Academic Details (Hidden for High School) -->
+      <!-- 5. Previous Academic Details -->
       <div class="card" id="academicSectionCard">
         <h3 class="section-title">
           <span>5. Previous Academic Details</span>
@@ -489,15 +433,8 @@
           <table>
             <thead>
               <tr>
-                <th>Course / Exam</th>
-                <th>School / College Name</th>
-                <th>Board / University</th>
-                <th>Passing Year</th>
-                <th>Roll No</th>
-                <th>Max Marks (MM)</th>
-                <th>Obtained (Obt.M)</th>
-                <th>Percentage %</th>
-                <th>Action</th>
+                <th>Course / Exam</th><th>School / College</th><th>Board / Univ</th><th>Passing Year</th>
+                <th>Roll No</th><th>MM</th><th>Obt.M</th><th>%</th><th>Action</th>
               </tr>
             </thead>
             <tbody id="academicTbody"></tbody>
@@ -505,7 +442,7 @@
         </div>
       </div>
       <div class="card hidden" id="highSchoolAcademicNote" style="background:#f0fdf4; border-color:#bbf7d0;">
-        <strong>Note:</strong> High School admission chunne ke karan <em>Previous Academic Details</em> section bharna zaroori nahi hai.
+        <strong>Note:</strong> High School admission chunne ke karan <em>Previous Academic Details</em> optional/hidden hai.
       </div>
 
       <!-- 6. Document Uploads -->
@@ -515,29 +452,29 @@
           <div class="upload-card">
             <label>Passport Size Photo (Max 300 KB) <span class="req">*</span></label>
             <input type="file" id="photoFile" accept="image/*" required onchange="handleFileUpload(this, 300, 'photoPreview', 'photoError', 'photoData')" />
-            <div class="hint">JPG/PNG, Max size: 300 KB</div>
             <div class="error-text" id="photoError"></div>
             <img id="photoPreview" alt="Photo Preview" />
           </div>
           <div class="upload-card">
             <label>Signature Image (Max 100 KB) <span class="req">*</span></label>
             <input type="file" id="signFile" accept="image/*" required onchange="handleFileUpload(this, 100, 'signPreview', 'signError', 'signData')" />
-            <div class="hint">JPG/PNG, Max size: 100 KB</div>
             <div class="error-text" id="signError"></div>
             <img id="signPreview" alt="Signature Preview" />
           </div>
         </div>
       </div>
 
-      <!-- 7. Contact & OTP Verification (Placed at the end before submit) -->
+      <!-- 7. Contact & OTP Verification -->
       <div class="card" style="border:2px solid #93c5fd;">
         <h3 class="section-title">7. Contact &amp; OTP Verification (Submit Se Pehle Zaroori) <span class="badge">Step 7</span></h3>
         <div class="grid-2">
           <div class="form-group">
             <label>Student Mobile Number <span class="req">*</span></label>
             <div class="otp-row">
-              <input type="text" value="+91" readonly style="width:62px; text-align:center; font-weight:700;" />
-              <input type="tel" id="studentMobile" maxlength="10" inputmode="numeric" required placeholder="10 digit mobile number" oninput="resetOtpState()" />
+              <div class="mobile-split" style="flex:1;">
+                <input type="text" value="+91" readonly class="cc-box" aria-label="Country Code" />
+                <input type="tel" id="studentMobile" class="mob-box" maxlength="10" inputmode="numeric" required placeholder="10 digit mobile" oninput="resetOtpState()" />
+              </div>
               <button type="button" class="btn btn-primary btn-sm" onclick="sendOtpRequest()">Send OTP</button>
             </div>
             <div class="otp-panel" id="otpPanel">
@@ -546,16 +483,14 @@
                 <input type="text" id="otpInput" maxlength="6" placeholder="Center se prapt OTP" />
                 <button type="button" class="btn btn-success btn-sm" onclick="verifyStudentOtp()">Verify OTP</button>
               </div>
-              <div class="hint">Aapki OTP request Admin Portal par bhej di gayi hai. Center se apna 6-character OTP lekar verify karein.</div>
             </div>
             <div id="otpStatus" class="error-text">Form submit se pehle Mobile OTP verify karna zaroori hai.</div>
           </div>
-
           <div class="form-group">
             <label>Parents Mobile Number <span class="req">*</span></label>
-            <div class="otp-row">
-              <input type="text" value="+91" readonly style="width:62px; text-align:center; font-weight:700;" />
-              <input type="tel" id="parentsMobile" maxlength="10" inputmode="numeric" required placeholder="Parents 10 digit mobile" />
+            <div class="mobile-split">
+              <input type="text" value="+91" readonly class="cc-box" aria-label="Country Code" />
+              <input type="tel" id="parentsMobile" class="mob-box" maxlength="10" inputmode="numeric" required placeholder="10 digit mobile" />
             </div>
           </div>
         </div>
@@ -566,7 +501,7 @@
         <h3 class="section-title">8. Declaration &amp; Preview <span class="badge">Final Step</span></h3>
         <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
           <input type="checkbox" id="declarationCheck" required style="width:auto; margin-top:4px;" />
-          <span>Main ghoshna karta/karti hoon ki upar di gayi sabhi jaankari satya aur sahi hai. Final submit ke baad student dwara correction sambhav nahi hoga.</span>
+          <span>Main ghoshna karta/karti hoon ki upar di gayi sabhi jaankari satya aur sahi hai (Print/PDF mein English declaration auto-fill hogi).</span>
         </label>
         <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
           <button type="submit" class="btn btn-accent">Preview Admission Form &amp; Final Submit</button>
@@ -582,7 +517,7 @@
     <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
       <div>
         <h2 style="margin:0; color:var(--primary);">Admin Dashboard — Aradhya CSC Center</h2>
-        <div class="hint">OTP Notifications, Student List (Date/Time sorted), Caste-wise Scholarship, Exam, Result &amp; CSV Export</div>
+        <div class="hint">Editable Print Header, OTP Notifications, Student List, Deleted/Wrong Forms Recovery, Scholarship &amp; CSV Export</div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn btn-accent btn-sm" onclick="exportStudentsCSV()">Export CSV</button>
@@ -596,22 +531,23 @@
         New Admission OTP <span class="badge-notif" id="notifCountBadge">0</span>
       </button>
       <button class="tab-btn" onclick="switchAdminTab('tabStudents', this)">Students List</button>
+      <button class="tab-btn" onclick="switchAdminTab('tabTrash', this)">
+        Deleted / Wrong Forms <span class="badge-notif" id="trashCountBadge">0</span>
+      </button>
+      <button class="tab-btn" onclick="switchAdminTab('tabPrintHeader', this)">Print Header Settings</button>
       <button class="tab-btn" onclick="switchAdminTab('tabScholarship', this)">Scholarship List (Caste-wise)</button>
       <button class="tab-btn" onclick="switchAdminTab('tabExam', this)">Examination Data</button>
       <button class="tab-btn" onclick="switchAdminTab('tabResult', this)">Result / Marksheet</button>
       <button class="tab-btn" onclick="switchAdminTab('tabCourses', this)">Course &amp; Stream Manager</button>
     </div>
 
-    <!-- Tab 1: New Admission OTP Notifications -->
+    <!-- Tab 1: OTP Notifications -->
     <div id="tabNotifications" class="card admin-tab">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-        <h3 style="margin:0;">New Admission OTP Requests (Allowed Pool: Pr1506, Pr0708, Pr1611, Pr2105, Aj1506, Aj0708, Aj1611, Aj2105)</h3>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="renderAdminNotifications()">Refresh</button>
-      </div>
+      <h3>New Admission OTP Requests</h3>
       <div id="adminNotifContainer"></div>
     </div>
 
-    <!-- Tab 2: Students List (Sorted by Submit Date & Time) -->
+    <!-- Tab 2: Students List -->
     <div id="tabStudents" class="card admin-tab hidden">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; margin-bottom:12px;">
         <h3 style="margin:0;">Students List (Submit Date &amp; Time ke anusar)</h3>
@@ -621,16 +557,9 @@
         <table>
           <thead>
             <tr>
-              <th>Application ID</th>
-              <th>Submit Date/Time</th>
-              <th>Student Name</th>
-              <th>Father's Name</th>
-              <th>DOB</th>
-              <th>Caste</th>
-              <th>Aadhaar (Last 4)</th>
-              <th>Mobile No.</th>
-              <th>Action Status</th>
-              <th>Edit / Print</th>
+              <th>App ID</th><th>Submit Date/Time</th><th>Student Name</th><th>Father's Name</th>
+              <th>DOB</th><th>Caste</th><th>Aadhaar (Last 4)</th><th>Mobile</th>
+              <th>Status</th><th>Edit / Print / Delete</th>
             </tr>
           </thead>
           <tbody id="adminStudentTbody"></tbody>
@@ -638,7 +567,56 @@
       </div>
     </div>
 
-    <!-- Tab 3: Scholarship List (Caste-wise) -->
+    <!-- Tab 3: Deleted / Wrong Forms + Recover by Application ID -->
+    <div id="tabTrash" class="card admin-tab hidden">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px; margin-bottom:14px; background:#fef2f2; padding:12px; border-radius:8px; border:1px solid #fecaca;">
+        <div>
+          <h3 style="margin:0; color:#991b1b;">Deleted / Wrong Forms (Trash &amp; Recovery)</h3>
+          <div class="hint">Galat ya delete kiye gaye sabhi forms yahan save rehte hain. Application ID se recover karein.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="recoverAppIdInput" placeholder="Application ID dalein (e.g. AP21052027001)" style="width:250px;" />
+          <button type="button" class="btn btn-success btn-sm" onclick="recoverByAppId()">Recover by App ID</button>
+        </div>
+      </div>
+      <div id="recoverMessage" class="success-text" style="margin-bottom:8px;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>App ID</th><th>Deleted At</th><th>Student Name</th><th>Father's Name</th>
+              <th>Course</th><th>Caste</th><th>Mobile</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminTrashTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 4: Editable Print Header -->
+    <div id="tabPrintHeader" class="card admin-tab hidden">
+      <h3>Print / PDF Header Settings</h3>
+      <div class="hint" style="margin-bottom:12px;">Yahan jo Title, Address aur Sub-heading likhenge, wahi Print/PDF Admission Form ke upar aayegi.</div>
+      <div class="grid">
+        <div class="form-group">
+          <label>Center / Institute Title</label>
+          <input type="text" id="cfgPrintTitle" />
+        </div>
+        <div class="form-group">
+          <label>Center Address &amp; Contact Line</label>
+          <input type="text" id="cfgPrintAddress" />
+        </div>
+        <div class="form-group">
+          <label>Form Sub-Title</label>
+          <input type="text" id="cfgPrintSubTitle" />
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <button type="button" class="btn btn-success" onclick="savePrintHeaderConfig()">Save Print Header</button>
+      </div>
+    </div>
+
+    <!-- Tab 5: Scholarship Caste-wise -->
     <div id="tabScholarship" class="card admin-tab hidden">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
         <h3 style="margin:0;">Scholarship Students List (Caste-wise)</h3>
@@ -649,48 +627,36 @@
       <div id="scholarshipCasteWiseContainer" style="margin-top:12px;"></div>
     </div>
 
-    <!-- Tab 4: Examination Data -->
+    <!-- Tab 6: Exam -->
     <div id="tabExam" class="card admin-tab hidden">
       <h3>Examination Data</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>App ID</th><th>Student Name</th><th>Course / Stream</th>
-              <th>Exam Roll No</th><th>Exam Center / Date</th><th>Admit Card Status</th><th>Save</th>
-            </tr>
-          </thead>
+          <thead><tr><th>App ID</th><th>Name</th><th>Course</th><th>Roll No</th><th>Center / Date</th><th>Admit Card</th><th>Save</th></tr></thead>
           <tbody id="adminExamTbody"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- Tab 5: Result / Marksheet -->
+    <!-- Tab 7: Result -->
     <div id="tabResult" class="card admin-tab hidden">
       <h3>Result / Marksheet</h3>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>App ID</th><th>Student Name</th><th>Course</th>
-              <th>Total Marks</th><th>Obtained Marks</th><th>Result Status</th><th>Save</th>
-            </tr>
-          </thead>
+          <thead><tr><th>App ID</th><th>Name</th><th>Course</th><th>Total</th><th>Obtained</th><th>Status</th><th>Save</th></tr></thead>
           <tbody id="adminResultTbody"></tbody>
         </table>
       </div>
     </div>
 
-    <!-- Tab 6: Course & Stream Manager -->
+    <!-- Tab 8: Courses -->
     <div id="tabCourses" class="card admin-tab hidden">
       <h3>Course, Stream &amp; Subject Manager</h3>
       <div class="grid" style="background:#f8fafc; padding:14px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:16px;">
-        <div class="form-group"><label>Course Name</label><input type="text" id="newCourseName" placeholder="e.g., UG ya B.Tech" /></div>
-        <div class="form-group"><label>Stream Name</label><input type="text" id="newStreamName" placeholder="e.g., B.A ya Computer" /></div>
-        <div class="form-group"><label>Subjects (Comma separated)</label><input type="text" id="newSubjectsList" placeholder="Hindi, English, History" /></div>
-        <div class="form-group" style="justify-content:flex-end;">
-          <button type="button" class="btn btn-success" onclick="adminAddCourseStream()">+ Add Course / Stream</button>
-        </div>
+        <div class="form-group"><label>Course</label><input type="text" id="newCourseName" /></div>
+        <div class="form-group"><label>Stream</label><input type="text" id="newStreamName" /></div>
+        <div class="form-group"><label>Subjects (Comma separated)</label><input type="text" id="newSubjectsList" /></div>
+        <div class="form-group" style="justify-content:flex-end;"><button type="button" class="btn btn-success" onclick="adminAddCourseStream()">+ Add</button></div>
       </div>
       <div class="table-wrap">
         <table>
@@ -703,14 +669,14 @@
 
 </div>
 
-<!-- ==================== FULL ADMISSION FORM PRINT/PDF PREVIEW MODAL ==================== -->
+<!-- ==================== PRINT / PREVIEW MODAL ==================== -->
 <div class="modal-backdrop" id="previewModal">
   <div class="modal">
     <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
-      <strong style="color:var(--primary);">Admission Form Preview (Print / Save PDF)</strong>
+      <strong style="color:var(--primary);">Admission Form Preview (Single A4 Page Print / PDF)</strong>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-warning btn-sm" id="previewEditBtn" onclick="closePreviewModal()">Edit / Correction Karein</button>
-        <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Print / Save PDF Form</button>
+        <button type="button" class="btn btn-warning btn-sm" id="previewEditBtn" onclick="closePreviewModal()">Edit / Correction</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="printSingleA4()">Print / Save PDF (1 A4 Page)</button>
         <button type="button" class="btn btn-success btn-sm" id="finalSubmitBtn" onclick="finalSubmitForm()">Confirm &amp; Final Submit</button>
         <button type="button" class="btn btn-secondary btn-sm" onclick="closePreviewModal()">Close</button>
       </div>
@@ -719,7 +685,7 @@
   </div>
 </div>
 
-<!-- ==================== ADMIN EDIT STUDENT MODAL ==================== -->
+<!-- ==================== ADMIN EDIT MODAL ==================== -->
 <div class="modal-backdrop" id="adminEditModal">
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -727,13 +693,11 @@
       <button type="button" class="btn btn-secondary btn-sm" onclick="closeAdminEditModal()">Close</button>
     </div>
     <div id="adminEditFormBody" class="grid"></div>
-    <div style="margin-top:16px;">
-      <button type="button" class="btn btn-success" onclick="saveAdminStudentUpdate()">Update Record</button>
-    </div>
+    <div style="margin-top:16px;"><button type="button" class="btn btn-success" onclick="saveAdminStudentUpdate()">Update Record</button></div>
   </div>
 </div>
 
-<!-- ==================== TRACK / PRINT SUBMITTED FORM MODAL ==================== -->
+<!-- ==================== TRACK MODAL ==================== -->
 <div class="modal-backdrop" id="trackModal">
   <div class="modal" style="max-width:480px;">
     <h3 style="margin-top:0; color:var(--primary);">Print Filled Admission Form</h3>
@@ -751,19 +715,23 @@
 
 <script>
   const STORAGE_KEYS = {
-    APPLICATIONS: 'aradhya_apps_v2',
-    CATALOG: 'aradhya_catalog_v2',
-    CONFIG: 'aradhya_config_v2',
-    OTP_NOTIFS: 'aradhya_otp_notifs_v2'
+    APPLICATIONS: 'aradhya_apps_v3',
+    DELETED_APPS: 'aradhya_deleted_apps_v3',
+    CATALOG: 'aradhya_catalog_v3',
+    CONFIG: 'aradhya_config_v3',
+    OTP_NOTIFS: 'aradhya_otp_notifs_v3'
   };
 
   const OTP_POOL = ['Pr1506', 'Pr0708', 'Pr1611', 'Pr2105', 'Aj1506', 'Aj0708', 'Aj1611', 'Aj2105'];
-  const DEFAULT_CONFIG = { adminPassword: 'admin123' };
+  const DEFAULT_CONFIG = {
+    adminPassword: 'admin123',
+    printTitle: 'Aradhya Digital Admission Form & CSC Center',
+    printAddress: 'Chewar purab, Lalganj, Azamgarh (UP)',
+    printSubTitle: 'STUDENT ADMISSION FORM'
+  };
 
   const DEFAULT_CATALOG = {
-    "High School": {
-      "General (Class 10)": ["Hindi", "English", "Mathematics", "Science", "Social Science", "Sanskrit", "Computer", "Drawing", "Home Science"]
-    },
+    "High School": { "General (Class 10)": ["Hindi", "English", "Mathematics", "Science", "Social Science", "Sanskrit", "Computer", "Drawing", "Home Science"] },
     "Inter": {
       "Arts": ["Hindi", "English", "History", "Geography", "Political Science", "Economics", "Sociology", "Education", "Psychology", "Sanskrit"],
       "Commerce": ["Accountancy", "Business Studies", "Economics", "Mathematics", "English", "Hindi", "Computer"],
@@ -771,67 +739,68 @@
       "Science (PCB)": ["Physics", "Chemistry", "Biology", "English", "Hindi", "Computer"]
     },
     "UG": {
-      "B.A": ["Hindi", "English", "History", "Geography", "Political Science", "Economics", "Sociology", "Psychology", "Education", "Sanskrit"],
-      "B.Sc": ["Physics", "Chemistry", "Mathematics", "Botany", "Zoology", "Computer Science", "Statistics", "Electronics"],
-      "B.Com": ["Financial Accounting", "Corporate Accounting", "Business Law", "Economics", "Income Tax", "Auditing"],
-      "BCA": ["C/C++ Programming", "Java", "Data Structures", "DBMS", "Operating Systems", "Web Development"],
-      "BBA": ["Principles of Management", "Marketing", "HRM", "Financial Management", "Business Economics"]
+      "B.A": ["Hindi", "English", "History", "Geography", "Political Science", "Economics", "Sociology", "Education"],
+      "B.Sc": ["Physics", "Chemistry", "Mathematics", "Botany", "Zoology", "Computer Science"],
+      "B.Com": ["Financial Accounting", "Corporate Accounting", "Business Law", "Economics", "Income Tax"],
+      "BCA": ["C/C++ Programming", "Java", "Data Structures", "DBMS", "Web Development"],
+      "BBA": ["Principles of Management", "Marketing", "HRM", "Financial Management"]
     },
     "PG": {
-      "M.A": ["Hindi", "English", "History", "Geography", "Political Science", "Economics", "Sociology", "Education"],
-      "M.Sc": ["Physics", "Chemistry", "Mathematics", "Botany", "Zoology", "Computer Science"],
-      "M.Com": ["Advanced Accounting", "Corporate Finance", "Business Economics", "Taxation"]
+      "M.A": ["Hindi", "English", "History", "Geography", "Political Science", "Economics"],
+      "M.Sc": ["Physics", "Chemistry", "Mathematics", "Botany", "Zoology"],
+      "M.Com": ["Advanced Accounting", "Corporate Finance", "Taxation"]
     },
-    "Diploma": {
-      "Computer": ["Computer Fundamentals", "MS Office & Tally", "Programming (C/Python)", "Web Designing", "Networking"],
-      "Engineering": ["Engineering Maths", "Applied Physics", "Applied Chemistry", "Engineering Drawing", "Core Subjects"],
-      "Other": ["Trade Theory", "Practical & Project"]
-    },
-    "Pharmacy": {
-      "D.Pharma": ["Pharmaceutics", "Pharmaceutical Chemistry", "Pharmacognosy", "Human Anatomy", "Social Pharmacy", "Pharmacology"],
-      "B.Pharma": ["Pharmaceutics", "Pharmaceutical Analysis", "Medicinal Chemistry", "Pharmacology", "Pharmacognosy"]
-    },
-    "ITI": {
-      "Engineering Trades": ["Trade Theory (Electrician/Fitter/COPA)", "Workshop Calculation", "Engineering Drawing", "Employability Skills"],
-      "Non-Engineering Trades": ["Trade Theory", "Employability Skills", "Computer Practice"]
-    },
-    "Polytechnic": {
-      "Engineering": ["Applied Mathematics", "Applied Physics", "Applied Chemistry", "Engineering Graphics", "Core Branch Subjects"],
-      "Other": ["Core Subjects", "Workshop Practice", "Project"]
-    },
-    "B.Ed": {
-      "General": ["Childhood & Growing Up", "Contemporary India", "Learning & Teaching", "Pedagogy Subjects", "Assessment for Learning"]
-    },
-    "D.El.Ed": {
-      "General": ["Childhood Development", "Indian Society", "Hindi & English Teaching", "Mathematics Teaching", "EVS & ICT"]
-    },
-    "Other": {
-      "General": ["Hindi", "English", "Math", "Science", "Computer"]
-    }
+    "Diploma": { "Computer": ["MS Office & Tally", "Programming", "Web Designing"], "Engineering": ["Applied Maths", "Applied Physics", "Drawing"], "Other": ["Trade Theory"] },
+    "Pharmacy": { "D.Pharma": ["Pharmaceutics", "Pharmaceutical Chemistry", "Pharmacognosy", "Human Anatomy"], "B.Pharma": ["Pharmaceutics", "Pharmacology", "Medicinal Chemistry"] },
+    "ITI": { "Engineering Trades": ["Trade Theory", "Workshop Calculation", "Engineering Drawing"], "Non-Engineering Trades": ["Trade Theory", "Employability Skills"] },
+    "Polytechnic": { "Engineering": ["Applied Maths", "Applied Physics", "Graphics", "Core Branch"], "Other": ["Core Subjects"] },
+    "B.Ed": { "General": ["Childhood & Growing Up", "Contemporary India", "Learning & Teaching", "Pedagogy"] },
+    "D.El.Ed": { "General": ["Childhood Development", "Hindi & English Teaching", "Mathematics Teaching", "EVS"] },
+    "Other": { "General": ["Hindi", "English", "Math", "Science", "Computer"] }
   };
 
   const CASTE_BY_CATEGORY = {
-    "General": ["Brahmin", "Kshatriya / Thakur", "Vaishya / Gupta", "Kayastha", "Bhumihar", "Other (Type Manually)"],
-    "OBC": ["Yadav", "Kurmi", "Maurya / Kushwaha", "Jaiswal", "Viswakarma", "Nishad", "Pal", "Ansari", "Other (Type Manually)"],
-    "SC": ["Jatav / Chamar", "Pasi", "Dhobi", "Kori", "Valmiki", "Other (Type Manually)"],
-    "ST": ["Gond", "Tharu", "Kharwar", "Saharia", "Other (Type Manually)"],
-    "EWS": ["General (EWS)", "Other (Type Manually)"]
+    "General": [
+      "Brahmin", "Pandit", "Mishra", "Tiwari", "Dubey", "Shukla", "Tripathi", "Pathak", "Chaubey",
+      "Kshatriya / Rajput / Thakur", "Singh", "Bhumihar", "Tyagi", "Vaishya / Gupta", "Agarwal",
+      "Jain", "Khandelwal", "Maheshwari", "Kayastha / Srivastava", "Sindhi", "Punjabi Khatri",
+      "Other (Type Manually)"
+    ],
+    "OBC": [
+      "Yadav / Ahir", "Kurmi", "Patel", "Maurya / Kushwaha / Shakya / Saini", "Jaiswal", "Kalar",
+      "Vishwakarma / Sharma / Lohar", "Nishad / Kewat / Mallah / Bind", "Pal / Gadariya", "Prajapati / Kumhar",
+      "Teli / Sahu", "Nai / Savita / Sain", "Rajbhar / Bhar", "Chaurasia", "Gupta (OBC)", "Gujjar",
+      "Jat", "Lodhi", "Mali", "Sonar / Swarnkar", "Tamboli", "Ansari / Momin", "Qureshi", "Other (Type Manually)"
+    ],
+    "SC": [
+      "Jatav / Chamar / Charmakar", "Pasi", "Dhobi / Rajak", "Kori / Koli", "Valmiki / Balmiki",
+      "Khatik", "Dhanuk", "Gond (SC)", "Dusadh", "Dom", "Musahar", "Kol", "Badi", "Basor",
+      "Belwar", "Chero", "Karwal", "Nat", "Saharya", "Other (Type Manually)"
+    ],
+    "ST": [
+      "Gond", "Tharu", "Kharwar", "Saharia / Sahariya", "Buksa", "Bhotia", "Jaunsari", "Raji",
+      "Agariya", "Baiga", "Paharia", "Parahiya", "Other (Type Manually)"
+    ],
+    "EWS": [
+      "General (EWS)", "Brahmin (EWS)", "Kshatriya / Thakur (EWS)", "Vaishya / Gupta (EWS)",
+      "Bhumihar (EWS)", "Kayastha (EWS)", "Other (Type Manually)"
+    ]
   };
 
   const DISTRICTS_BY_STATE = {
-    "Uttar Pradesh": ["Azamgarh", "Varanasi", "Jaunpur", "Mau", "Ghazipur", "Gorakhpur", "Lucknow", "Prayagraj", "Other"],
-    "Bihar": ["Patna", "Gaya", "Siwan", "Saran", "Buxar", "Other"],
-    "Madhya Pradesh": ["Bhopal", "Indore", "Rewa", "Satna", "Other"],
+    "Uttar Pradesh": ["Azamgarh", "Varanasi", "Jaunpur", "Mau", "Ghazipur", "Gorakhpur", "Lucknow", "Other"],
+    "Bihar": ["Patna", "Gaya", "Siwan", "Other"],
+    "Madhya Pradesh": ["Bhopal", "Indore", "Rewa", "Other"],
     "Delhi": ["New Delhi", "North Delhi", "South Delhi", "East Delhi", "West Delhi"],
     "Other": ["Other District"]
   };
 
   const BLOCKS_BY_DISTRICT = {
-    "Azamgarh": ["Lalganj", "Thekma", "Tarwa", "Mehnagar", "Palhani", "Sathiyaon", "Rani Ki Sarai", "Tahbarpur", "Mohammadpur", "Martinganj", "Phulpur", "Pawai", "Atraulia", "Koilsa", "Bilariyaganj", "Maharajganj", "Haraiya", "Azmatgarh", "Jahanaganj", "Other"],
-    "Varanasi": ["Pindra", "Cholapur", "Chiraigaon", "Harhua", "Kashi Vidyapeeth", "Sevapuri", "Baragaon", "Other"],
-    "Jaunpur": ["Shahganj", "Kerakat", "Mariahu", "Machhlishahr", "Badlapur", "Other"],
-    "Mau": ["Kopaganj", "Ghosi", "Muhammadabad Gohna", "Dohrighat", "Other"],
-    "Ghazipur": ["Saidpur", "Sadat", "Jakhania", "Mohammadabad", "Other"]
+    "Azamgarh": ["Lalganj", "Thekma", "Tarwa", "Mehnagar", "Palhani", "Sathiyaon", "Rani Ki Sarai", "Tahbarpur", "Martinganj", "Phulpur", "Other"],
+    "Varanasi": ["Pindra", "Cholapur", "Chiraigaon", "Harhua", "Other"],
+    "Jaunpur": ["Shahganj", "Kerakat", "Mariahu", "Other"],
+    "Mau": ["Kopaganj", "Ghosi", "Other"],
+    "Ghazipur": ["Saidpur", "Sadat", "Other"]
   };
 
   let isOtpVerified = false;
@@ -840,40 +809,64 @@
   let editingAppId = null;
   let pendingSubmissionData = null;
 
-  const getConfig = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG)) || { ...DEFAULT_CONFIG };
+  const getConfig = () => ({ ...DEFAULT_CONFIG, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG)) || {}) });
+  const saveConfig = c => localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(c));
   const getCatalog = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.CATALOG)) || JSON.parse(JSON.stringify(DEFAULT_CATALOG));
   const saveCatalog = c => localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(c));
   const getApps = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.APPLICATIONS)) || [];
   const saveApps = a => localStorage.setItem(STORAGE_KEYS.APPLICATIONS, JSON.stringify(a));
+  const getDeletedApps = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.DELETED_APPS)) || [];
+  const saveDeletedApps = d => localStorage.setItem(STORAGE_KEYS.DELETED_APPS, JSON.stringify(d));
   const getNotifs = () => JSON.parse(localStorage.getItem(STORAGE_KEYS.OTP_NOTIFS)) || [];
   const saveNotifs = n => localStorage.setItem(STORAGE_KEYS.OTP_NOTIFS, JSON.stringify(n));
 
-  // Auto Application ID: AP21052027001, AP21052027002...
+  function applyHeaderConfig() {
+    const cfg = getConfig();
+    document.getElementById('portalHeaderTitle').textContent = cfg.printTitle;
+    document.getElementById('portalHeaderSubtitle').textContent = `${cfg.printAddress} | Online Student Admission Portal`;
+    const tInp = document.getElementById('cfgPrintTitle');
+    const aInp = document.getElementById('cfgPrintAddress');
+    const sInp = document.getElementById('cfgPrintSubTitle');
+    if (tInp) tInp.value = cfg.printTitle;
+    if (aInp) aInp.value = cfg.printAddress;
+    if (sInp) sInp.value = cfg.printSubTitle;
+  }
+
+  function savePrintHeaderConfig() {
+    const cfg = getConfig();
+    cfg.printTitle = document.getElementById('cfgPrintTitle').value.trim() || DEFAULT_CONFIG.printTitle;
+    cfg.printAddress = document.getElementById('cfgPrintAddress').value.trim() || DEFAULT_CONFIG.printAddress;
+    cfg.printSubTitle = document.getElementById('cfgPrintSubTitle').value.trim() || DEFAULT_CONFIG.printSubTitle;
+    saveConfig(cfg);
+    applyHeaderConfig();
+    alert('Print Header settings save ho gayi hain! Ab Print/PDF par yahi header aayega.');
+  }
+
   function generateNextAppId() {
-    const seq = String(getApps().length + 1).padStart(3, '0');
-    return `AP21052027${seq}`;
+    const allIds = [...getApps(), ...getDeletedApps()].map(a => a.appId);
+    let counter = allIds.length + 1;
+    let candidate = `AP21052027${String(counter).padStart(3, '0')}`;
+    while (allIds.includes(candidate)) { counter++; candidate = `AP21052027${String(counter).padStart(3, '0')}`; }
+    return candidate;
   }
 
   function refreshAppIdBadge() {
     document.getElementById('liveAppIdBadge').textContent = `Application ID: ${generateNextAppId()}`;
   }
 
-  function updateNotifCountBadge() {
-    const openCount = getNotifs().filter(n => !n.verified).length;
-    const el = document.getElementById('notifCountBadge');
-    if (el) el.textContent = openCount;
+  function updateBadges() {
+    const nEl = document.getElementById('notifCountBadge');
+    const tEl = document.getElementById('trashCountBadge');
+    if (nEl) nEl.textContent = getNotifs().filter(n => !n.verified).length;
+    if (tEl) tEl.textContent = getDeletedApps().length;
   }
 
-  // ==================== COURSE / STREAM / SUBJECTS & HIGH SCHOOL RULE ====================
   function populateCourses() {
     const catalog = getCatalog();
     const sel = document.getElementById('course');
     const prev = sel.value;
     sel.innerHTML = '<option value="">-- Select Course --</option>';
-    Object.keys(catalog).forEach(c => {
-      const opt = document.createElement('option');
-      opt.value = c; opt.textContent = c; sel.appendChild(opt);
-    });
+    Object.keys(catalog).forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o); });
     if (prev && catalog[prev]) sel.value = prev;
   }
 
@@ -885,27 +878,17 @@
     document.getElementById('subjectChips').innerHTML = '';
     document.getElementById('selectedSubjectsSummary').textContent = '';
 
-    // High School rule: hide Previous Academic Details
     const isHighSchool = course === 'High School';
-    const acadCard = document.getElementById('academicSectionCard');
-    const hsNote = document.getElementById('highSchoolAcademicNote');
-    acadCard.classList.toggle('hidden', isHighSchool);
-    hsNote.classList.toggle('hidden', !isHighSchool);
-    acadCard.querySelectorAll('input, select').forEach(el => {
-      if (el.classList.contains('ac-per')) return;
-      el.required = !isHighSchool;
+    document.getElementById('academicSectionCard').classList.toggle('hidden', isHighSchool);
+    document.getElementById('highSchoolAcademicNote').classList.toggle('hidden', !isHighSchool);
+    document.querySelectorAll('#academicSectionCard input, #academicSectionCard select').forEach(el => {
+      if (!el.classList.contains('ac-per')) el.required = !isHighSchool;
     });
 
     if (!course || !catalog[course]) return;
     const streams = Object.keys(catalog[course]);
-    streams.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s; opt.textContent = s; streamSel.appendChild(opt);
-    });
-    if (streams.length === 1) {
-      streamSel.value = streams[0];
-      onStreamChange();
-    }
+    streams.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; streamSel.appendChild(o); });
+    if (streams.length === 1) { streamSel.value = streams[0]; onStreamChange(); }
   }
 
   function onStreamChange() {
@@ -916,21 +899,18 @@
     container.innerHTML = '';
     document.getElementById('selectedSubjectsSummary').textContent = '';
     if (!course || !stream || !catalog[course]?.[stream]) return;
-    document.getElementById('subjectHint').textContent = `${course} (${stream}) ke subjects — tick karein:`;
     catalog[course][stream].forEach(sub => addSubjectChip(sub, false));
   }
 
   function addSubjectChip(subName, checked = true) {
     const container = document.getElementById('subjectChips');
-    const exists = Array.from(container.querySelectorAll('input[type="checkbox"]')).some(cb => cb.value.toLowerCase() === subName.toLowerCase());
-    if (exists) return;
+    if (Array.from(container.querySelectorAll('input[type="checkbox"]')).some(cb => cb.value.toLowerCase() === subName.toLowerCase())) return;
     const label = document.createElement('label');
     label.className = 'chip' + (checked ? ' selected' : '');
     const cb = document.createElement('input');
     cb.type = 'checkbox'; cb.value = subName; cb.checked = checked;
     cb.onchange = () => { label.classList.toggle('selected', cb.checked); updateSelectedSubjectsSummary(); };
-    label.appendChild(cb);
-    label.appendChild(document.createTextNode(subName));
+    label.appendChild(cb); label.appendChild(document.createTextNode(subName));
     container.appendChild(label);
     updateSelectedSubjectsSummary();
   }
@@ -938,18 +918,15 @@
   function addCustomSubject() {
     const inp = document.getElementById('customSubjectInput');
     if (!inp.value.trim()) return;
-    addSubjectChip(inp.value.trim(), true);
-    inp.value = '';
+    addSubjectChip(inp.value.trim(), true); inp.value = '';
   }
 
   const getSelectedSubjects = () => Array.from(document.querySelectorAll('#subjectChips input[type="checkbox"]:checked')).map(cb => cb.value);
-
   function updateSelectedSubjectsSummary() {
     const subs = getSelectedSubjects();
     document.getElementById('selectedSubjectsSummary').textContent = subs.length ? `Selected Subjects (${subs.length}): ${subs.join(', ')}` : '';
   }
 
-  // ==================== PERSONAL DETAILS & AADHAAR ====================
   function calculateAge() {
     const val = document.getElementById('dob').value;
     if (!val) { document.getElementById('age').value = ''; return; }
@@ -965,18 +942,14 @@
     const sel = document.getElementById('caste');
     const man = document.getElementById('manualCaste');
     man.classList.add('hidden'); man.required = false;
-    sel.innerHTML = '<option value="">-- Select Caste --</option>';
-    (CASTE_BY_CATEGORY[cat] || []).forEach(c => {
-      const opt = document.createElement('option');
-      opt.value = c; opt.textContent = c; sel.appendChild(opt);
-    });
+    sel.innerHTML = '<option value="">-- Select Caste / Sub-Category --</option>';
+    (CASTE_BY_CATEGORY[cat] || []).forEach(c => { const o = document.createElement('option'); o.value = c.trim(); o.textContent = c.trim(); sel.appendChild(o); });
   }
 
   function toggleManualCaste() {
     const isMan = document.getElementById('caste').value === 'Other (Type Manually)';
     const man = document.getElementById('manualCaste');
-    man.classList.toggle('hidden', !isMan);
-    man.required = isMan;
+    man.classList.toggle('hidden', !isMan); man.required = isMan;
   }
 
   function toggleSpouseField() {
@@ -998,7 +971,7 @@
     const err = document.getElementById('aadhaarError');
     if (inp.value.length === 12) {
       const dup = getApps().some(a => a.aadhaar === inp.value);
-      err.textContent = dup ? 'Is Aadhaar number se ek application pehle hi submit ho chuki hai!' : '';
+      err.textContent = dup ? 'Is Aadhaar number se ek active application pehle hi maujood hai!' : '';
     } else err.textContent = '';
   }
 
@@ -1009,14 +982,11 @@
     btn.textContent = inp.type === 'password' ? 'Show' : 'Hide';
   }
 
-  // ==================== ADDRESS ====================
   function onStateChange(prefix) {
     const state = document.getElementById(`${prefix}State`).value;
     const distSel = document.getElementById(`${prefix}Dist`);
     distSel.innerHTML = '<option value="">-- Select District --</option>';
-    (DISTRICTS_BY_STATE[state] || ["Other District"]).forEach(d => {
-      const opt = document.createElement('option'); opt.value = d; opt.textContent = d; distSel.appendChild(opt);
-    });
+    (DISTRICTS_BY_STATE[state] || ["Other District"]).forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; distSel.appendChild(o); });
     if (state === 'Uttar Pradesh') distSel.value = 'Azamgarh';
     onDistChange(prefix);
   }
@@ -1025,9 +995,7 @@
     const dist = document.getElementById(`${prefix}Dist`).value;
     const blockSel = document.getElementById(`${prefix}Block`);
     blockSel.innerHTML = '<option value="">-- Select Block --</option>';
-    (BLOCKS_BY_DISTRICT[dist] || ["Other Block"]).forEach(b => {
-      const opt = document.createElement('option'); opt.value = b; opt.textContent = b; blockSel.appendChild(opt);
-    });
+    (BLOCKS_BY_DISTRICT[dist] || ["Other Block"]).forEach(b => { const o = document.createElement('option'); o.value = b; o.textContent = b; blockSel.appendChild(o); });
   }
 
   function toggleSameAddress() {
@@ -1037,13 +1005,10 @@
     wrap.querySelectorAll('input, select').forEach(el => { el.required = !checked; });
   }
 
-  // ==================== ACADEMIC DETAILS (Auto Years 2000 to Current+1) ====================
   function getDynamicYearsOptions() {
     const maxYear = new Date().getFullYear() + 1;
     let opts = '';
-    for (let y = maxYear; y >= 2000; y--) {
-      opts += `<option value="${y}">${y}</option>`;
-    }
+    for (let y = maxYear; y >= 2000; y--) opts += `<option value="${y}">${y}</option>`;
     return opts;
   }
 
@@ -1052,30 +1017,14 @@
     const isHighSchool = document.getElementById('course').value === 'High School';
     const tr = document.createElement('tr');
     tr.innerHTML = `
-      <td>
-        <select class="ac-course" ${isHighSchool ? '' : 'required'}>
-          <option value="High School (10th)">High School (10th)</option>
-          <option value="Intermediate (12th)">Intermediate (12th)</option>
-          <option value="UG (Graduation)">UG (Graduation)</option>
-          <option value="PG (Post Graduation)">PG (Post Graduation)</option>
-          <option value="Diploma / ITI">Diploma / ITI</option>
-          <option value="Other">Other</option>
-        </select>
-      </td>
-      <td><input type="text" class="ac-school" ${isHighSchool ? '' : 'required'} placeholder="School/College" /></td>
-      <td>
-        <select class="ac-board" ${isHighSchool ? '' : 'required'}>
-          <option value="UP Board">UP Board</option><option value="CBSE">CBSE</option>
-          <option value="ICSE">ICSE</option><option value="VBSPU Jaunpur">VBSPU</option>
-          <option value="MSDSU Azamgarh">MSDSU</option><option value="BTEUP">BTEUP</option>
-          <option value="Other">Other</option>
-        </select>
-      </td>
+      <td><select class="ac-course" ${isHighSchool ? '' : 'required'}><option>High School (10th)</option><option>Intermediate (12th)</option><option>UG</option><option>PG</option><option>Diploma / ITI</option><option>Other</option></select></td>
+      <td><input type="text" class="ac-school" ${isHighSchool ? '' : 'required'} /></td>
+      <td><select class="ac-board" ${isHighSchool ? '' : 'required'}><option>UP Board</option><option>CBSE</option><option>ICSE</option><option>VBSPU</option><option>MSDSU</option><option>BTEUP</option><option>Other</option></select></td>
       <td><select class="ac-year" ${isHighSchool ? '' : 'required'}>${getDynamicYearsOptions()}</select></td>
-      <td><input type="text" class="ac-roll" ${isHighSchool ? '' : 'required'} placeholder="Roll No" style="min-width:85px;" /></td>
-      <td><input type="number" class="ac-mm" ${isHighSchool ? '' : 'required'} min="1" placeholder="MM" style="min-width:70px;" oninput="calcRowPercent(this)" /></td>
-      <td><input type="number" class="ac-obt" ${isHighSchool ? '' : 'required'} min="0" placeholder="Obt" style="min-width:70px;" oninput="calcRowPercent(this)" /></td>
-      <td><input type="text" class="ac-per" readonly placeholder="%" style="min-width:68px;" /></td>
+      <td><input type="text" class="ac-roll" ${isHighSchool ? '' : 'required'} style="min-width:80px;" /></td>
+      <td><input type="number" class="ac-mm" ${isHighSchool ? '' : 'required'} min="1" style="min-width:65px;" oninput="calcRowPercent(this)" /></td>
+      <td><input type="number" class="ac-obt" ${isHighSchool ? '' : 'required'} min="0" style="min-width:65px;" oninput="calcRowPercent(this)" /></td>
+      <td><input type="text" class="ac-per" readonly style="min-width:65px;" /></td>
       <td><button type="button" class="btn btn-secondary btn-sm" onclick="removeAcademicRow(this)">X</button></td>
     `;
     tbody.appendChild(tr);
@@ -1093,147 +1042,114 @@
     tr.querySelector('.ac-per').value = (mm > 0 && obt >= 0 && obt <= mm) ? ((obt / mm) * 100).toFixed(2) + '%' : '';
   }
 
-  // ==================== FILE UPLOAD ====================
   function handleFileUpload(input, maxKb, previewId, errorId, storageProp) {
     const file = input.files[0];
     const errEl = document.getElementById(errorId);
     const imgEl = document.getElementById(previewId);
     errEl.textContent = ''; imgEl.style.display = 'none'; uploadedFiles[storageProp] = '';
     if (!file) return;
-    if (file.size / 1024 > maxKb) {
-      errEl.textContent = `File size ${(file.size / 1024).toFixed(0)} KB hai! Max ${maxKb} KB allowed hai.`;
-      input.value = ''; return;
-    }
+    if (file.size / 1024 > maxKb) { errEl.textContent = `Max ${maxKb} KB allowed.`; input.value = ''; return; }
     const reader = new FileReader();
     reader.onload = e => { uploadedFiles[storageProp] = e.target.result; imgEl.src = e.target.result; imgEl.style.display = 'inline-block'; };
     reader.readAsDataURL(file);
   }
 
-  // ==================== OTP POOL & ADMIN NOTIFICATION ====================
   function resetOtpState() {
-    isOtpVerified = false;
-    activeAssignedOtp = null;
+    isOtpVerified = false; activeAssignedOtp = null;
     const st = document.getElementById('otpStatus');
-    st.className = 'error-text';
-    st.textContent = 'Form submit se pehle Mobile OTP verify karna zaroori hai.';
+    st.className = 'error-text'; st.textContent = 'Form submit se pehle Mobile OTP verify karna zaroori hai.';
   }
 
   function sendOtpRequest() {
     const mob = document.getElementById('studentMobile').value.replace(/\D/g, '');
-    if (mob.length !== 10) { alert('Kripya sahi 10-digit mobile number dalein.'); return; }
+    if (mob.length !== 10) { alert('Sahi 10-digit mobile number dalein.'); return; }
     const sName = `${document.getElementById('firstName').value.trim()} ${document.getElementById('lastName').value.trim()}`.trim() || 'Student';
     const course = document.getElementById('course').value || 'Not Selected';
     const stream = document.getElementById('stream').value || '';
-
-    // Pick a deterministic-random OTP from the fixed 8-code pool
     const randomOtp = OTP_POOL[Math.floor(Math.random() * OTP_POOL.length)];
     activeAssignedOtp = randomOtp;
 
     const notifs = getNotifs();
     notifs.unshift({
-      id: 'N' + Date.now(),
-      appId: generateNextAppId(),
-      studentName: sName,
-      mobile: '+91 ' + mob,
-      courseStream: stream ? `${course} (${stream})` : course,
-      otp: randomOtp,
-      requestedAt: new Date().toLocaleString('en-IN'),
-      verified: false
+      id: 'N' + Date.now(), appId: generateNextAppId(), studentName: sName,
+      mobile: '+91 ' + mob, courseStream: stream ? `${course} (${stream})` : course,
+      otp: randomOtp, requestedAt: new Date().toLocaleString('en-IN'), verified: false
     });
-    saveNotifs(notifs);
-    updateNotifCountBadge();
+    saveNotifs(notifs); updateBadges();
 
     document.getElementById('otpPanel').style.display = 'block';
     document.getElementById('otpInput').focus();
-    alert('OTP request Admin Portal (New Admission Notifications) mein bhej di gayi hai. Center se apna 6-character OTP lekar Verify karein.');
+    alert('OTP request Admin Portal mein bhej di gayi hai. Center se OTP lekar verify karein.');
   }
 
   function verifyStudentOtp() {
     const entered = document.getElementById('otpInput').value.trim();
-    if (!entered) { alert('Kripya OTP dalein.'); return; }
-    if (entered === activeAssignedOtp) {
+    if (entered && entered === activeAssignedOtp) {
       isOtpVerified = true;
       const st = document.getElementById('otpStatus');
-      st.className = 'success-text';
-      st.textContent = 'Mobile Number Verified Successfully!';
+      st.className = 'success-text'; st.textContent = 'OTP Verified! Ab aap Preview & Final Submit kar sakte hain.';
       document.getElementById('otpPanel').style.display = 'none';
-
       const mob = '+91 ' + document.getElementById('studentMobile').value.replace(/\D/g, '');
       const notifs = getNotifs();
       const target = notifs.find(n => n.mobile === mob && n.otp === activeAssignedOtp && !n.verified);
-      if (target) { target.verified = true; saveNotifs(notifs); updateNotifCountBadge(); }
-    } else {
-      isOtpVerified = false;
-      alert('Galat OTP! Kripya Center se prapt sahi 6-character OTP dalein.');
-    }
+      if (target) { target.verified = true; saveNotifs(notifs); updateBadges(); }
+    } else alert('Galat OTP!');
   }
 
-  // ==================== COLLECT, PREVIEW & PRINT FULL ADMISSION FORM ====================
   function collectFormData() {
     const subjects = getSelectedSubjects();
-    if (!subjects.length) { alert('Kam se kam ek Subject zaroor chunein.'); return null; }
+    if (!subjects.length) { alert('Kam se kam ek Subject chunein.'); return null; }
     const aadhaar = document.getElementById('aadhaar').value.replace(/\D/g, '');
-    if (aadhaar.length !== 12) { alert('Sahi 12-digit Aadhaar Number dalein.'); return null; }
-    if (getApps().some(a => a.aadhaar === aadhaar)) {
-      alert('Is Aadhaar number se pehle hi ek application submit ho chuki hai!');
-      return null;
-    }
-    if (!isOtpVerified) {
-      alert('Kripya submit se pehle Mobile OTP verify karein.');
-      return null;
-    }
+    if (aadhaar.length !== 12) { alert('Sahi 12-digit Aadhaar dalein.'); return null; }
+    if (getApps().some(a => a.aadhaar === aadhaar)) { alert('Is Aadhaar se active form pehle hi hai.'); return null; }
+    if (!isOtpVerified) { alert('Mobile OTP verify karein.'); return null; }
 
     const casteSel = document.getElementById('caste').value;
     const finalCaste = casteSel === 'Other (Type Manually)' ? document.getElementById('manualCaste').value.trim() : casteSel;
-    const presAddr = `${document.getElementById('presVillage').value}, Post: ${document.getElementById('presPost').value}, Block: ${document.getElementById('presBlock').value}, Dist: ${document.getElementById('presDist').value}, ${document.getElementById('presState').value} - ${document.getElementById('presPin').value}`;
+
+    const presVillage = document.getElementById('presVillage').value.trim();
+    const presPost = document.getElementById('presPost').value.trim();
+    const presBlock = document.getElementById('presBlock').value;
+    const presDist = document.getElementById('presDist').value;
+    const presState = document.getElementById('presState').value;
+    const presPin = document.getElementById('presPin').value.trim();
+    const presAddr = `Village: ${presVillage}, Post: ${presPost}, Block/Tehsil: ${presBlock}, District: ${presDist}, State: ${presState} - ${presPin}`;
+
     const sameAddr = document.getElementById('sameAddressCheck').checked;
-    const permAddr = sameAddr ? presAddr : `${document.getElementById('permVillage').value}, Post: ${document.getElementById('permPost').value}, Block: ${document.getElementById('permBlock').value}, Dist: ${document.getElementById('permDist').value}, ${document.getElementById('permState').value} - ${document.getElementById('permPin').value}`;
+    const permAddr = sameAddr
+      ? presAddr
+      : `Village: ${document.getElementById('permVillage').value.trim()}, Post: ${document.getElementById('permPost').value.trim()}, Block/Tehsil: ${document.getElementById('permBlock').value}, District: ${document.getElementById('permDist').value}, State: ${document.getElementById('permState').value} - ${document.getElementById('permPin').value.trim()}`;
 
     const isHighSchool = document.getElementById('course').value === 'High School';
     const academics = isHighSchool ? [] : Array.from(document.querySelectorAll('#academicTbody tr')).map(tr => ({
-      course: tr.querySelector('.ac-course').value,
-      school: tr.querySelector('.ac-school').value.trim(),
-      board: tr.querySelector('.ac-board').value,
-      year: tr.querySelector('.ac-year').value,
-      roll: tr.querySelector('.ac-roll').value.trim(),
-      mm: tr.querySelector('.ac-mm').value,
-      obt: tr.querySelector('.ac-obt').value,
-      per: tr.querySelector('.ac-per').value
+      course: tr.querySelector('.ac-course').value, school: tr.querySelector('.ac-school').value.trim(),
+      board: tr.querySelector('.ac-board').value, year: tr.querySelector('.ac-year').value,
+      roll: tr.querySelector('.ac-roll').value.trim(), mm: tr.querySelector('.ac-mm').value,
+      obt: tr.querySelector('.ac-obt').value, per: tr.querySelector('.ac-per').value
     }));
 
+    const studentMobileRaw = document.getElementById('studentMobile').value.trim();
+    const parentsMobileRaw = document.getElementById('parentsMobile').value.trim();
+
     return {
-      appId: generateNextAppId(),
-      submittedAt: new Date().toLocaleString('en-IN'),
-      submittedTimestamp: Date.now(),
-      status: 'Pending',
-      session: document.getElementById('session').value,
-      course: document.getElementById('course').value,
-      stream: document.getElementById('stream').value,
-      subjects,
-      title: document.getElementById('title').value,
-      firstName: document.getElementById('firstName').value.trim(),
-      lastName: document.getElementById('lastName').value.trim(),
-      dob: document.getElementById('dob').value,
-      age: document.getElementById('age').value,
-      gender: document.getElementById('gender').value,
-      nationality: document.getElementById('nationality').value,
-      religion: document.getElementById('religion').value,
-      category: document.getElementById('category').value,
-      caste: finalCaste,
-      maritalStatus: document.getElementById('maritalStatus').value,
-      spouseName: document.getElementById('spouseName').value.trim(),
-      aadhaar,
-      aadhaarLast4: maskLast4(aadhaar),
-      email: document.getElementById('email').value.trim(),
-      bloodGroup: document.getElementById('bloodGroup').value,
-      studentMobile: '+91 ' + document.getElementById('studentMobile').value.trim(),
-      parentsMobile: '+91 ' + document.getElementById('parentsMobile').value.trim(),
+      appId: generateNextAppId(), submittedAt: new Date().toLocaleString('en-IN'), submittedTimestamp: Date.now(),
+      status: 'Pending', session: document.getElementById('session').value, course: document.getElementById('course').value,
+      stream: document.getElementById('stream').value, subjects, title: document.getElementById('title').value,
+      firstName: document.getElementById('firstName').value.trim(), lastName: document.getElementById('lastName').value.trim(),
+      dob: document.getElementById('dob').value, age: document.getElementById('age').value,
+      gender: document.getElementById('gender').value, nationality: document.getElementById('nationality').value,
+      religion: document.getElementById('religion').value, category: document.getElementById('category').value,
+      caste: finalCaste, maritalStatus: document.getElementById('maritalStatus').value,
+      spouseName: document.getElementById('spouseName').value.trim(), aadhaar, aadhaarLast4: maskLast4(aadhaar),
+      email: document.getElementById('email').value.trim(), bloodGroup: document.getElementById('bloodGroup').value,
+      countryCode: '+91',
+      studentMobileRaw,
+      studentMobile: `+91 ${studentMobileRaw}`,
+      parentsMobileRaw,
+      parentsMobile: `+91 ${parentsMobileRaw}`,
       fatherName: `${document.getElementById('fatherFirst').value.trim()} ${document.getElementById('fatherLast').value.trim()}`.trim(),
       motherName: `${document.getElementById('motherFirst').value.trim()} ${document.getElementById('motherLast').value.trim()}`.trim(),
-      presentAddress: presAddr,
-      permanentAddress: permAddr,
-      academics,
-      files: { ...uploadedFiles },
+      presentAddress: presAddr, permanentAddress: permAddr, academics, files: { ...uploadedFiles },
       examData: { examRoll: '', examCenter: '', admitStatus: 'Not Issued' },
       resultData: { totalMarks: '', obtainedMarks: '', resultStatus: 'Awaited' },
       scholarshipData: { isScholarship: 'No', regNo: '', remarks: '' }
@@ -1241,74 +1157,88 @@
   }
 
   function renderFullAdmissionFormSheet(data) {
+    const cfg = getConfig();
     const fullName = `${data.title} ${data.firstName} ${data.lastName}`.trim();
-    const acadRows = (data.academics && data.academics.length)
-      ? `<h4 style="margin:10px 0 6px;">Previous Academic Qualifications</h4>
+    const cc = data.countryCode || '+91';
+    const sMob = data.studentMobileRaw || (data.studentMobile || '').replace(/^\+91\s*/, '');
+    const pMob = data.parentsMobileRaw || (data.parentsMobile || '').replace(/^\+91\s*/, '');
+
+    const acadTable = (data.academics && data.academics.length)
+      ? `<div class="print-sec-title">Previous Academic Qualifications</div>
          <table class="print-table">
-           <tr><th>Exam</th><th>School/College</th><th>Board/Univ</th><th>Year</th><th>Roll No</th><th>Obt/MM</th><th>%</th></tr>
-           ${data.academics.map(a => `<tr><td>${a.course}</td><td>${a.school}</td><td>${a.board}</td><td>${a.year}</td><td>${a.roll}</td><td>${a.obt}/${a.mm}</td><td>${a.per}</td></tr>`).join('')}
+           <tr><th>Exam</th><th>School / College</th><th>Board / Univ</th><th>Year</th><th>Roll No</th><th>Max Marks</th><th>Obt. Marks</th><th>%</th></tr>
+           ${data.academics.map(a => `<tr><td>${a.course}</td><td>${a.school}</td><td>${a.board}</td><td>${a.year}</td><td>${a.roll}</td><td>${a.mm}</td><td>${a.obt}</td><td>${a.per}</td></tr>`).join('')}
          </table>`
-      : `<p style="font-size:0.84rem; margin:8px 0;"><strong>Previous Academic Qualifications:</strong> Not Applicable (High School Admission)</p>`;
+      : `<div class="print-sec-title">Previous Academic Qualifications</div>
+         <table class="print-table"><tr><td>Not Applicable (High School Admission)</td></tr></table>`;
+
+    const declarationEnglish = `I, <strong>${fullName}</strong>, Son/Daughter/Ward of <strong>${data.fatherName}</strong>, resident of <strong>${data.presentAddress}</strong>, hereby declare that all the information and particulars furnished above are true, correct, and complete to the best of my knowledge and belief. I understand that any false statement or suppressed fact may lead to cancellation of my admission.`;
 
     return `
       <div class="print-header">
-        <h2>Aradhya Digital Admission Form &amp; CSC Center</h2>
-        <div>Chewar purab, Lalganj, Azamgarh (UP)</div>
-        <div style="margin-top:4px; font-weight:700;">ADMISSION FORM | Application ID: ${data.appId} | Status: ${data.status}</div>
+        <h2>${cfg.printTitle}</h2>
+        <div>${cfg.printAddress} | <strong>${cfg.printSubTitle}</strong></div>
+        <div>App ID: <strong>${data.appId}</strong> | Session: ${data.session} | Status: ${data.status} | Submitted: ${data.submittedAt}</div>
       </div>
 
+      <div class="print-sec-title">1. Course &amp; Subjects</div>
       <table class="print-table">
-        <tr>
-          <th>Session</th><td>${data.session}</td>
-          <th>Submit Date/Time</th><td>${data.submittedAt}</td>
-          <td rowspan="4" style="width:120px; text-align:center;">
-            ${data.files?.photoData ? `<img src="${data.files.photoData}" style="max-height:105px; max-width:105px;" />` : 'Photo'}
-          </td>
-        </tr>
-        <tr>
-          <th>Course</th><td>${data.course}</td>
-          <th>Stream / Branch</th><td>${data.stream}</td>
-        </tr>
-        <tr>
-          <th>Subjects</th><td colspan="3"><strong>${data.subjects.join(', ')}</strong></td>
-        </tr>
-        <tr>
-          <th>Student Name</th><td>${fullName}</td>
-          <th>DOB / Age</th><td>${data.dob} (${data.age})</td>
-        </tr>
-        <tr>
-          <th>Gender / Blood</th><td>${data.gender} / ${data.bloodGroup || '-'}</td>
-          <th>Nationality / Religion</th><td>${data.nationality} / ${data.religion}</td>
-          <td rowspan="2" style="text-align:center;">
-            ${data.files?.signData ? `<img src="${data.files.signData}" style="max-height:42px; max-width:105px;" /><div style="font-size:10px;">Signature</div>` : 'Sign'}
-          </td>
-        </tr>
-        <tr>
-          <th>Category / Caste</th><td>${data.category} / ${data.caste}</td>
-          <th>Marital Status</th><td>${data.maritalStatus}${data.spouseName ? ` (${data.spouseName})` : ''}</td>
-        </tr>
-        <tr>
-          <th>Aadhaar (Last 4)</th><td><strong>${data.aadhaarLast4}</strong></td>
-          <th>Email ID</th><td colspan="2">${data.email || '-'}</td>
-        </tr>
-        <tr>
-          <th>Student Mobile</th><td>${data.studentMobile} (OTP Verified)</td>
-          <th>Parents Mobile</th><td colspan="2">${data.parentsMobile}</td>
-        </tr>
-        <tr>
-          <th>Father's Name</th><td>${data.fatherName}</td>
-          <th>Mother's Name</th><td colspan="2">${data.motherName}</td>
-        </tr>
-        <tr><th>Present Address</th><td colspan="4">${data.presentAddress}</td></tr>
-        <tr><th>Permanent Address</th><td colspan="4">${data.permanentAddress}</td></tr>
+        <tr><th>Course</th><td>${data.course}</td><th>Stream / Branch</th><td>${data.stream}</td></tr>
+        <tr><th>Selected Subjects</th><td colspan="3"><strong>${data.subjects.join(', ')}</strong></td></tr>
       </table>
 
-      ${acadRows}
+      <div class="print-sec-title">2. Student Personal Details</div>
+      <table class="print-table">
+        <tr>
+          <th>Student Name</th><td><strong>${fullName}</strong></td>
+          <th>Aadhaar (Last 4)</th><td><strong>${data.aadhaarLast4}</strong></td>
+          <td rowspan="4" style="width:82px; text-align:center;">
+            ${data.files?.photoData ? `<img src="${data.files.photoData}" class="print-photo" />` : 'Photo'}
+            ${data.files?.signData ? `<div style="margin-top:2px;"><img src="${data.files.signData}" class="print-sign-side" /></div>` : ''}
+          </td>
+        </tr>
+        <tr><th>Date of Birth</th><td>${data.dob}</td><th>Age</th><td>${data.age}</td></tr>
+        <tr><th>Gender</th><td>${data.gender}</td><th>Blood Group</th><td>${data.bloodGroup || '-'}</td></tr>
+        <tr><th>Nationality</th><td>${data.nationality}</td><th>Religion</th><td>${data.religion}</td></tr>
+        <tr><th>Category</th><td>${data.category}</td><th>Caste</th><td colspan="2">${data.caste}</td></tr>
+        <tr><th>Marital Status</th><td>${data.maritalStatus}${data.spouseName ? ` (${data.spouseName})` : ''}</td><th>Email ID</th><td colspan="2">${data.email || '-'}</td></tr>
+      </table>
 
-      <div style="margin-top:16px; font-size:0.8rem; border-top:1px solid #94a3b8; padding-top:8px;">
-        <strong>Declaration:</strong> Main ghoshna karta/karti hoon ki upar di gayi sabhi jaankari meri jaankari ke anusar satya aur sahi hai.
+      <div class="print-sec-title">3. Parents &amp; Contact Details</div>
+      <table class="print-table">
+        <tr><th>Father's Name</th><td>${data.fatherName}</td><th>Mother's Name</th><td>${data.motherName}</td></tr>
+        <tr>
+          <th>Student Mobile</th><td><strong>${cc}</strong> | ${sMob}</td>
+          <th>Parents Mobile</th><td><strong>${cc}</strong> | ${pMob}</td>
+        </tr>
+      </table>
+
+      <div class="print-sec-title">4. Address Details</div>
+      <table class="print-table">
+        <tr><th>Present Address</th><td>${data.presentAddress}</td></tr>
+        <tr><th>Permanent Address</th><td>${data.permanentAddress}</td></tr>
+      </table>
+
+      ${acadTable}
+
+      <div class="print-decl-box">
+        <div><strong>DECLARATION:</strong> ${declarationEnglish}</div>
+        <div class="print-sign-row">
+          <div style="font-size:0.72rem;">Date: ${new Date().toLocaleDateString('en-IN')}<br/>Place: ${data.presentAddress.split(',')[0] || 'Azamgarh'}</div>
+          <div class="print-sign-slot">
+            ${data.files?.signData ? `<img src="${data.files.signData}" class="print-sign-decl" /><br/>` : '<div style="height:24px;"></div>'}
+            Signature of Applicant / Student
+          </div>
+        </div>
       </div>
     `;
+  }
+
+  function printSingleA4() {
+    const area = document.getElementById('printArea');
+    const ratio = Math.min(1, 1045 / Math.max(area.scrollHeight, 1));
+    document.documentElement.style.setProperty('--print-scale', ratio.toFixed(3));
+    window.print();
   }
 
   function openPreviewModal() {
@@ -1321,28 +1251,22 @@
     document.getElementById('previewModal').style.display = 'flex';
   }
 
-  function closePreviewModal() {
-    document.getElementById('previewModal').style.display = 'none';
-  }
+  function closePreviewModal() { document.getElementById('previewModal').style.display = 'none'; }
 
   function finalSubmitForm() {
     if (!pendingSubmissionData) return;
-    const apps = getApps();
-    apps.push(pendingSubmissionData);
-    saveApps(apps);
-    alert(`Admission Form Successfully Submitted!\nAapka Application ID: ${pendingSubmissionData.appId}\nAb aap 'Print / Save PDF Form' button se poora admission form print ya save kar sakte hain.`);
+    const apps = getApps(); apps.push(pendingSubmissionData); saveApps(apps);
+    alert(`Submitted! Application ID: ${pendingSubmissionData.appId}`);
     document.getElementById('previewEditBtn').classList.add('hidden');
     document.getElementById('finalSubmitBtn').classList.add('hidden');
     pendingSubmissionData = null;
-    resetFullForm(false);
-    refreshAppIdBadge();
+    resetFullForm(false); refreshAppIdBadge(); updateBadges();
   }
 
   function resetFullForm(askConfirm = true) {
-    if (askConfirm && !confirm('Kya aap form clear karna chahte hain?')) return;
+    if (askConfirm && !confirm('Form clear karna hai?')) return;
     document.getElementById('admissionForm').reset();
-    document.getElementById('academicTbody').innerHTML = '';
-    addAcademicRow();
+    document.getElementById('academicTbody').innerHTML = ''; addAcademicRow();
     uploadedFiles = { photoData: '', signData: '' };
     ['photoPreview', 'signPreview'].forEach(id => document.getElementById(id).style.display = 'none');
     document.getElementById('subjectChips').innerHTML = '';
@@ -1350,16 +1274,10 @@
     document.getElementById('aadhaarMaskDisplay').textContent = 'Print/PDF Masked: XXXX-XXXX-XXXX';
     document.getElementById('academicSectionCard').classList.remove('hidden');
     document.getElementById('highSchoolAcademicNote').classList.add('hidden');
-    resetOtpState();
-    onStateChange('pres'); onStateChange('perm'); toggleSameAddress();
+    resetOtpState(); onStateChange('pres'); onStateChange('perm'); toggleSameAddress();
   }
 
-  // ==================== TRACK / PRINT ====================
-  function openTrackModal() {
-    document.getElementById('trackError').textContent = '';
-    document.getElementById('trackModal').style.display = 'flex';
-  }
-
+  function openTrackModal() { document.getElementById('trackError').textContent = ''; document.getElementById('trackModal').style.display = 'flex'; }
   function searchAndPrintApplication() {
     const q = document.getElementById('trackQueryInput').value.trim();
     const found = getApps().find(a => a.appId.toLowerCase() === q.toLowerCase() || a.aadhaar === q);
@@ -1371,83 +1289,57 @@
     document.getElementById('previewModal').style.display = 'flex';
   }
 
-  // ==================== ADMIN DASHBOARD ====================
-  function showView(viewId) {
+  function showView(id) {
     document.getElementById('formView').classList.add('hidden');
     document.getElementById('adminView').classList.add('hidden');
-    document.getElementById(viewId).classList.remove('hidden');
+    document.getElementById(id).classList.remove('hidden');
   }
 
   function openAdminGate() {
     const pass = prompt('Admin Password Dalein:');
     if (pass === null) return;
     if (pass === getConfig().adminPassword) {
-      showView('adminView');
-      renderAdminNotifications();
-      renderAdminTables();
-      renderScholarshipCasteWise();
-      renderAdminCourses();
-    } else alert('Galat Admin Password!');
+      showView('adminView'); applyHeaderConfig(); updateBadges(); renderAdminNotifications(); renderAdminTables();
+      renderTrashTable(); renderScholarshipCasteWise(); renderAdminCourses();
+    } else alert('Galat Password!');
   }
 
   function changeAdminPassword() {
     const cfg = getConfig();
-    const newPass = prompt('Naya Admin Password likhein:', cfg.adminPassword);
-    if (newPass && newPass.trim()) {
-      cfg.adminPassword = newPass.trim();
-      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(cfg));
-      alert('Admin Password successfully change ho gaya!');
-    }
+    const np = prompt('Naya Admin Password:', cfg.adminPassword);
+    if (np && np.trim()) { cfg.adminPassword = np.trim(); saveConfig(cfg); alert('Password updated!'); }
   }
 
   function switchAdminTab(tabId, btn) {
     document.querySelectorAll('.admin-tab').forEach(el => el.classList.add('hidden'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.remove('hidden');
-    btn.classList.add('active');
+    document.getElementById(tabId).classList.remove('hidden'); btn.classList.add('active');
     if (tabId === 'tabNotifications') renderAdminNotifications();
+    if (tabId === 'tabTrash') renderTrashTable();
+    if (tabId === 'tabPrintHeader') applyHeaderConfig();
     if (tabId === 'tabScholarship') renderScholarshipCasteWise();
   }
 
   function renderAdminNotifications() {
-    const notifs = getNotifs();
-    updateNotifCountBadge();
+    const notifs = getNotifs(); updateBadges();
     const box = document.getElementById('adminNotifContainer');
-    if (!notifs.length) { box.innerHTML = '<div class="hint">Abhi koi nayi OTP request nahi aayi hai.</div>'; return; }
-    box.innerHTML = notifs.map(n => `
+    box.innerHTML = notifs.length ? notifs.map(n => `
       <div class="notif-card">
-        <div>
-          <strong>${n.studentName}</strong> (${n.courseStream})<br/>
-          <span class="hint">App ID: ${n.appId} | Mobile: ${n.mobile} | Time: ${n.requestedAt}</span>
-        </div>
-        <div style="text-align:right;">
-          <div style="font-size:1.15rem; font-weight:800; color:#1e3a8a; letter-spacing:1px;">OTP: ${n.otp}</div>
-          <span class="status-pill ${n.verified ? 'st-Confirmed' : 'st-Pending'}">${n.verified ? 'Verified' : 'Waiting for Student'}</span>
-        </div>
+        <div><strong>${n.studentName}</strong> (${n.courseStream})<br/><span class="hint">App ID: ${n.appId} | Mob: ${n.mobile} | ${n.requestedAt}</span></div>
+        <div style="text-align:right;"><div style="font-size:1.1rem; font-weight:800; color:#1e3a8a;">OTP: ${n.otp}</div><span class="status-pill ${n.verified ? 'st-Confirmed' : 'st-Pending'}">${n.verified ? 'Verified' : 'Pending'}</span></div>
       </div>
-    `).join('');
+    `).join('') : '<div class="hint">Koi OTP request nahi hai.</div>';
   }
 
   function renderAdminTables() {
     const apps = [...getApps()].sort((a, b) => (b.submittedTimestamp || 0) - (a.submittedTimestamp || 0));
     const q = (document.getElementById('adminSearch')?.value || '').toLowerCase();
-    const filtered = apps.filter(a =>
-      a.appId.toLowerCase().includes(q) ||
-      `${a.firstName} ${a.lastName}`.toLowerCase().includes(q) ||
-      (a.caste || '').toLowerCase().includes(q) ||
-      (a.studentMobile || '').includes(q)
-    );
+    const filtered = apps.filter(a => a.appId.toLowerCase().includes(q) || `${a.firstName} ${a.lastName}`.toLowerCase().includes(q) || (a.caste || '').toLowerCase().includes(q) || (a.studentMobile || '').includes(q));
 
     document.getElementById('adminStudentTbody').innerHTML = filtered.length ? filtered.map(a => `
       <tr>
-        <td><strong>${a.appId}</strong></td>
-        <td>${a.submittedAt}</td>
-        <td>${a.title} ${a.firstName} ${a.lastName}</td>
-        <td>${a.fatherName}</td>
-        <td>${a.dob}</td>
-        <td>${a.caste}</td>
-        <td><strong>${a.aadhaarLast4}</strong></td>
-        <td>${a.studentMobile}</td>
+        <td><strong>${a.appId}</strong></td><td>${a.submittedAt}</td><td>${a.title} ${a.firstName} ${a.lastName}</td>
+        <td>${a.fatherName}</td><td>${a.dob}</td><td>${a.caste}</td><td><strong>${a.aadhaarLast4}</strong></td><td>${a.studentMobile}</td>
         <td>
           <select onchange="quickUpdateStatus('${a.appId}', this.value)" class="status-pill st-${a.status}">
             <option value="Pending" ${a.status === 'Pending' ? 'selected' : ''}>Pending</option>
@@ -1458,21 +1350,17 @@
         <td>
           <button type="button" class="btn btn-primary btn-sm" onclick="openAdminEditModal('${a.appId}')">Edit</button>
           <button type="button" class="btn btn-secondary btn-sm" onclick="adminViewPrint('${a.appId}')">Print</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="softDeleteApplication('${a.appId}')">Delete</button>
         </td>
       </tr>
     `).join('') : '<tr><td colspan="10" style="text-align:center;">Koi student record nahi mila.</td></tr>';
 
     document.getElementById('adminExamTbody').innerHTML = apps.map(a => `
       <tr>
-        <td>${a.appId}</td><td>${a.firstName} ${a.lastName}</td><td>${a.course} (${a.stream})</td>
+        <td>${a.appId}</td><td>${a.firstName} ${a.lastName}</td><td>${a.course}</td>
         <td><input type="text" id="exRoll_${a.appId}" value="${a.examData?.examRoll || ''}" /></td>
         <td><input type="text" id="exCenter_${a.appId}" value="${a.examData?.examCenter || ''}" /></td>
-        <td>
-          <select id="exStatus_${a.appId}">
-            <option value="Not Issued" ${a.examData?.admitStatus === 'Not Issued' ? 'selected' : ''}>Not Issued</option>
-            <option value="Issued" ${a.examData?.admitStatus === 'Issued' ? 'selected' : ''}>Issued</option>
-          </select>
-        </td>
+        <td><select id="exStatus_${a.appId}"><option ${a.examData?.admitStatus==='Not Issued'?'selected':''}>Not Issued</option><option ${a.examData?.admitStatus==='Issued'?'selected':''}>Issued</option></select></td>
         <td><button type="button" class="btn btn-success btn-sm" onclick="saveExamData('${a.appId}')">Update</button></td>
       </tr>
     `).join('');
@@ -1480,29 +1368,60 @@
     document.getElementById('adminResultTbody').innerHTML = apps.map(a => `
       <tr>
         <td>${a.appId}</td><td>${a.firstName} ${a.lastName}</td><td>${a.course}</td>
-        <td><input type="number" id="resTotal_${a.appId}" value="${a.resultData?.totalMarks || ''}" style="width:80px;" /></td>
-        <td><input type="number" id="resObt_${a.appId}" value="${a.resultData?.obtainedMarks || ''}" style="width:80px;" /></td>
-        <td>
-          <select id="resStatus_${a.appId}">
-            <option value="Awaited" ${a.resultData?.resultStatus === 'Awaited' ? 'selected' : ''}>Awaited</option>
-            <option value="Pass" ${a.resultData?.resultStatus === 'Pass' ? 'selected' : ''}>Pass</option>
-            <option value="Fail" ${a.resultData?.resultStatus === 'Fail' ? 'selected' : ''}>Fail</option>
-          </select>
-        </td>
+        <td><input type="number" id="resTotal_${a.appId}" value="${a.resultData?.totalMarks || ''}" style="width:75px;" /></td>
+        <td><input type="number" id="resObt_${a.appId}" value="${a.resultData?.obtainedMarks || ''}" style="width:75px;" /></td>
+        <td><select id="resStatus_${a.appId}"><option ${a.resultData?.resultStatus==='Awaited'?'selected':''}>Awaited</option><option ${a.resultData?.resultStatus==='Pass'?'selected':''}>Pass</option><option ${a.resultData?.resultStatus==='Fail'?'selected':''}>Fail</option></select></td>
         <td><button type="button" class="btn btn-success btn-sm" onclick="saveResultData('${a.appId}')">Update</button></td>
       </tr>
     `).join('');
   }
 
-  function quickUpdateStatus(appId, status) {
+  function softDeleteApplication(appId) {
+    if (!confirm(`Form ${appId} ko Deleted / Wrong Forms mein bhejna hai? (Application ID se recover ho jayega)`)) return;
     const apps = getApps();
-    const app = apps.find(a => a.appId === appId);
+    const idx = apps.findIndex(a => a.appId === appId);
+    if (idx === -1) return;
+    const [removed] = apps.splice(idx, 1);
+    removed.deletedAt = new Date().toLocaleString('en-IN');
+    const deleted = getDeletedApps(); deleted.unshift(removed);
+    saveApps(apps); saveDeletedApps(deleted);
+    updateBadges(); renderAdminTables(); renderTrashTable(); renderScholarshipCasteWise();
+  }
+
+  function renderTrashTable() {
+    const deleted = getDeletedApps(); updateBadges();
+    document.getElementById('adminTrashTbody').innerHTML = deleted.length ? deleted.map(a => `
+      <tr>
+        <td><strong>${a.appId}</strong></td><td>${a.deletedAt || '-'}</td><td>${a.title} ${a.firstName} ${a.lastName}</td>
+        <td>${a.fatherName}</td><td>${a.course}</td><td>${a.caste}</td><td>${a.studentMobile}</td>
+        <td><button type="button" class="btn btn-success btn-sm" onclick="recoverByAppId('${a.appId}')">Recover</button></td>
+      </tr>
+    `).join('') : '<tr><td colspan="8" style="text-align:center;">Koi deleted/wrong form nahi hai.</td></tr>';
+  }
+
+  function recoverByAppId(specificId = null) {
+    const targetId = (specificId || document.getElementById('recoverAppIdInput').value || '').trim();
+    const msgEl = document.getElementById('recoverMessage');
+    if (!targetId) { alert('Application ID dalein.'); return; }
+    const deleted = getDeletedApps();
+    const idx = deleted.findIndex(a => a.appId.toLowerCase() === targetId.toLowerCase());
+    if (idx === -1) { msgEl.className = 'error-text'; msgEl.textContent = `Application ID "${targetId}" Deleted/Wrong Forms mein nahi mila.`; return; }
+    const [restored] = deleted.splice(idx, 1);
+    delete restored.deletedAt;
+    const apps = getApps(); apps.push(restored);
+    saveDeletedApps(deleted); saveApps(apps);
+    document.getElementById('recoverAppIdInput').value = '';
+    msgEl.className = 'success-text'; msgEl.textContent = `Application ID ${restored.appId} (${restored.firstName} ${restored.lastName}) recover ho gaya!`;
+    updateBadges(); renderTrashTable(); renderAdminTables(); renderScholarshipCasteWise();
+  }
+
+  function quickUpdateStatus(appId, status) {
+    const apps = getApps(); const app = apps.find(a => a.appId === appId);
     if (app) { app.status = status; saveApps(apps); renderAdminTables(); }
   }
 
   function adminViewPrint(appId) {
-    const app = getApps().find(a => a.appId === appId);
-    if (!app) return;
+    const app = getApps().find(a => a.appId === appId); if (!app) return;
     document.getElementById('printArea').innerHTML = renderFullAdmissionFormSheet(app);
     document.getElementById('previewEditBtn').classList.add('hidden');
     document.getElementById('finalSubmitBtn').classList.add('hidden');
@@ -1510,153 +1429,80 @@
   }
 
   function openAdminEditModal(appId) {
-    const app = getApps().find(a => a.appId === appId);
-    if (!app) return;
+    const app = getApps().find(a => a.appId === appId); if (!app) return;
     editingAppId = appId;
     document.getElementById('adminEditFormBody').innerHTML = `
       <div class="form-group"><label>Application ID</label><input type="text" value="${app.appId}" readonly /></div>
-      <div class="form-group">
-        <label>Action Status</label>
-        <select id="editStatus">
-          <option value="Pending" ${app.status === 'Pending' ? 'selected' : ''}>Pending</option>
-          <option value="Confirmed" ${app.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
-          <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
-        </select>
-      </div>
+      <div class="form-group"><label>Status</label><select id="editStatus"><option ${app.status==='Pending'?'selected':''}>Pending</option><option ${app.status==='Confirmed'?'selected':''}>Confirmed</option><option ${app.status==='Rejected'?'selected':''}>Rejected</option></select></div>
       <div class="form-group"><label>First Name</label><input type="text" id="editFirst" value="${app.firstName}" /></div>
       <div class="form-group"><label>Last Name</label><input type="text" id="editLast" value="${app.lastName}" /></div>
       <div class="form-group"><label>Father's Name</label><input type="text" id="editFather" value="${app.fatherName}" /></div>
       <div class="form-group"><label>Caste</label><input type="text" id="editCaste" value="${app.caste}" /></div>
       <div class="form-group"><label>Mobile</label><input type="text" id="editMobile" value="${app.studentMobile}" /></div>
-      <div class="form-group">
-        <label>Scholarship Admission?</label>
-        <select id="editSchFlag">
-          <option value="No" ${app.scholarshipData?.isScholarship === 'No' ? 'selected' : ''}>No</option>
-          <option value="Yes" ${app.scholarshipData?.isScholarship === 'Yes' ? 'selected' : ''}>Yes</option>
-        </select>
-      </div>
+      <div class="form-group"><label>Scholarship?</label><select id="editSchFlag"><option value="No" ${app.scholarshipData?.isScholarship==='No'?'selected':''}>No</option><option value="Yes" ${app.scholarshipData?.isScholarship==='Yes'?'selected':''}>Yes</option></select></div>
       <div class="form-group"><label>Scholarship Reg. No</label><input type="text" id="editSchReg" value="${app.scholarshipData?.regNo || ''}" /></div>
       <div class="form-group"><label>Scholarship Remarks</label><input type="text" id="editSchRem" value="${app.scholarshipData?.remarks || ''}" /></div>
     `;
     document.getElementById('adminEditModal').style.display = 'flex';
   }
 
-  function closeAdminEditModal() {
-    document.getElementById('adminEditModal').style.display = 'none';
-    editingAppId = null;
-  }
+  function closeAdminEditModal() { document.getElementById('adminEditModal').style.display = 'none'; editingAppId = null; }
 
   function saveAdminStudentUpdate() {
     if (!editingAppId) return;
-    const apps = getApps();
-    const a = apps.find(x => x.appId === editingAppId);
-    if (!a) return;
+    const apps = getApps(); const a = apps.find(x => x.appId === editingAppId); if (!a) return;
     a.status = document.getElementById('editStatus').value;
     a.firstName = document.getElementById('editFirst').value.trim();
     a.lastName = document.getElementById('editLast').value.trim();
     a.fatherName = document.getElementById('editFather').value.trim();
     a.caste = document.getElementById('editCaste').value.trim();
     a.studentMobile = document.getElementById('editMobile').value.trim();
-    a.scholarshipData = {
-      isScholarship: document.getElementById('editSchFlag').value,
-      regNo: document.getElementById('editSchReg').value.trim(),
-      remarks: document.getElementById('editSchRem').value.trim()
-    };
-    saveApps(apps);
-    closeAdminEditModal();
-    renderAdminTables();
-    renderScholarshipCasteWise();
-    alert('Student Record Updated!');
+    a.scholarshipData = { isScholarship: document.getElementById('editSchFlag').value, regNo: document.getElementById('editSchReg').value.trim(), remarks: document.getElementById('editSchRem').value.trim() };
+    saveApps(apps); closeAdminEditModal(); renderAdminTables(); renderScholarshipCasteWise(); alert('Updated!');
   }
 
   function renderScholarshipCasteWise() {
     const apps = getApps().filter(a => a.scholarshipData?.isScholarship === 'Yes');
     const castes = [...new Set(apps.map(a => a.caste || 'Unspecified'))];
     const filterSel = document.getElementById('scholarshipCasteFilter');
-    const currentFilter = filterSel.value || 'ALL';
+    const current = filterSel.value || 'ALL';
     filterSel.innerHTML = '<option value="ALL">All Castes (Grouped)</option>' + castes.map(c => `<option value="${c}">${c}</option>`).join('');
-    if (castes.includes(currentFilter)) filterSel.value = currentFilter;
-
-    const container = document.getElementById('scholarshipCasteWiseContainer');
-    if (!apps.length) {
-      container.innerHTML = '<div class="hint">Abhi koi student Scholarship Admission (Yes) mein mark nahi hai. Students List se Edit karke Scholarship: Yes set karein.</div>';
-      return;
-    }
-
+    if (castes.includes(current)) filterSel.value = current;
+    const box = document.getElementById('scholarshipCasteWiseContainer');
+    if (!apps.length) { box.innerHTML = '<div class="hint">Abhi koi scholarship student mark nahi hai.</div>'; return; }
     const showCastes = filterSel.value === 'ALL' ? castes : [filterSel.value];
-    container.innerHTML = showCastes.map(c => {
+    box.innerHTML = showCastes.map(c => {
       const list = apps.filter(a => (a.caste || 'Unspecified') === c);
-      return `
-        <div class="caste-group-title">${c} (${list.length} Students)</div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>App ID</th><th>Student Name</th><th>Father's Name</th><th>Course</th><th>Mobile</th><th>Scholarship Reg. No</th><th>Remarks</th></tr></thead>
-            <tbody>
-              ${list.map(a => `
-                <tr>
-                  <td>${a.appId}</td><td>${a.firstName} ${a.lastName}</td><td>${a.fatherName}</td>
-                  <td>${a.course}</td><td>${a.studentMobile}</td>
-                  <td>${a.scholarshipData?.regNo || '-'}</td><td>${a.scholarshipData?.remarks || '-'}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
+      return `<div class="caste-group-title">${c} (${list.length})</div><div class="table-wrap"><table><thead><tr><th>App ID</th><th>Name</th><th>Father</th><th>Course</th><th>Mobile</th><th>Reg. No</th><th>Remarks</th></tr></thead><tbody>${list.map(a => `<tr><td>${a.appId}</td><td>${a.firstName} ${a.lastName}</td><td>${a.fatherName}</td><td>${a.course}</td><td>${a.studentMobile}</td><td>${a.scholarshipData?.regNo||'-'}</td><td>${a.scholarshipData?.remarks||'-'}</td></tr>`).join('')}</tbody></table></div>`;
     }).join('');
   }
 
   function saveExamData(appId) {
-    const apps = getApps();
-    const a = apps.find(x => x.appId === appId);
-    if (!a) return;
-    a.examData = {
-      examRoll: document.getElementById(`exRoll_${appId}`).value.trim(),
-      examCenter: document.getElementById(`exCenter_${appId}`).value.trim(),
-      admitStatus: document.getElementById(`exStatus_${appId}`).value
-    };
+    const apps = getApps(); const a = apps.find(x => x.appId === appId); if (!a) return;
+    a.examData = { examRoll: document.getElementById(`exRoll_${appId}`).value.trim(), examCenter: document.getElementById(`exCenter_${appId}`).value.trim(), admitStatus: document.getElementById(`exStatus_${appId}`).value };
     saveApps(apps); alert('Exam Data Updated!');
   }
 
   function saveResultData(appId) {
-    const apps = getApps();
-    const a = apps.find(x => x.appId === appId);
-    if (!a) return;
-    a.resultData = {
-      totalMarks: document.getElementById(`resTotal_${appId}`).value,
-      obtainedMarks: document.getElementById(`resObt_${appId}`).value,
-      resultStatus: document.getElementById(`resStatus_${appId}`).value
-    };
+    const apps = getApps(); const a = apps.find(x => x.appId === appId); if (!a) return;
+    a.resultData = { totalMarks: document.getElementById(`resTotal_${appId}`).value, obtainedMarks: document.getElementById(`resObt_${appId}`).value, resultStatus: document.getElementById(`resStatus_${appId}`).value };
     saveApps(apps); alert('Result Updated!');
   }
 
   function exportStudentsCSV() {
-    const apps = getApps();
-    if (!apps.length) { alert('Export karne ke liye koi data nahi hai.'); return; }
-    const headers = ['AppID','SubmittedAt','Status','Course','Stream','Subjects','StudentName','FatherName','MotherName','DOB','Gender','Category','Caste','AadhaarLast4','StudentMobile','ParentsMobile','Scholarship','ScholarshipRegNo','ScholarshipRemarks'];
-    const csvRows = [headers.join(',')];
-    apps.forEach(a => {
-      const vals = [
-        a.appId, a.submittedAt, a.status, a.course, a.stream, a.subjects.join(' | '),
-        `${a.title} ${a.firstName} ${a.lastName}`.trim(), a.fatherName, a.motherName,
-        a.dob, a.gender, a.category, a.caste, a.aadhaarLast4, a.studentMobile, a.parentsMobile,
-        a.scholarshipData?.isScholarship || 'No', a.scholarshipData?.regNo || '', a.scholarshipData?.remarks || ''
-      ].map(v => `"${String(v || '').replace(/"/g, '""')}"`);
-      csvRows.push(vals.join(','));
-    });
-    const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url; link.download = 'Aradhya_Admissions_Data.csv';
-    link.click(); URL.revokeObjectURL(url);
+    const apps = getApps(); if (!apps.length) { alert('No data.'); return; }
+    const headers = ['AppID','SubmittedAt','Status','Course','Stream','Subjects','StudentName','FatherName','MotherName','DOB','Age','Gender','BloodGroup','Nationality','Religion','Category','Caste','AadhaarLast4','StudentMobile','ParentsMobile','Scholarship','RegNo','Remarks'];
+    const rows = [headers.join(',')];
+    apps.forEach(a => rows.push([a.appId,a.submittedAt,a.status,a.course,a.stream,a.subjects.join(' | '),`${a.title} ${a.firstName} ${a.lastName}`.trim(),a.fatherName,a.motherName,a.dob,a.age,a.gender,a.bloodGroup,a.nationality,a.religion,a.category,a.caste,a.aadhaarLast4,a.studentMobile,a.parentsMobile,a.scholarshipData?.isScholarship||'No',a.scholarshipData?.regNo||'',a.scholarshipData?.remarks||''].map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(',')));
+    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob); const link = document.createElement('a');
+    link.href = url; link.download = 'Aradhya_Admissions_Data.csv'; link.click(); URL.revokeObjectURL(url);
   }
 
   function renderAdminCourses() {
-    const catalog = getCatalog();
-    let rows = '';
+    const catalog = getCatalog(); let rows = '';
     Object.keys(catalog).forEach(c => Object.keys(catalog[c]).forEach(s => {
-      rows += `<tr><td><strong>${c}</strong></td><td>${s}</td><td>${catalog[c][s].join(', ')}</td>
-      <td><button type="button" class="btn btn-secondary btn-sm" onclick="adminRemoveStream('${c.replace(/'/g,"\\'")}','${s.replace(/'/g,"\\'")}')">Remove</button></td></tr>`;
+      rows += `<tr><td><strong>${c}</strong></td><td>${s}</td><td>${catalog[c][s].join(', ')}</td><td><button type="button" class="btn btn-secondary btn-sm" onclick="adminRemoveStream('${c.replace(/'/g,"\\'")}','${s.replace(/'/g,"\\'")}')">Remove</button></td></tr>`;
     }));
     document.getElementById('adminCourseTbody').innerHTML = rows;
   }
@@ -1666,29 +1512,20 @@
     const s = document.getElementById('newStreamName').value.trim() || 'General';
     const subs = document.getElementById('newSubjectsList').value.split(',').map(x => x.trim()).filter(Boolean);
     if (!c || !subs.length) { alert('Course aur Subjects likhein.'); return; }
-    const cat = getCatalog();
-    if (!cat[c]) cat[c] = {};
-    cat[c][s] = subs; saveCatalog(cat); populateCourses(); renderAdminCourses();
-    document.getElementById('newCourseName').value = '';
-    document.getElementById('newStreamName').value = '';
-    document.getElementById('newSubjectsList').value = '';
-    alert('Course & Stream Add ho gaya!');
+    const cat = getCatalog(); if (!cat[c]) cat[c] = {}; cat[c][s] = subs; saveCatalog(cat); populateCourses(); renderAdminCourses();
+    document.getElementById('newCourseName').value = ''; document.getElementById('newStreamName').value = ''; document.getElementById('newSubjectsList').value = '';
+    alert('Added!');
   }
 
   function adminRemoveStream(c, s) {
     if (!confirm(`Remove ${c} -> ${s}?`)) return;
-    const cat = getCatalog();
-    if (cat[c]) { delete cat[c][s]; if (!Object.keys(cat[c]).length) delete cat[c]; }
+    const cat = getCatalog(); if (cat[c]) { delete cat[c][s]; if (!Object.keys(cat[c]).length) delete cat[c]; }
     saveCatalog(cat); populateCourses(); renderAdminCourses();
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    refreshAppIdBadge();
-    updateNotifCountBadge();
-    populateCourses();
-    onStateChange('pres');
-    onStateChange('perm');
-    addAcademicRow();
+    applyHeaderConfig(); refreshAppIdBadge(); updateBadges(); populateCourses();
+    onStateChange('pres'); onStateChange('perm'); addAcademicRow();
   });
 </script>
 </body>
