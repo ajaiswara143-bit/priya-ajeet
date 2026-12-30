@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Admission Portal 2026-27</title>
+    <title>Online Admission Portal 2026-27 | Step-by-Step</title>
     <style>
         :root {
             --primary: #1a365d;
             --secondary: #2b6cb0;
             --accent: #e53e3e;
-            --bg: #f0f4f8;
+            --success: #2f855a;
+            --bg: #eef2f7;
             --card: #ffffff;
             --text: #2d3748;
             --border: #cbd5e0;
-            --success: #2f855a;
         }
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { margin: 0; background: var(--bg); color: var(--text); }
@@ -31,13 +31,13 @@
         }
         .brand { display: flex; align-items: center; gap: 15px; }
         .brand img, .brand .logo-svg {
-            width: 60px; height: 60px; border-radius: 50%;
-            background: white; padding: 4px; object-fit: cover;
+            width: 58px; height: 58px; border-radius: 50%;
+            background: white; padding: 3px; object-fit: cover;
         }
-        .brand h1 { margin: 0; font-size: 1.4rem; }
+        .brand h1 { margin: 0; font-size: 1.35rem; }
         .brand p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.9; }
 
-        /* Nav Tabs */
+        /* Top Nav */
         nav {
             background: white;
             display: flex;
@@ -48,54 +48,90 @@
             position: sticky; top: 0; z-index: 100;
         }
         nav button {
-            padding: 10px 20px;
+            padding: 9px 18px;
             border: none;
             background: #edf2f7;
             color: var(--primary);
             font-weight: 600;
             border-radius: 6px;
             cursor: pointer;
-            transition: 0.2s;
         }
-        nav button.active, nav button:hover {
-            background: var(--secondary);
-            color: white;
-        }
+        nav button.active, nav button:hover { background: var(--secondary); color: white; }
 
-        /* Container & Cards */
-        .container { max-width: 1050px; margin: 20px auto; padding: 0 15px; }
+        /* Container */
+        .container { max-width: 1020px; margin: 20px auto; padding: 0 15px; }
         .section { display: none; }
         .section.active { display: block; }
         .card {
             background: var(--card);
             border-radius: 10px;
-            padding: 25px;
+            padding: 22px;
             margin-bottom: 20px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
             border: 1px solid #e2e8f0;
         }
-        .card h2, .card h3 {
-            margin-top: 0;
-            color: var(--primary);
-            border-bottom: 2px solid #edf2f7;
-            padding-bottom: 8px;
+
+        /* Notice Bar */
+        .notice-bar {
+            background: #fffaf0;
+            border-left: 4px solid #dd6b20;
+            padding: 9px 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #7b341e;
+            border-radius: 4px;
         }
 
-        /* Form Grid */
+        /* Step Progress Bar (Scholarship Style) */
+        .stepper {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            position: relative;
+            overflow-x: auto;
+            padding-bottom: 6px;
+        }
+        .step-item {
+            flex: 1;
+            min-width: 105px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .step-circle {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 6px;
+            border-radius: 50%;
+            background: #cbd5e0;
+            color: #4a5568;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .step-label { font-size: 0.78rem; font-weight: 600; color: #718096; }
+        .step-item.active .step-circle { background: var(--secondary); color: white; box-shadow: 0 0 0 4px rgba(43,108,176,0.2); }
+        .step-item.active .step-label { color: var(--primary); }
+        .step-item.done .step-circle { background: var(--success); color: white; }
+        .step-item.done .step-label { color: var(--success); }
+
+        .form-step { display: none; }
+        .form-step.active { display: block; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Grid & Inputs */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 15px;
         }
         .form-group { display: flex; flex-direction: column; }
-        .form-group label {
-            font-size: 0.88rem;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #4a5568;
-        }
+        .form-group label { font-size: 0.87rem; font-weight: 600; margin-bottom: 5px; color: #4a5568; }
         .form-group input, .form-group select, .form-group textarea {
-            padding: 9px 12px;
+            padding: 9px 11px;
             border: 1px solid var(--border);
             border-radius: 6px;
             font-size: 0.92rem;
@@ -108,45 +144,46 @@
         .req { color: var(--accent); }
 
         /* Buttons */
+        .btn-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 22px;
+            padding-top: 15px;
+            border-top: 1px solid #edf2f7;
+        }
         .btn {
-            padding: 10px 20px;
+            padding: 10px 22px;
             border: none;
             border-radius: 6px;
             font-weight: 600;
             cursor: pointer;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
         }
         .btn-primary { background: var(--secondary); color: white; }
         .btn-success { background: var(--success); color: white; }
         .btn-danger { background: var(--accent); color: white; }
-        .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+        .btn-outline { background: #edf2f7; color: var(--primary); }
+        .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
 
-        /* Tables */
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+        /* Tables & Badges */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.87rem; }
         th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
         th { background: #edf2f7; color: var(--primary); }
-        .table-wrap { overflow-x: auto; }
-
-        /* Status Badges */
         .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: bold; color: white; }
         .bg-pending { background: #d69e2e; }
         .bg-approved { background: #2f855a; }
         .bg-rejected { background: #e53e3e; }
 
-        /* Notice Bar */
-        .notice-bar {
-            background: #fffaf0;
-            border-left: 4px solid #dd6b20;
-            padding: 8px 15px;
-            margin-bottom: 15px;
-            font-size: 0.9rem;
-            color: #7b341e;
-            border-radius: 4px;
+        .preview-box {
+            width: 110px; height: 120px; border: 1px dashed var(--border);
+            border-radius: 6px; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; margin-top: 6px; background: #f7fafc; font-size: 0.75rem; color: #718096;
         }
+        .preview-box img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* Print Styles */
         @media print {
-            nav, .no-print { display: none !important; }
+            nav, .no-print, .stepper, .btn-row { display: none !important; }
             body { background: white; }
             .card { box-shadow: none; border: 1px solid #000; }
         }
@@ -164,317 +201,369 @@
         </svg>
         <div>
             <h1 id="headerTitle">Shri Ram Institute of Higher Education</h1>
-            <p id="headerSubtitle">Online Admission Portal (Session 2026-27) | Uttar Pradesh</p>
+            <p>Online Admission Portal (Session 2026-27) | Uttar Pradesh</p>
         </div>
     </div>
-    <div class="no-print" style="font-size: 0.85rem; text-align: right;">
+    <div class="no-print" style="font-size:0.84rem; text-align:right;">
         <div>Helpline: +91-9876543210</div>
         <div>Email: admission@institute.edu.in</div>
     </div>
 </header>
 
 <nav class="no-print">
-    <button class="active" onclick="showTab('studentFormTab', this)">📝 New Admission Form</button>
-    <button onclick="showTab('statusTab', this)">🔍 Check Application Status</button>
+    <button class="active" onclick="showTab('formTab', this)">📝 Online Admission (Step-by-Step)</button>
+    <button onclick="showTab('statusTab', this)">🔍 Track Application</button>
     <button onclick="showTab('adminTab', this)">🔐 Admin Portal</button>
 </nav>
 
 <div class="container">
     <div class="notice-bar no-print" id="noticeDisplay">
-        <strong>सूचना:</strong> सत्र 2026-27 के लिए UG, PG, ITI, Diploma, Pharmacy और Computer कोर्सेस में ऑनलाइन प्रवेश प्रारंभ हैं।
+        <strong>सूचना:</strong> सत्र 2026-27 के लिए UG, PG, ITI, Diploma, Pharmacy व Computer कोर्सेस में ऑनलाइन आवेदन प्रारंभ हैं।
     </div>
 
-    <!-- 1. STUDENT ADMISSION FORM -->
-    <div id="studentFormTab" class="section active">
-        <form id="admissionForm" onsubmit="submitForm(event)">
-            
-            <!-- Course Selection -->
-            <div class="card">
-                <h3>1. Course & University Details (कोर्स का चयन)</h3>
-                <div class="grid">
-                    <div class="form-group">
-                        <label>Course Category Level <span class="req">*</span></label>
-                        <select id="categoryLevel" onchange="onCategoryChange()" required>
-                            <option value="">-- Select Level --</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Degree / Course <span class="req">*</span></label>
-                        <select id="degreeSelect" onchange="onDegreeChange()" required>
-                            <option value="">-- Select Degree --</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>University / Board <span class="req">*</span></label>
-                        <select id="universitySelect" required>
-                            <option value="">-- Select University/Board --</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Stream / Subject / Trade <span class="req">*</span></label>
-                        <select id="streamSelect" required>
-                            <option value="">-- Select Stream/Subject --</option>
-                        </select>
-                    </div>
+    <!-- 1. STEP-BY-STEP ADMISSION FORM -->
+    <div id="formTab" class="section active">
+        <div class="card">
+            <!-- Stepper Bar -->
+            <div class="stepper" id="stepperBar">
+                <div class="step-item active" data-step="1">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Course & Univ.</div>
+                </div>
+                <div class="step-item" data-step="2">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Student & Caste</div>
+                </div>
+                <div class="step-item" data-step="3">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Parents Details</div>
+                </div>
+                <div class="step-item" data-step="4">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Address (75 Dist.)</div>
+                </div>
+                <div class="step-item" data-step="5">
+                    <div class="step-circle">5</div>
+                    <div class="step-label">Qualification & Docs</div>
+                </div>
+                <div class="step-item" data-step="6">
+                    <div class="step-circle">6</div>
+                    <div class="step-label">Review & Submit</div>
                 </div>
             </div>
 
-            <!-- Student Details -->
-            <div class="card">
-                <h3>2. Student Personal Details (छात्र का विवरण)</h3>
-                <div class="grid">
-                    <div class="form-group">
-                        <label>Full Name (10th मार्कशीट के अनुसार) <span class="req">*</span></label>
-                        <input type="text" id="studentName" required placeholder="Enter Full Name">
+            <form id="admissionForm" onsubmit="finalSubmit(event)">
+                <!-- STEP 1: Course & University -->
+                <div class="form-step active" id="step-1">
+                    <h3>चरण 1: कोर्स और विश्वविद्यालय का चयन (Course & University)</h3>
+                    <div class="grid">
+                        <div class="form-group">
+                            <label>Course Category Level <span class="req">*</span></label>
+                            <select id="categoryLevel" onchange="onCategoryChange()" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Degree / Course <span class="req">*</span></label>
+                            <select id="degreeSelect" onchange="onDegreeChange()" required>
+                                <option value="">-- Select Degree --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>University / Board <span class="req">*</span></label>
+                            <select id="universitySelect" required>
+                                <option value="">-- Select University/Board --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Stream / Subject / Trade <span class="req">*</span></label>
+                            <select id="streamSelect" required>
+                                <option value="">-- Select Stream/Subject --</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label>Date of Birth <span class="req">*</span></label>
-                        <input type="date" id="dob" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Gender <span class="req">*</span></label>
-                        <select id="gender" required>
-                            <option value="">-- Select --</option>
-                            <option>Male</option>
-                            <option>Female</option>
-                            <option>Transgender</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Student Mobile Number <span class="req">*</span></label>
-                        <input type="tel" id="mobile" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit Mobile No">
-                    </div>
-                    <div class="form-group">
-                        <label>Email ID</label>
-                        <input type="email" id="email" placeholder="example@mail.com">
-                    </div>
-                    <div class="form-group">
-                        <label>Aadhaar Card Number <span class="req">*</span></label>
-                        <input type="text" id="aadhaar" pattern="[0-9]{12}" maxlength="12" required placeholder="12-digit Aadhaar">
-                    </div>
-                    <div class="form-group">
-                        <label>Religion (धर्म) <span class="req">*</span></label>
-                        <select id="religion" required>
-                            <option>Hindu</option>
-                            <option>Muslim</option>
-                            <option>Sikh</option>
-                            <option>Christian</option>
-                            <option>Buddhist</option>
-                            <option>Jain</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Caste Category (जाति वर्ग) <span class="req">*</span></label>
-                        <select id="casteCategory" onchange="onCasteCategoryChange()" required>
-                            <option value="">-- Select Category --</option>
-                            <option value="General">General (UR)</option>
-                            <option value="OBC">OBC</option>
-                            <option value="SC">SC</option>
-                            <option value="ST">ST</option>
-                            <option value="EWS">EWS</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Caste / Sub-Caste (जाति / उपजाति) <span class="req">*</span></label>
-                        <select id="subCaste" required>
-                            <option value="">-- Select Category First --</option>
-                        </select>
+                    <div class="btn-row">
+                        <span></span>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(1)">Save & Next ➔</button>
                     </div>
                 </div>
-            </div>
 
-            <!-- Parents Details -->
-            <div class="card">
-                <h3>3. Parents / Guardian Details (माता-पिता का विवरण)</h3>
-                <div class="grid">
-                    <div class="form-group">
-                        <label>Father's Name <span class="req">*</span></label>
-                        <input type="text" id="fatherName" required placeholder="Father's Full Name">
+                <!-- STEP 2: Student Personal & Caste -->
+                <div class="form-step" id="step-2">
+                    <h3>चरण 2: छात्र का व्यक्तिगत विवरण व जाति (Personal & Caste Details)</h3>
+                    <div class="grid">
+                        <div class="form-group">
+                            <label>Full Name (10th मार्कशीट के अनुसार) <span class="req">*</span></label>
+                            <input type="text" id="studentName" required placeholder="Enter Full Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth <span class="req">*</span></label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Gender <span class="req">*</span></label>
+                            <select id="gender" required>
+                                <option value="">-- Select --</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Transgender</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Student Mobile Number <span class="req">*</span></label>
+                            <input type="tel" id="mobile" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit Mobile">
+                        </div>
+                        <div class="form-group">
+                            <label>Email ID</label>
+                            <input type="email" id="email" placeholder="example@mail.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Aadhaar Number <span class="req">*</span></label>
+                            <input type="text" id="aadhaar" pattern="[0-9]{12}" maxlength="12" required placeholder="12-digit Aadhaar">
+                        </div>
+                        <div class="form-group">
+                            <label>Religion (धर्म) <span class="req">*</span></label>
+                            <select id="religion" required>
+                                <option>Hindu</option>
+                                <option>Muslim</option>
+                                <option>Sikh</option>
+                                <option>Christian</option>
+                                <option>Buddhist</option>
+                                <option>Jain</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Caste Category (जाति वर्ग) <span class="req">*</span></label>
+                            <select id="casteCategory" onchange="onCasteCategoryChange()" required>
+                                <option value="">-- Select Category --</option>
+                                <option value="General">General (UR)</option>
+                                <option value="OBC">OBC</option>
+                                <option value="SC">SC</option>
+                                <option value="ST">ST</option>
+                                <option value="EWS">EWS</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Caste / Sub-Caste (जाति / उपजाति) <span class="req">*</span></label>
+                            <select id="subCaste" required>
+                                <option value="">-- Select Category First --</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label>Father's Mobile Number <span class="req">*</span></label>
-                        <input type="tel" id="fatherMobile" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit Mobile">
-                    </div>
-                    <div class="form-group">
-                        <label>Father's Occupation</label>
-                        <input type="text" id="fatherOccupation" placeholder="Farmer / Business / Service">
-                    </div>
-                    <div class="form-group">
-                        <label>Mother's Name <span class="req">*</span></label>
-                        <input type="text" id="motherName" required placeholder="Mother's Full Name">
-                    </div>
-                    <div class="form-group">
-                        <label>Mother's Occupation</label>
-                        <input type="text" id="motherOccupation" placeholder="Homemaker / Service">
-                    </div>
-                    <div class="form-group">
-                        <label>Family Annual Income (₹)</label>
-                        <input type="number" id="annualIncome" placeholder="e.g., 120000">
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(2)">⬅ Previous</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">Save & Next ➔</button>
                     </div>
                 </div>
-            </div>
 
-            <!-- Address Details -->
-            <div class="card">
-                <h3>4. State & Address Details (पता और जिला)</h3>
-                <div class="grid">
-                    <div class="form-group">
-                        <label>State (राज्य) <span class="req">*</span></label>
-                        <select id="stateSelect" required>
-                            <option value="Uttar Pradesh">Uttar Pradesh</option>
-                            <option value="Other State">Other State</option>
-                        </select>
+                <!-- STEP 3: Parents Details -->
+                <div class="form-step" id="step-3">
+                    <h3>चरण 3: माता-पिता / अभिभावक का विवरण (Parents Details)</h3>
+                    <div class="grid">
+                        <div class="form-group">
+                            <label>Father's Name <span class="req">*</span></label>
+                            <input type="text" id="fatherName" required placeholder="Father's Full Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Father's Mobile Number <span class="req">*</span></label>
+                            <input type="tel" id="fatherMobile" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit Mobile">
+                        </div>
+                        <div class="form-group">
+                            <label>Father's Occupation</label>
+                            <input type="text" id="fatherOcc" placeholder="Farmer / Business / Job">
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Name <span class="req">*</span></label>
+                            <input type="text" id="motherName" required placeholder="Mother's Full Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Occupation</label>
+                            <input type="text" id="motherOcc" placeholder="Homemaker / Service">
+                        </div>
+                        <div class="form-group">
+                            <label>Family Annual Income (₹)</label>
+                            <input type="number" id="annualIncome" placeholder="e.g., 120000">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label>District (UP के सभी 75 जिले) <span class="req">*</span></label>
-                        <select id="districtSelect" required></select>
-                    </div>
-                    <div class="form-group">
-                        <label>Tehsil / Block</label>
-                        <input type="text" id="tehsil" placeholder="Enter Tehsil">
-                    </div>
-                    <div class="form-group">
-                        <label>Village / Mohalla / House No. <span class="req">*</span></label>
-                        <input type="text" id="address" required placeholder="Full Address">
-                    </div>
-                    <div class="form-group">
-                        <label>PIN Code <span class="req">*</span></label>
-                        <input type="text" id="pincode" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit PIN">
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(3)">⬅ Previous</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(3)">Save & Next ➔</button>
                     </div>
                 </div>
-            </div>
 
-            <!-- Academic Details -->
-            <div class="card">
-                <h3>5. Last Qualification Details (पिछली शैक्षिक योग्यता)</h3>
-                <div class="grid">
-                    <div class="form-group">
-                        <label>Exam Passed <span class="req">*</span></label>
-                        <select id="lastExam" required>
-                            <option>10th (High School)</option>
-                            <option>12th (Intermediate)</option>
-                            <option>Graduation (UG)</option>
-                            <option>Diploma / ITI</option>
-                        </select>
+                <!-- STEP 4: Address Details -->
+                <div class="form-step" id="step-4">
+                    <h3>चरण 4: पता और जिला (State & 75 UP Districts)</h3>
+                    <div class="grid">
+                        <div class="form-group">
+                            <label>State (राज्य) <span class="req">*</span></label>
+                            <select id="stateSelect" required>
+                                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                <option value="Other State">Other State</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>District (UP के सभी 75 जिले) <span class="req">*</span></label>
+                            <select id="districtSelect" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tehsil / Block</label>
+                            <input type="text" id="tehsil" placeholder="Enter Tehsil">
+                        </div>
+                        <div class="form-group">
+                            <label>Village / Mohalla / House No. <span class="req">*</span></label>
+                            <input type="text" id="address" required placeholder="Full Address">
+                        </div>
+                        <div class="form-group">
+                            <label>PIN Code <span class="req">*</span></label>
+                            <input type="text" id="pincode" pattern="[0-9]{6}" maxlength="6" required placeholder="6-digit PIN">
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label>Board / University <span class="req">*</span></label>
-                        <input type="text" id="lastBoard" required placeholder="e.g., UP Board / CBSE">
-                    </div>
-                    <div class="form-group">
-                        <label>Passing Year <span class="req">*</span></label>
-                        <input type="number" id="passingYear" min="1990" max="2027" required placeholder="e.g., 2026">
-                    </div>
-                    <div class="form-group">
-                        <label>Percentage / CGPA <span class="req">*</span></label>
-                        <input type="text" id="percentage" required placeholder="e.g., 78.5%">
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(4)">⬅ Previous</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(4)">Save & Next ➔</button>
                     </div>
                 </div>
-            </div>
 
-            <div style="text-align: center; margin-bottom: 30px;">
-                <button type="submit" class="btn btn-success" style="padding: 12px 35px; font-size: 1.05rem;">✅ Submit Admission Form</button>
-            </div>
-        </form>
+                <!-- STEP 5: Qualification & Photo/Sign -->
+                <div class="form-step" id="step-5">
+                    <h3>चरण 5: पिछली शैक्षिक योग्यता एवं फ़ोटो अपलोड (Academic & Upload)</h3>
+                    <div class="grid">
+                        <div class="form-group">
+                            <label>Last Exam Passed <span class="req">*</span></label>
+                            <select id="lastExam" required>
+                                <option>10th (High School)</option>
+                                <option>12th (Intermediate)</option>
+                                <option>Graduation (UG)</option>
+                                <option>Diploma / ITI</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Board / University <span class="req">*</span></label>
+                            <input type="text" id="lastBoard" required placeholder="e.g., UP Board / CBSE">
+                        </div>
+                        <div class="form-group">
+                            <label>Passing Year <span class="req">*</span></label>
+                            <input type="number" id="passingYear" min="1990" max="2027" required placeholder="e.g., 2026">
+                        </div>
+                        <div class="form-group">
+                            <label>Percentage / CGPA <span class="req">*</span></label>
+                            <input type="text" id="percentage" required placeholder="e.g., 78.5%">
+                        </div>
+                    </div>
+                    <div class="grid" style="margin-top:15px;">
+                        <div class="form-group">
+                            <label>Passport Size Photo (Optional Preview)</label>
+                            <input type="file" accept="image/*" onchange="previewImg(event, 'photoPreview')">
+                            <div class="preview-box" id="photoPreview">Photo</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Student Signature (Optional Preview)</label>
+                            <input type="file" accept="image/*" onchange="previewImg(event, 'signPreview')">
+                            <div class="preview-box" id="signPreview" style="height:60px; width:160px;">Signature</div>
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(5)">⬅ Previous</button>
+                        <button type="button" class="btn btn-primary" onclick="goToReview()">Save & Review ➔</button>
+                    </div>
+                </div>
+
+                <!-- STEP 6: Review & Final Lock -->
+                <div class="form-step" id="step-6">
+                    <h3>चरण 6: अंतिम जाँच एवं सबमिशन (Final Review & Declaration)</h3>
+                    <div id="reviewSummary" style="background:#f7fafc; padding:15px; border-radius:8px; border:1px solid var(--border); font-size:0.92rem; line-height:1.7;"></div>
+                    <label style="display:flex; align-items:flex-start; gap:8px; margin-top:15px; font-size:0.9rem; cursor:pointer;">
+                        <input type="checkbox" id="declaration" required style="margin-top:4px;">
+                        <span>मैं घोषणा करता/करती हूँ कि ऊपर दी गई सभी जानकारी मेरी जानकारी के अनुसार पूर्णतः सत्य है।</span>
+                    </label>
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-outline" onclick="prevStep(6)">⬅ Edit Details</button>
+                        <button type="submit" class="btn btn-success">✅ Final Lock & Submit Application</button>
+                    </div>
+                </div>
+            </form>
+        </div>
     </div>
 
     <!-- 2. STATUS TRACKER -->
     <div id="statusTab" class="section">
         <div class="card">
-            <h2>🔍 Check Application Status</h2>
-            <div style="display: flex; gap: 10px; max-width: 500px;">
+            <h2>🔍 Check Application Status & Print Receipt</h2>
+            <div style="display:flex; gap:10px; max-width:500px;">
                 <input type="text" id="searchQuery" placeholder="Enter Application No. or Mobile No." style="flex:1; padding:10px; border:1px solid var(--border); border-radius:6px;">
                 <button class="btn btn-primary" onclick="checkStatus()">Search</button>
             </div>
-            <div id="statusResult" style="margin-top: 20px;"></div>
+            <div id="statusResult" style="margin-top:20px;"></div>
         </div>
     </div>
 
     <!-- 3. ADMIN PORTAL -->
     <div id="adminTab" class="section">
-        <!-- Admin Login -->
-        <div id="adminLoginCard" class="card" style="max-width: 420px; margin: 40px auto;">
+        <div id="adminLoginCard" class="card" style="max-width:420px; margin:30px auto;">
             <h2>🔐 Admin Login</h2>
-            <div class="form-group" style="margin-bottom: 12px;">
+            <div class="form-group" style="margin-bottom:12px;">
                 <label>Admin User ID</label>
-                <input type="text" id="loginUser" placeholder="Enter Admin ID">
+                <input type="text" id="loginUser" placeholder="admin">
             </div>
-            <div class="form-group" style="margin-bottom: 15px;">
+            <div class="form-group" style="margin-bottom:15px;">
                 <label>Password</label>
-                <input type="password" id="loginPass" placeholder="Enter Password">
+                <input type="password" id="loginPass" placeholder="admin123">
             </div>
             <button class="btn btn-primary" style="width:100%;" onclick="adminLogin()">Login</button>
             <p style="font-size:0.8rem; color:#718096; margin-top:10px;">Default ID: <b>admin</b> | Password: <b>admin123</b></p>
         </div>
 
-        <!-- Admin Dashboard -->
         <div id="adminDashboard" style="display:none;">
             <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
-                <h2 style="margin:0; border:none;">⚙️ Admin Control Panel</h2>
+                <h2 style="margin:0;">⚙️ Admin Control Panel</h2>
                 <button class="btn btn-danger btn-sm" onclick="adminLogout()">Logout</button>
             </div>
 
-            <!-- Branding & Admin Credentials -->
             <div class="grid">
                 <div class="card">
-                    <h3>Change Admin User ID & Password</h3>
+                    <h3>Change Admin ID & Password</h3>
                     <div class="form-group" style="margin-bottom:8px;">
-                        <label>New Admin User ID</label>
-                        <input type="text" id="newAdminUser" placeholder="New User ID">
+                        <label>New User ID</label>
+                        <input type="text" id="newAdminUser">
                     </div>
                     <div class="form-group" style="margin-bottom:10px;">
                         <label>New Password</label>
-                        <input type="password" id="newAdminPass" placeholder="New Password">
+                        <input type="password" id="newAdminPass">
                     </div>
                     <button class="btn btn-primary btn-sm" onclick="updateAdminCreds()">Update Credentials</button>
                 </div>
 
                 <div class="card">
-                    <h3>Update Institute Name, Logo & Notice</h3>
+                    <h3>Institute Branding & Notice</h3>
                     <div class="form-group" style="margin-bottom:8px;">
                         <label>Institute Name</label>
-                        <input type="text" id="editInstName" placeholder="College Name">
+                        <input type="text" id="editInstName">
                     </div>
                     <div class="form-group" style="margin-bottom:8px;">
-                        <label>Logo Image URL (Optional)</label>
-                        <input type="text" id="editLogoUrl" placeholder="https://example.com/logo.png">
+                        <label>Logo URL (Optional)</label>
+                        <input type="text" id="editLogoUrl">
                     </div>
                     <div class="form-group" style="margin-bottom:10px;">
-                        <label>Notice Board Text</label>
-                        <input type="text" id="editNotice" placeholder="Important announcement...">
+                        <label>Notice Text</label>
+                        <input type="text" id="editNotice">
                     </div>
                     <button class="btn btn-success btn-sm" onclick="updateBranding()">Save Branding</button>
                 </div>
             </div>
 
-            <!-- Add Dynamic Course/Stream -->
             <div class="card">
-                <h3>➕ Add New Course Category / Degree / University / Stream</h3>
+                <h3>➕ Add Course / Degree / University / Stream</h3>
                 <div class="grid">
-                    <div class="form-group">
-                        <label>Category Level</label>
-                        <input type="text" id="addCat" placeholder="e.g., UG, PG, Certificate">
-                    </div>
-                    <div class="form-group">
-                        <label>Degree Name</label>
-                        <input type="text" id="addDeg" placeholder="e.g., B.A., BCA, New Course">
-                    </div>
-                    <div class="form-group">
-                        <label>University / Board</label>
-                        <input type="text" id="addUni" placeholder="e.g., AKTU / RMLAU">
-                    </div>
-                    <div class="form-group">
-                        <label>Stream / Subject</label>
-                        <input type="text" id="addStr" placeholder="e.g., Hindi, AI, Data Science">
-                    </div>
+                    <div class="form-group"><label>Category Level</label><input type="text" id="addCat" placeholder="UG / PG / Diploma"></div>
+                    <div class="form-group"><label>Degree</label><input type="text" id="addDeg" placeholder="B.A. / BCA"></div>
+                    <div class="form-group"><label>University / Board</label><input type="text" id="addUni" placeholder="University Name"></div>
+                    <div class="form-group"><label>Stream / Subject</label><input type="text" id="addStr" placeholder="Subject Name"></div>
                 </div>
                 <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="addDynamicCourse()">Add to Dropdown</button>
             </div>
 
-            <!-- Applications List -->
             <div class="card">
-                <h3>📋 Submitted Student Applications</h3>
+                <h3>📋 Submitted Applications</h3>
                 <div class="table-wrap">
                     <table id="appsTable">
                         <thead>
@@ -482,7 +571,7 @@
                                 <th>App No.</th>
                                 <th>Student Name</th>
                                 <th>Father's Name</th>
-                                <th>Course & Stream</th>
+                                <th>Course & Univ.</th>
                                 <th>District</th>
                                 <th>Caste</th>
                                 <th>Status</th>
@@ -498,7 +587,6 @@
 </div>
 
 <script>
-    // 1. UP All 75 Districts
     const upDistricts = [
         "Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh","Baghpat","Bahraich",
         "Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti","Bhadohi","Bijnor","Budaun","Bulandshahr",
@@ -510,100 +598,97 @@
         "Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"
     ];
 
-    // 2. Caste Category -> Sub-Castes Mapping
     const casteData = {
         "General": ["Brahmin", "Rajput / Kshatriya", "Bania / Vaishya", "Kayastha", "Bhumihar", "Pathan", "Sheikh", "Syed", "Punjabi / Khatri", "Other General"],
         "OBC": ["Yadav", "Kurmi", "Maurya / Kushwaha / Shakya", "Lodhi", "Jat", "Gurjar", "Teli / Sahu", "Nai / Thakur", "Kumhar / Prajapati", "Lohar / Vishwakarma", "Badhai", "Kahar / Kashyap", "Rajbhar", "Chauhan (Nonia)", "Ansari", "Qureshi", "Mansoori", "Other OBC"],
         "SC": ["Jatav / Chamar", "Pasi", "Valmiki / Balmiki", "Dhobi / Rajak", "Kori", "Khatik", "Dhanuk", "Gond (SC)", "Shilpkar", "Other SC"],
         "ST": ["Tharu", "Buksa", "Bhotia", "Jaunsari", "Raji", "Gond (ST)", "Kharwar", "Saharia", "Other ST"],
-        "EWS": ["Brahmin (EWS)", "Rajput (EWS)", "Bania (EWS)", "Kayastha (EWS)", "Bhumihar (EWS)", "Pathan/Sheikh (EWS)", "Other EWS"]
+        "EWS": ["Brahmin (EWS)", "Rajput (EWS)", "Bania (EWS)", "Kayastha (EWS)", "Bhumihar (EWS)", "Other EWS"]
     };
 
-    // 3. Default Course Hierarchy (Category Level -> Degree -> Universities & Streams)
     const defaultCourses = {
         "UG (Undergraduate)": {
             "B.A.": {
-                universities: ["University of Lucknow", "Dr. RMLAU Ayodhya", "CSJMU Kanpur", "MJPRU Bareilly", "CCSU Meerut", "DBRAU Agra", "VBSPU Jaunpur", "DDUGU Gorakhpur", "MGKVP Varanasi", "BU Jhansi", "PRSU Prayagraj", "BHU Varanasi", "AU Prayagraj", "UPRTOU"],
+                universities: [
+                    "Maharaja Suhel Dev State University (MSDSU), Azamgarh",
+                    "University of Lucknow", "Dr. RMLAU Ayodhya", "CSJMU Kanpur", "MJPRU Bareilly", "CCSU Meerut", "DBRAU Agra", "VBSPU Jaunpur", "DDUGU Gorakhpur", "MGKVP Varanasi", "BU Jhansi", "PRSU Prayagraj", "BHU Varanasi", "AU Prayagraj", "UPRTOU"
+                ],
                 streams: ["Hindi", "English", "History", "Political Science", "Sociology", "Economics", "Geography", "Home Science", "Psychology", "Education", "Sanskrit"]
             },
             "B.Sc.": {
-                universities: ["University of Lucknow", "Dr. RMLAU Ayodhya", "CSJMU Kanpur", "MJPRU Bareilly", "CCSU Meerut", "DBRAU Agra", "VBSPU Jaunpur", "DDUGU Gorakhpur", "MGKVP Varanasi", "BU Jhansi", "PRSU Prayagraj"],
+                universities: [
+                    "Maharaja Suhel Dev State University (MSDSU), Azamgarh",
+                    "University of Lucknow", "Dr. RMLAU Ayodhya", "CSJMU Kanpur", "MJPRU Bareilly", "CCSU Meerut", "DBRAU Agra", "VBSPU Jaunpur", "DDUGU Gorakhpur", "MGKVP Varanasi", "BU Jhansi", "PRSU Prayagraj"
+                ],
                 streams: ["PCM (Physics, Chem, Math)", "PCB / ZBC (Zoology, Botany, Chem)", "Computer Science", "Biotechnology", "Agriculture"]
             },
             "B.Com": {
-                universities: ["University of Lucknow", "Dr. RMLAU Ayodhya", "CSJMU Kanpur", "MJPRU Bareilly", "CCSU Meerut", "DBRAU Agra", "VBSPU Jaunpur"],
+                universities: [
+                    "Maharaja Suhel Dev State University (MSDSU), Azamgarh",
+                    "University of Lucknow", "Dr. RMLAU Ayodhya", "CSJMU Kanpur", "MJPRU Bareilly", "CCSU Meerut", "DBRAU Agra", "VBSPU Jaunpur"
+                ],
                 streams: ["General", "Honours", "Taxation", "Banking & Finance"]
             },
             "BCA / BBA / B.Tech": {
-                universities: ["AKTU Lucknow", "CSJMU Kanpur", "Dr. RMLAU Ayodhya", "CCSU Meerut", "MJPRU Bareilly"],
+                universities: [
+                    "Maharaja Suhel Dev State University (MSDSU), Azamgarh",
+                    "AKTU Lucknow", "CSJMU Kanpur", "Dr. RMLAU Ayodhya", "CCSU Meerut", "MJPRU Bareilly"
+                ],
                 streams: ["Computer Applications (BCA)", "Business Admin (BBA)", "CSE", "Civil Engg.", "Mechanical Engg.", "Electrical Engg.", "IT"]
             }
         },
         "PG (Postgraduate)": {
             "M.A.": {
-                universities: ["University of Lucknow", "Dr. RMLAU Ayodhya", "CSJMU Kanpur", "MJPRU Bareilly", "CCSU Meerut", "VBSPU Jaunpur", "UPRTOU"],
+                universities: [
+                    "Maharaja Suhel Dev State University (MSDSU), Azamgarh",
+                    "University of Lucknow", "Dr. RMLAU Ayodhya", "CSJMU Kanpur", "MJPRU Bareilly", "CCSU Meerut", "VBSPU Jaunpur", "UPRTOU"
+                ],
                 streams: ["Hindi", "English", "History", "Sociology", "Political Science", "Economics", "Geography"]
             },
             "M.Sc.": {
-                universities: ["University of Lucknow", "Dr. RMLAU Ayodhya", "CSJMU Kanpur", "MJPRU Bareilly", "CCSU Meerut", "DBRAU Agra"],
+                universities: [
+                    "Maharaja Suhel Dev State University (MSDSU), Azamgarh",
+                    "University of Lucknow", "Dr. RMLAU Ayodhya", "CSJMU Kanpur", "MJPRU Bareilly", "CCSU Meerut", "DBRAU Agra"
+                ],
                 streams: ["Physics", "Chemistry", "Mathematics", "Zoology", "Botany", "Computer Science"]
             },
             "M.Com / MBA / MCA": {
-                universities: ["AKTU Lucknow", "University of Lucknow", "CSJMU Kanpur", "CCSU Meerut"],
+                universities: [
+                    "Maharaja Suhel Dev State University (MSDSU), Azamgarh",
+                    "AKTU Lucknow", "University of Lucknow", "CSJMU Kanpur", "CCSU Meerut"
+                ],
                 streams: ["Accounting & Finance", "HR & Marketing (MBA)", "Software Engineering (MCA)"]
             }
         },
         "Pharmacy": {
-            "D.Pharma": {
-                universities: ["BTEUP Lucknow"],
-                streams: ["Diploma in Pharmacy (Allopathic)"]
-            },
-            "B.Pharma / M.Pharma": {
-                universities: ["AKTU Lucknow", "Private University (UP)"],
-                streams: ["Bachelor of Pharmacy", "Pharmaceutics", "Pharmacology"]
-            }
+            "D.Pharma": { universities: ["BTEUP Lucknow"], streams: ["Diploma in Pharmacy (Allopathic)"] },
+            "B.Pharma / M.Pharma": { universities: ["AKTU Lucknow", "Private University (UP)"], streams: ["Bachelor of Pharmacy", "Pharmaceutics", "Pharmacology"] }
         },
         "Diploma / Polytechnic": {
-            "Diploma in Engineering": {
-                universities: ["BTEUP Lucknow (JEECUP)"],
-                streams: ["Civil Engineering", "Mechanical Engineering", "Electrical Engineering", "Electronics Engineering", "Computer Science (CSE)", "IT"]
-            }
+            "Diploma in Engineering": { universities: ["BTEUP Lucknow (JEECUP)"], streams: ["Civil Engineering", "Mechanical Engineering", "Electrical Engineering", "Electronics Engineering", "CSE", "IT"] }
         },
         "ITI": {
-            "NCVT / SCVT Trade": {
-                universities: ["NCVT (DGT)", "SCVT (Uttar Pradesh)"],
-                streams: ["Electrician", "Fitter", "Welder", "COPA", "Diesel Mechanic", "Plumber", "Turner", "MMV", "Stenographer"]
-            }
+            "NCVT / SCVT Trade": { universities: ["NCVT (DGT)", "SCVT (Uttar Pradesh)"], streams: ["Electrician", "Fitter", "Welder", "COPA", "Diesel Mechanic", "Plumber", "Turner", "MMV", "Stenographer"] }
         },
         "Computer Courses": {
-            "Basic / CCC / O-Level": {
-                universities: ["NIELIT", "Registered Computer Institute"],
-                streams: ["Basic Computer (BCC)", "CCC", "CCC+", "O-Level", "DCA", "ADCA", "Tally Prime with GST", "Hindi/English Typing"]
-            }
+            "Basic / CCC / O-Level": { universities: ["NIELIT", "Registered Computer Institute"], streams: ["Basic Computer (BCC)", "CCC", "CCC+", "O-Level", "DCA", "ADCA", "Tally Prime with GST", "Hindi/English Typing"] }
         }
     };
 
-    // Load Data from localStorage
-    let courseDB = JSON.parse(localStorage.getItem('adm_courses')) || defaultCourses;
+    let courseDB = JSON.parse(localStorage.getItem('adm_courses_v2')) || defaultCourses;
     let applications = JSON.parse(localStorage.getItem('adm_apps')) || [];
     let adminCreds = JSON.parse(localStorage.getItem('adm_creds')) || { user: "admin", pass: "admin123" };
     let branding = JSON.parse(localStorage.getItem('adm_brand')) || {
         title: "Shri Ram Institute of Higher Education",
         logo: "",
-        notice: "सत्र 2026-27 के लिए UG, PG, ITI, Diploma, Pharmacy और Computer कोर्सेस में ऑनलाइन प्रवेश प्रारंभ हैं।"
+        notice: "सत्र 2026-27 के लिए UG, PG, ITI, Diploma, Pharmacy व Computer कोर्सेस में ऑनलाइन आवेदन प्रारंभ हैं।"
     };
 
-    // Initialize UI
     function init() {
-        // Districts
         const distSel = document.getElementById('districtSelect');
         distSel.innerHTML = '<option value="">-- Select District --</option>';
         upDistricts.forEach(d => distSel.innerHTML += `<option value="${d}">${d}</option>`);
-
-        // Categories
         populateCategories();
-
-        // Branding
         applyBranding();
     }
 
@@ -631,7 +716,6 @@
         degSel.innerHTML = '<option value="">-- Select Degree --</option>';
         uniSel.innerHTML = '<option value="">-- Select University/Board --</option>';
         strSel.innerHTML = '<option value="">-- Select Stream/Subject --</option>';
-
         if (cat && courseDB[cat]) {
             Object.keys(courseDB[cat]).forEach(deg => degSel.innerHTML += `<option value="${deg}">${deg}</option>`);
         }
@@ -644,7 +728,6 @@
         const strSel = document.getElementById('streamSelect');
         uniSel.innerHTML = '<option value="">-- Select University/Board --</option>';
         strSel.innerHTML = '<option value="">-- Select Stream/Subject --</option>';
-
         if (cat && deg && courseDB[cat][deg]) {
             courseDB[cat][deg].universities.forEach(u => uniSel.innerHTML += `<option value="${u}">${u}</option>`);
             courseDB[cat][deg].streams.forEach(s => strSel.innerHTML += `<option value="${s}">${s}</option>`);
@@ -660,6 +743,93 @@
         }
     }
 
+    // Stepper Navigation
+    function showStep(step) {
+        document.querySelectorAll('.form-step').forEach(el => el.classList.remove('active'));
+        document.getElementById('step-' + step).classList.add('active');
+
+        document.querySelectorAll('.step-item').forEach(item => {
+            const s = parseInt(item.dataset.step);
+            item.classList.remove('active', 'done');
+            if (s < step) item.classList.add('done');
+            else if (s === step) item.classList.add('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validateStep(step) {
+        const container = document.getElementById('step-' + step);
+        const inputs = container.querySelectorAll('input, select, textarea');
+        for (let el of inputs) {
+            if (!el.checkValidity()) {
+                el.reportValidity();
+                return false;
+            }
+        }
+        return true;
+    }
+
+    function nextStep(current) {
+        if (validateStep(current)) showStep(current + 1);
+    }
+
+    function prevStep(current) {
+        showStep(current - 1);
+    }
+
+    function goToReview() {
+        if (!validateStep(5)) return;
+        const html = `
+            <p><b>कोर्स:</b> ${categoryLevel.value} → ${degreeSelect.value} (${streamSelect.value})</p>
+            <p><b>विश्वविद्यालय / बोर्ड:</b> ${universitySelect.value}</p>
+            <p><b>छात्र का नाम:</b> ${studentName.value} | <b>जन्मतिथि:</b> ${dob.value} | <b>लिंग:</b> ${gender.value}</p>
+            <p><b>मोबाइल:</b> ${mobile.value} | <b>आधार:</b> ${aadhaar.value} | <b>धर्म:</b> ${religion.value}</p>
+            <p><b>जाति वर्ग:</b> ${casteCategory.value} (${subCaste.value})</p>
+            <p><b>पिता का नाम:</b> ${fatherName.value} (${fatherMobile.value}) | <b>माता का नाम:</b> ${motherName.value}</p>
+            <p><b>पता:</b> ${address.value}, जिला: ${districtSelect.value}, ${stateSelect.value} - ${pincode.value}</p>
+            <p><b>पिछली योग्यता:</b> ${lastExam.value} (${lastBoard.value}, ${passingYear.value}) - ${percentage.value}</p>
+        `;
+        document.getElementById('reviewSummary').innerHTML = html;
+        showStep(6);
+    }
+
+    function previewImg(e, targetId) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => document.getElementById(targetId).innerHTML = `<img src="${ev.target.result}" alt="Preview">`;
+        reader.readAsDataURL(file);
+    }
+
+    function finalSubmit(e) {
+        e.preventDefault();
+        const appNo = "ADM" + new Date().getFullYear() + Math.floor(1000 + Math.random() * 9000);
+        const app = {
+            appNo,
+            date: new Date().toLocaleDateString('en-IN'),
+            category: categoryLevel.value,
+            degree: degreeSelect.value,
+            university: universitySelect.value,
+            stream: streamSelect.value,
+            studentName: studentName.value,
+            dob: dob.value,
+            mobile: mobile.value,
+            casteCategory: casteCategory.value,
+            subCaste: subCaste.value,
+            fatherName: fatherName.value,
+            motherName: motherName.value,
+            district: districtSelect.value,
+            status: "Pending"
+        };
+        applications.push(app);
+        localStorage.setItem('adm_apps', JSON.stringify(applications));
+        alert(`🎉 आपका फॉर्म सफलतापूर्वक लॉक व सबमिट हो गया!\nApplication Number: ${appNo}`);
+        document.getElementById('admissionForm').reset();
+        document.getElementById('photoPreview').innerHTML = 'Photo';
+        document.getElementById('signPreview').innerHTML = 'Signature';
+        showStep(1);
+    }
+
     function showTab(tabId, btn) {
         document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
@@ -667,53 +837,17 @@
         btn.classList.add('active');
     }
 
-    function submitForm(e) {
-        e.preventDefault();
-        const appNo = "ADM" + new Date().getFullYear() + Math.floor(1000 + Math.random() * 9000);
-        const app = {
-            appNo,
-            date: new Date().toLocaleDateString('en-IN'),
-            category: document.getElementById('categoryLevel').value,
-            degree: document.getElementById('degreeSelect').value,
-            university: document.getElementById('universitySelect').value,
-            stream: document.getElementById('streamSelect').value,
-            studentName: document.getElementById('studentName').value,
-            dob: document.getElementById('dob').value,
-            gender: document.getElementById('gender').value,
-            mobile: document.getElementById('mobile').value,
-            aadhaar: document.getElementById('aadhaar').value,
-            religion: document.getElementById('religion').value,
-            casteCategory: document.getElementById('casteCategory').value,
-            subCaste: document.getElementById('subCaste').value,
-            fatherName: document.getElementById('fatherName').value,
-            fatherMobile: document.getElementById('fatherMobile').value,
-            motherName: document.getElementById('motherName').value,
-            district: document.getElementById('districtSelect').value,
-            address: document.getElementById('address').value,
-            pincode: document.getElementById('pincode').value,
-            lastExam: document.getElementById('lastExam').value,
-            percentage: document.getElementById('percentage').value,
-            status: "Pending"
-        };
-        applications.push(app);
-        localStorage.setItem('adm_apps', JSON.stringify(applications));
-        alert(`🎉 आपका आवेदन सफलतापूर्वक सबमिट हो गया!\nApplication Number: ${appNo}\nकृपया इसे भविष्य के लिए सुरक्षित रखें।`);
-        document.getElementById('admissionForm').reset();
-    }
-
     function checkStatus() {
         const q = document.getElementById('searchQuery').value.trim().toLowerCase();
-        const resDiv = document.getElementById('statusResult');
+        const res = document.getElementById('statusResult');
         const found = applications.filter(a => a.appNo.toLowerCase() === q || a.mobile === q);
-        if (!found.length) {
-            resDiv.innerHTML = `<p style="color:red;">कोई आवेदन नहीं मिला। सही Application No. या Mobile No. डालें।</p>`;
-            return;
-        }
-        resDiv.innerHTML = found.map(a => `
+        if (!found.length) { res.innerHTML = `<p style="color:red;">कोई आवेदन नहीं मिला।</p>`; return; }
+        res.innerHTML = found.map(a => `
             <div class="card" style="border:2px solid var(--secondary);">
-                <h3>Application Receipt - ${a.appNo}</h3>
-                <p><b>Student Name:</b> ${a.studentName} | <b>Father's Name:</b> ${a.fatherName}</p>
-                <p><b>Course:</b> ${a.category} - ${a.degree} (${a.stream}) | <b>University:</b> ${a.university}</p>
+                <h3>Admission Receipt - ${a.appNo}</h3>
+                <p><b>Student:</b> ${a.studentName} | <b>Father:</b> ${a.fatherName}</p>
+                <p><b>Course:</b> ${a.category} - ${a.degree} (${a.stream})</p>
+                <p><b>University:</b> ${a.university}</p>
                 <p><b>Caste:</b> ${a.casteCategory} (${a.subCaste}) | <b>District:</b> ${a.district}</p>
                 <p><b>Status:</b> <span class="badge bg-${a.status.toLowerCase()}">${a.status}</span></p>
                 <button class="btn btn-primary btn-sm no-print" onclick="window.print()">🖨️ Print Receipt</button>
@@ -721,62 +855,49 @@
         `).join('');
     }
 
-    // Admin Functions
     function adminLogin() {
-        const u = document.getElementById('loginUser').value;
-        const p = document.getElementById('loginPass').value;
-        if (u === adminCreds.user && p === adminCreds.pass) {
-            document.getElementById('adminLoginCard').style.display = 'none';
-            document.getElementById('adminDashboard').style.display = 'block';
-            document.getElementById('editInstName').value = branding.title;
-            document.getElementById('editLogoUrl').value = branding.logo;
-            document.getElementById('editNotice').value = branding.notice;
+        if (loginUser.value === adminCreds.user && loginPass.value === adminCreds.pass) {
+            adminLoginCard.style.display = 'none';
+            adminDashboard.style.display = 'block';
+            editInstName.value = branding.title;
+            editLogoUrl.value = branding.logo;
+            editNotice.value = branding.notice;
             renderAppsTable();
-        } else {
-            alert("गलत User ID या Password!");
-        }
+        } else alert("गलत User ID या Password!");
     }
 
     function adminLogout() {
-        document.getElementById('adminDashboard').style.display = 'none';
-        document.getElementById('adminLoginCard').style.display = 'block';
+        adminDashboard.style.display = 'none';
+        adminLoginCard.style.display = 'block';
     }
 
     function updateAdminCreds() {
-        const u = document.getElementById('newAdminUser').value.trim();
-        const p = document.getElementById('newAdminPass').value.trim();
+        const u = newAdminUser.value.trim(), p = newAdminPass.value.trim();
         if (!u || !p) return alert("दोनों फ़ील्ड भरें!");
         adminCreds = { user: u, pass: p };
         localStorage.setItem('adm_creds', JSON.stringify(adminCreds));
-        alert("Admin User ID और Password सफलतापूर्वक बदल दिए गए!");
-        document.getElementById('newAdminUser').value = '';
-        document.getElementById('newAdminPass').value = '';
+        alert("Admin User ID और Password अपडेट हो गए!");
     }
 
     function updateBranding() {
-        branding.title = document.getElementById('editInstName').value.trim() || branding.title;
-        branding.logo = document.getElementById('editLogoUrl').value.trim();
-        branding.notice = document.getElementById('editNotice').value.trim() || branding.notice;
+        branding.title = editInstName.value.trim() || branding.title;
+        branding.logo = editLogoUrl.value.trim();
+        branding.notice = editNotice.value.trim() || branding.notice;
         localStorage.setItem('adm_brand', JSON.stringify(branding));
         applyBranding();
-        alert("Institute Branding & Notice अपडेट हो गया!");
+        alert("Branding व Notice सेव हो गए!");
     }
 
     function addDynamicCourse() {
-        const cat = document.getElementById('addCat').value.trim();
-        const deg = document.getElementById('addDeg').value.trim();
-        const uni = document.getElementById('addUni').value.trim();
-        const str = document.getElementById('addStr').value.trim();
-        if (!cat || !deg || !uni || !str) return alert("कृपया सभी 4 फ़ील्ड भरें!");
-
+        const cat = addCat.value.trim(), deg = addDeg.value.trim(), uni = addUni.value.trim(), str = addStr.value.trim();
+        if (!cat || !deg || !uni || !str) return alert("सभी 4 फ़ील्ड भरें!");
         if (!courseDB[cat]) courseDB[cat] = {};
         if (!courseDB[cat][deg]) courseDB[cat][deg] = { universities: [], streams: [] };
         if (!courseDB[cat][deg].universities.includes(uni)) courseDB[cat][deg].universities.push(uni);
         if (!courseDB[cat][deg].streams.includes(str)) courseDB[cat][deg].streams.push(str);
-
-        localStorage.setItem('adm_courses', JSON.stringify(courseDB));
+        localStorage.setItem('adm_courses_v2', JSON.stringify(courseDB));
         populateCategories();
-        alert("नया कोर्स/स्ट्रीम सफलतापूर्वक जोड़ दिया गया!");
+        alert("नया कोर्स जोड़ दिया गया!");
     }
 
     function renderAppsTable() {
@@ -788,7 +909,7 @@
                     <td><b>${a.appNo}</b></td>
                     <td>${a.studentName}</td>
                     <td>${a.fatherName}</td>
-                    <td>${a.degree} (${a.stream})</td>
+                    <td>${a.degree} (${a.stream})<br><small>${a.university}</small></td>
                     <td>${a.district}</td>
                     <td>${a.casteCategory} - ${a.subCaste}</td>
                     <td><span class="badge bg-${a.status.toLowerCase()}">${a.status}</span></td>
@@ -799,13 +920,12 @@
                             <option value="Rejected" ${a.status==='Rejected'?'selected':''}>Rejected</option>
                         </select>
                     </td>
-                </tr>
-            `;
+                </tr>`;
         });
     }
 
-    function changeStatus(index, newStatus) {
-        applications[index].status = newStatus;
+    function changeStatus(i, val) {
+        applications[i].status = val;
         localStorage.setItem('adm_apps', JSON.stringify(applications));
         renderAppsTable();
     }
