@@ -29,8 +29,6 @@
       line-height: 1.5;
       padding-bottom: 44px;
     }
-
-    /* Header */
     header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
       color: #fff;
@@ -46,9 +44,9 @@
       align-items: center;
       gap: 12px;
     }
-    .shop-title h1 { font-size: 1.32rem; letter-spacing: 0.3px; }
+    .shop-title h1 { font-size: 1.32rem; }
     .shop-title p { font-size: 0.84rem; opacity: 0.92; margin-top: 2px; }
-    .status-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.84rem; }
+    .status-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .badge {
       padding: 4px 10px;
       border-radius: 999px;
@@ -59,62 +57,44 @@
     .badge.open { background: #22c55e; color: #052e16; }
     .badge.closed { background: #ef4444; color: #fff; }
 
-    /* Nav */
     .nav-wrap {
       background: #fff;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
     nav {
       max-width: 1240px;
       margin: 0 auto;
       display: flex;
       overflow-x: auto;
-      gap: 6px;
-      padding: 8px 12px;
+      gap: 5px;
+      padding: 7px 12px;
     }
     .tab-btn {
       white-space: nowrap;
       border: none;
-      background: #f1f5f9;
-      color: var(--primary);
+      background: transparent;
+      color: var(--muted);
       font-weight: 600;
       font-size: 0.88rem;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 8px;
       cursor: pointer;
     }
+    .tab-btn:hover { background: #e2e8f0; color: var(--primary); }
     .tab-btn.active { background: var(--primary); color: #fff; }
 
     main { max-width: 1240px; margin: 18px auto; padding: 0 14px; }
     .section { display: none; }
     .section.active { display: block; }
 
-    /* Public Selector Cards */
-    .portal-switcher {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .portal-card {
-      background: #fff;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 16px;
-      cursor: pointer;
-      transition: all 0.15s;
-      box-shadow: var(--shadow);
-    }
-    .portal-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .portal-card.active { border-color: var(--primary); background: #eff6ff; }
-    .portal-card h3 { font-size: 1.05rem; color: var(--primary); margin-bottom: 4px; }
-    .portal-card p { font-size: 0.84rem; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 16px; }
 
-    /* Cards & Grids */
     .card {
       background: var(--card);
       border: 1px solid #e2e8f0;
@@ -135,8 +115,7 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 14px; }
+
     .stat-box {
       background: #fff;
       border: 1px solid #e2e8f0;
@@ -151,8 +130,7 @@
     .stat-label { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
     .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
 
-    /* Forms */
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; }
     .form-group { margin-bottom: 10px; }
     label { display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
     input, select, textarea {
@@ -165,9 +143,9 @@
       background: #fff;
       color: var(--text);
     }
-    textarea { resize: vertical; min-height: 64px; }
+    textarea { resize: vertical; min-height: 66px; }
 
-    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
     .chip {
       display: inline-flex;
       align-items: center;
@@ -189,7 +167,7 @@
       padding: 9px 14px;
       border: none;
       border-radius: 7px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -198,12 +176,12 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
-    .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .cat-pill {
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #f8fafc;
@@ -215,7 +193,7 @@
     .cat-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
     .table-wrap { overflow-x: auto; margin-top: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 560px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 540px; }
     th, td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
     th { background: #f1f5f9; color: var(--primary); font-weight: 700; white-space: nowrap; }
 
@@ -227,17 +205,33 @@
       margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
     }
     .qr-preview {
-      width: 96px; height: 96px; object-fit: contain;
+      width: 100px; height: 100px; object-fit: contain;
       background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 4px;
     }
 
-    /* Admin Login Box */
-    .login-box { max-width: 420px; margin: 28px auto; }
-    .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .info-notice {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+    }
+
+    .portal-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .portal-card:hover { border-color: var(--accent); background: #f0fdfa; }
 
     footer {
       max-width: 1240px;
@@ -248,20 +242,11 @@
       color: var(--muted);
       border-top: 1px solid var(--border);
     }
-
     #toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      display: none;
-      z-index: 999;
+      position: fixed; bottom: 20px; right: 20px;
+      background: #0f172a; color: #fff; padding: 10px 16px;
+      border-radius: 8px; font-size: 0.88rem; display: none; z-index: 999;
     }
-
     @media print {
       header, .nav-wrap, .no-print, footer, #toast { display: none !important; }
       body { background: #fff; padding: 0; }
@@ -280,357 +265,436 @@
   <div class="header-inner">
     <div class="shop-title">
       <h1 id="hdrShopName">ARADHYA SHOP &amp; ARADHYA DIGITAL ADMISSION FORM AND CSC CENTER</h1>
-      <p id="hdrShopAddress">Chewar Purab, Post Chewar Paschim, Tehsil Lalganj, Azamgarh (U.P.)</p>
+      <p id="hdrShopAddress">Chewar Purab, Post Chewar Paschim, Tehsil Lalganj, Azamgarh (U.P.) | WhatsApp: +91-9XXXXXXXXX</p>
     </div>
     <div class="status-bar">
       <span id="hdrStatusBadge" class="badge open">OPEN</span>
       <span class="badge" id="hdrDate">Today</span>
-      <span class="badge" id="hdrModeBadge">Public Desk</span>
     </div>
   </div>
 </header>
 
 <div class="nav-wrap no-print">
   <nav>
-    <button class="tab-btn active" id="navPublic" onclick="switchTopTab('public')">Customer &amp; Student Portal (No Login)</button>
-    <button class="tab-btn" id="navAdmin" onclick="switchTopTab('admin')">Admin Login &amp; Dashboard</button>
+    <button class="tab-btn active" onclick="switchTab('customer')">1. Customer Dashboard (No Login)</button>
+    <button class="tab-btn" onclick="switchTab('student')">2. Student Admission Dashboard (No Login)</button>
+    <button class="tab-btn" onclick="switchTab('admin')">3. Admin Login &amp; Dashboard</button>
   </nav>
 </div>
 
 <main>
-  <!-- ==================== PUBLIC PORTAL (NO LOGIN) ==================== -->
-  <section id="sec-public" class="section active">
-    <div class="portal-switcher no-print">
-      <div class="portal-card active" id="cardCustomer" onclick="selectPublicDesk('customer')">
-        <h3>Customer Dashboard</h3>
-        <p>CSC, Sahaj, e-District UP, Sarkari Schemes, Banking/Utility &amp; Printing services (No Login).</p>
-      </div>
-      <div class="portal-card" id="cardStudent" onclick="selectPublicDesk('student')">
-        <h3>Students Admission Dashboard</h3>
-        <p>School Admission, Scholarship, ITI/Polytechnic, CUET/UG/PG, Sarkari Jobs &amp; Exam forms (No Login).</p>
-      </div>
-    </div>
+  <div class="info-notice no-print" id="publicNotice">
+    <strong>Public Privacy Notice:</strong> Sales report, total profit, aur admin billing records visitors ko nahi dikhte — woh sirf <strong>Admin Login</strong> ke andar surakshit hain. Documents upload mandatory nahi hai; aap WhatsApp par bhej sakte hain.
+  </div>
 
-    <!-- Order Status Lookup (Customer/Student can only check their own Order ID) -->
-    <div class="card no-print">
+  <!-- TAB 1: CUSTOMER DASHBOARD (WITHOUT LOGIN) -->
+  <section id="tab-customer" class="section active">
+    <div class="card">
       <h2>
-        <span>Apna Order Status Check Karein (Sirf Order ID / Mobile)</span>
-        <span style="font-size:0.78rem;color:var(--muted);font-weight:500;">Sales / Profit report public nahi hai</span>
+        <span>Customer Service Desk (CSC, Sahaj, Schemes, Jobs &amp; Printing)</span>
+        <span class="badge" style="background:#e2e8f0;color:#1b365d;" id="custOrderId">ARD-C-101</span>
       </h2>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;">
-        <input type="text" id="trackInput" placeholder="Order ID (e.g. ARD-2027-101) ya Mobile No. dalein" style="max-width:340px;" />
-        <button class="btn btn-primary" onclick="trackMyOrder()">Check Status</button>
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="portal-card" onclick="focusCustomerCat('CSC & e-District UP')">
+          <strong>CSC &amp; e-District UP</strong>
+          <p style="font-size:0.8rem;color:var(--muted);">Aay, Jaati, Niwas, Ration, PAN, Khatauni</p>
+        </div>
+        <div class="portal-card" onclick="focusCustomerCat('Sahaj & Banking Utility')">
+          <strong>Sahaj &amp; Banking Utility</strong>
+          <p style="font-size:0.8rem;color:var(--muted);">AePS, Bijli Bill, IRCTC, Insurance, Recharge</p>
+        </div>
+        <div class="portal-card" onclick="focusCustomerCat('Sarkari Schemes & Jobs')">
+          <strong>Sarkari Schemes &amp; Jobs</strong>
+          <p style="font-size:0.8rem;color:var(--muted);">PM-KISAN, Ayushman, SSC, UPSSSC, Railway</p>
+        </div>
       </div>
-      <div id="trackResult" style="margin-top:10px;font-size:0.88rem;"></div>
+
+      <div class="grid-2">
+        <div>
+          <div class="form-group">
+            <label>Customer Service Category</label>
+            <select id="custCat" onchange="populateCustServices()"></select>
+          </div>
+          <div class="form-group">
+            <label>Select Service</label>
+            <select id="custService" onchange="updateCustFee()"></select>
+          </div>
+          <div class="form-group">
+            <label>Estimated Charge (₹)</label>
+            <input type="text" id="custFeeDisplay" readonly style="background:#f8fafc;font-weight:700;color:#0f766e;" />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Customer Full Name *</label>
+              <input type="text" id="cName" placeholder="Naam likhein" />
+            </div>
+            <div class="form-group">
+              <label>Mobile / WhatsApp No. *</label>
+              <input type="tel" id="cPhone" placeholder="10 digit mobile" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Address (Village, Post, Tehsil, District)</label>
+            <input type="text" id="cAddress" placeholder="Address likhein" />
+          </div>
+        </div>
+
+        <div>
+          <div class="form-group">
+            <label>Document Checklist (Optional — Upload Mandatory Nahi Hai)</label>
+            <div id="custDocChips" class="chip-group"></div>
+          </div>
+          <div class="form-group">
+            <label>Optional Document File (Sirf chaho to chunein, zaroori nahi)</label>
+            <input type="file" id="cOptionalDoc" />
+            <small style="color:var(--muted);">Security ke liye documents upload compulsory nahi hai. Aap neeche button se seedha WhatsApp par bhej sakte hain.</small>
+          </div>
+          <div class="form-group">
+            <label>Extra Details / Remarks</label>
+            <textarea id="cNotes" placeholder="Koi special instruction likhein"></textarea>
+          </div>
+
+          <div class="pay-box">
+            <img id="custQrImg" class="qr-preview" alt="UPI QR" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%23fff'/><rect x='10' y='10' width='35' height='35' fill='%231b365d'/><rect x='75' y='10' width='35' height='35' fill='%231b365d'/><rect x='10' y='75' width='35' height='35' fill='%231b365d'/><text x='60' y='114' text-anchor='middle' font-size='9' fill='%2364748b'>UPI QR</text></svg>" />
+            <div style="flex:1;min-width:180px;">
+              <div style="font-weight:700;color:#0f766e;font-size:0.86rem;">UPI: <span id="custUpiText">yourshop@upi</span></div>
+              <input type="text" id="cUtr" placeholder="UTR / Transaction ID (Optional)" style="margin-top:6px;" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-accent" onclick="submitPortalOrder('Customer', false)">Save Request</button>
+            <button class="btn btn-success" onclick="submitPortalOrder('Customer', true)">Send to Shop WhatsApp</button>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <h2>
-          <span id="publicFormTitle">Customer Service Request Form</span>
-          <span class="badge" style="background:#e2e8f0;color:#1b365d;" id="pubOrderId">ARD-2027-101</span>
-        </h2>
-
-        <div class="form-group">
-          <label>Category</label>
-          <select id="pubCategory" onchange="populatePublicServices()"></select>
-        </div>
-
-        <div class="form-group">
-          <label>Service / Form / Scheme</label>
-          <select id="pubService" onchange="updatePublicServiceDetails()"></select>
-        </div>
-
-        <div class="form-group">
-          <label>Estimated Charge (₹)</label>
-          <input type="text" id="pubFeeDisplay" readonly style="background:#f8fafc;font-weight:700;color:#0f766e;" />
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Full Name *</label>
-            <input type="text" id="pubName" placeholder="Naam likhein" />
-          </div>
-          <div class="form-group">
-            <label>Father's / Mother's Name</label>
-            <input type="text" id="pubFather" placeholder="Father / Mother name" />
-          </div>
-          <div class="form-group">
-            <label>Mobile / WhatsApp Number *</label>
-            <input type="tel" id="pubPhone" placeholder="10-digit mobile no." />
-          </div>
-          <div class="form-group">
-            <label>Date of Birth (DOB)</label>
-            <input type="date" id="pubDob" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Full Address</label>
-          <input type="text" id="pubAddress" placeholder="Village, Post, Tehsil, District, PIN" />
-        </div>
-
-        <div id="pubCustomFields" class="form-grid"></div>
-
-        <div class="form-group">
-          <label>Document Checklist</label>
-          <div id="pubDocChecklist" class="chip-group"></div>
-        </div>
-
-        <div class="form-group">
-          <label>Extra Remarks / Details</label>
-          <textarea id="pubNotes" placeholder="Koi extra detail ya document drive link"></textarea>
-        </div>
-
-        <div class="pay-box">
-          <img id="pubQrImg" class="qr-preview" alt="UPI QR" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%23fff'/><rect x='12' y='12' width='32' height='32' fill='%231b365d'/><rect x='76' y='12' width='32' height='32' fill='%231b365d'/><rect x='12' y='76' width='32' height='32' fill='%231b365d'/><rect x='54' y='54' width='14' height='14' fill='%230f766e'/><text x='60' y='115' text-anchor='middle' font-size='9' fill='%2364748b'>Admin QR</text></svg>" />
-          <div style="flex:1;min-width:190px;">
-            <div style="font-size:0.86rem;font-weight:700;color:#0f766e;">UPI Pay: <span id="pubUpiText">yourshop@upi</span></div>
-            <div style="font-size:0.78rem;color:#475569;margin-bottom:6px;">Payment karke UTR / Transaction ID niche dalein.</div>
-            <input type="text" id="pubUtr" placeholder="UTR / Transaction ID (Optional)" />
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn btn-accent" onclick="submitPublicOrder(false)">Submit Request</button>
-          <button class="btn btn-success" onclick="submitPublicOrder(true)">Submit &amp; Send on WhatsApp</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>
-          <span id="pubRateTitle">Available Services &amp; Rates</span>
-          <input type="text" id="pubSearch" placeholder="Search..." oninput="renderPublicRateList()" style="width:150px;padding:5px 9px;font-size:0.8rem;" />
-        </h2>
-        <div id="pubRateList" style="max-height:620px;overflow-y:auto;"></div>
-      </div>
+    <div class="card">
+      <h2>Customer Rate List (Active Services)</h2>
+      <div id="custRateTable" class="table-wrap"></div>
     </div>
   </section>
 
-  <!-- ==================== ADMIN LOGIN & DASHBOARD ==================== -->
-  <section id="sec-admin" class="section">
-    <!-- Login View -->
-    <div id="adminLoginView" class="card login-box">
-      <h2><span>Admin Login</span></h2>
+  <!-- TAB 2: STUDENT ADMISSION DASHBOARD (WITHOUT LOGIN) -->
+  <section id="tab-student" class="section">
+    <div class="card">
+      <h2>
+        <span>Student Admission Dashboard (High School, Inter, UG, PG, ITI, D.Pharm, B.Ed, B.Tech, NIELIT &amp; Degrees)</span>
+        <span class="badge" style="background:#e2e8f0;color:#1b365d;" id="stuOrderId">ARD-S-101</span>
+      </h2>
+      <div class="grid-2">
+        <div>
+          <div class="form-group">
+            <label>Admission / Education Category</label>
+            <select id="stuCat" onchange="populateStuServices()"></select>
+          </div>
+          <div class="form-group">
+            <label>Select Course / Degree / Exam / Scholarship</label>
+            <select id="stuService" onchange="updateStuFee()"></select>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Level</label>
+              <select id="stuLevel">
+                <option>High School (Class 9–10)</option>
+                <option>Intermediate (Class 11–12)</option>
+                <option>ITI / Vocational</option>
+                <option>Diploma in Pharmacy (D.Pharm)</option>
+                <option>Polytechnic / Diploma</option>
+                <option>Undergraduate (UG / Degree)</option>
+                <option>B.Ed / D.El.Ed (Teaching)</option>
+                <option>B.Tech / Engineering</option>
+                <option>Postgraduate (PG / Master's)</option>
+                <option>NIELIT Computer (CCC / O / A / B / C Level)</option>
+                <option>PhD / Research</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Stream / Branch</label>
+              <select id="stuStream">
+                <option>General / School</option>
+                <option>Science (PCM / PCB / PCMB)</option>
+                <option>Commerce</option>
+                <option>Arts / Humanities</option>
+                <option>Agriculture</option>
+                <option>Pharmacy / Medical</option>
+                <option>Engineering / CS / IT</option>
+                <option>Computer / NIELIT</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Student Full Name *</label>
+              <input type="text" id="sName" placeholder="Student naam" />
+            </div>
+            <div class="form-group">
+              <label>Father's Name</label>
+              <input type="text" id="sFather" placeholder="Father naam" />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp / Mobile No. *</label>
+              <input type="tel" id="sPhone" placeholder="10 digit mobile" />
+            </div>
+            <div class="form-group">
+              <label>Date of Birth</label>
+              <input type="date" id="sDob" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="form-group">
+            <label>Estimated Fee (₹)</label>
+            <input type="text" id="stuFeeDisplay" readonly style="background:#f8fafc;font-weight:700;color:#0f766e;" />
+          </div>
+          <div class="form-group">
+            <label>Documents Checklist (Optional — Upload Mandatory Nahi Hai)</label>
+            <div id="stuDocChips" class="chip-group"></div>
+          </div>
+          <div class="form-group">
+            <label>Optional File (Sirf chaho to chunein, zaroori nahi)</label>
+            <input type="file" id="sOptionalDoc" />
+          </div>
+          <div class="form-group">
+            <label>Address / School / College Notes</label>
+            <textarea id="sNotes" placeholder="Address, previous class, ya koi note"></textarea>
+          </div>
+          <div class="pay-box">
+            <img id="stuQrImg" class="qr-preview" alt="UPI QR" src="" />
+            <div style="flex:1;min-width:180px;">
+              <div style="font-weight:700;color:#0f766e;font-size:0.86rem;">UPI: <span id="stuUpiText">yourshop@upi</span></div>
+              <input type="text" id="sUtr" placeholder="UTR / Transaction ID (Optional)" style="margin-top:6px;" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-accent" onclick="submitPortalOrder('Student', false)">Save Admission Request</button>
+            <button class="btn btn-success" onclick="submitPortalOrder('Student', true)">Send to Shop WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Student Admission &amp; Course Fee List</h2>
+      <div id="stuRateTable" class="table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ADMIN LOGIN & FULL EDITABLE DASHBOARD -->
+  <section id="tab-admin" class="section">
+    <div id="adminLoginBox" class="card" style="max-width:440px;margin:24px auto;">
+      <h2>Admin Login</h2>
       <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">
-        Sales report, total profit, billing POS, aur editable settings sirf Admin Login ke baad khulenge.
+        Sales report, total profit, billing POS, archive/trash, aur live dashboard settings ke liye login karein.
       </p>
       <div class="form-group">
         <label>Admin User ID</label>
-        <input type="text" id="loginUser" placeholder="User ID" />
+        <input type="text" id="loginUser" placeholder="Enter User ID" />
       </div>
       <div class="form-group">
         <label>Password</label>
-        <input type="password" id="loginPass" placeholder="Password" />
+        <input type="password" id="loginPass" placeholder="Enter Password" />
       </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="attemptAdminLogin()">Login to Admin Dashboard</button>
-      <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">
-        Default First-Time Credentials: <strong>admin</strong> / <strong>1234</strong> (Login ke baad Security tab se change kar lein).
-      </p>
+      <button class="btn btn-primary" style="width:100%;" onclick="adminLogin()">Login to Admin Dashboard</button>
+      <small style="display:block;margin-top:8px;color:var(--muted);">Default ID: <code>admin</code> | Password: <code>Abcz123@</code> (Login ke baad aap jab chahein change kar sakte hain)</small>
     </div>
 
-    <!-- Logged-In Admin View -->
-    <div id="adminPanelView" style="display:none;">
-      <div class="card no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <strong style="color:var(--primary);">Admin Dashboard Active</strong>
-          <span style="font-size:0.82rem;color:var(--muted);margin-left:8px;">User: <span id="activeAdminUser"></span></span>
-        </div>
-        <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">Logout</button>
-      </div>
-
-      <!-- Profit & Sales Summary (Protected) -->
-      <div class="grid-stats no-print">
-        <div class="stat-box">
-          <div class="stat-label">Today's Forms</div>
-          <div class="stat-value" id="admStatOrders">0</div>
-        </div>
-        <div class="stat-box accent">
-          <div class="stat-label">Stationery Sale</div>
-          <div class="stat-value" id="admStatSt">₹0</div>
-        </div>
-        <div class="stat-box warning">
-          <div class="stat-label">Cosmetic / Fancy</div>
-          <div class="stat-value" id="admStatCs">₹0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Total Revenue</div>
-          <div class="stat-value" id="admStatRev">₹0</div>
-        </div>
-        <div class="stat-box success">
-          <div class="stat-label">Est. Profit</div>
-          <div class="stat-value" id="admStatProfit">₹0</div>
+    <div id="adminPanelBox" style="display:none;">
+      <div class="card">
+        <h2>
+          <span>Admin Profit &amp; Sales Overview (Private)</span>
+          <button class="btn btn-danger btn-sm" onclick="adminLogout()">Logout</button>
+        </h2>
+        <div class="grid-stats">
+          <div class="stat-box"><div class="stat-label">Today's Orders</div><div class="stat-value" id="admOrdersCount">0</div></div>
+          <div class="stat-box accent"><div class="stat-label">Stationery Sale</div><div class="stat-value" id="admStSale">₹0</div></div>
+          <div class="stat-box warning"><div class="stat-label">Cosmetic / Fancy Sale</div><div class="stat-value" id="admCsSale">₹0</div></div>
+          <div class="stat-box"><div class="stat-label">Total Revenue</div><div class="stat-value" id="admRevTotal">₹0</div></div>
+          <div class="stat-box success"><div class="stat-label">Est. Profit (Net)</div><div class="stat-value" id="admProfitTotal">₹0</div></div>
         </div>
       </div>
 
-      <div class="sub-tabs no-print">
-        <button class="cat-pill active" id="subTabBilling" onclick="switchAdminSub('billing')">Billing / POS</button>
-        <button class="cat-pill" id="subTabOrders" onclick="switchAdminSub('orders')">Orders &amp; Bills Report</button>
-        <button class="cat-pill" id="subTabEdit" onclick="switchAdminSub('edit')">Edit Services, Categories &amp; Archive</button>
-        <button class="cat-pill" id="subTabSecurity" onclick="switchAdminSub('security')">Shop Settings &amp; Login ID/Pass</button>
+      <div class="card">
+        <h2>Change Admin User ID &amp; Password</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>New Admin User ID</label>
+            <input type="text" id="newAdminUser" />
+          </div>
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="newAdminPass" placeholder="Naya password likhein" />
+          </div>
+          <div class="form-group" style="display:flex;align-items:end;">
+            <button class="btn btn-primary" style="width:100%;" onclick="updateAdminCredentials()">Update Credentials</button>
+          </div>
+        </div>
       </div>
 
-      <!-- Sub-tab: Billing -->
-      <div id="adm-sub-billing" class="card">
+      <div class="card">
         <div class="print-only" style="text-align:center;margin-bottom:10px;border-bottom:2px solid #000;padding-bottom:6px;">
           <h2 id="prtShopName" style="margin:0;color:#000;border:none;justify-content:center;"></h2>
           <p id="prtShopAddr" style="font-size:0.8rem;"></p>
         </div>
-        <h2 class="no-print">
-          <span>Retail Billing &amp; Service Invoice</span>
+        <h2>
+          <span>Retail Billing / POS (Cost Price &amp; Profit Track)</span>
           <span class="badge" style="background:#e2e8f0;color:#1b365d;" id="admInvNo">INV-2027-001</span>
         </h2>
-        <div class="form-grid">
-          <div class="form-group"><label>Customer Name</label><input type="text" id="billCustName" placeholder="Walk-in Customer" /></div>
-          <div class="form-group"><label>Mobile</label><input type="tel" id="billCustPhone" placeholder="Optional" /></div>
+        <div class="form-grid no-print">
+          <div class="form-group"><label>Customer Name</label><input type="text" id="billCust" placeholder="Walk-in" /></div>
+          <div class="form-group"><label>Mobile</label><input type="tel" id="billPhone" placeholder="Optional" /></div>
           <div class="form-group">
             <label>Payment Mode</label>
-            <select id="billPayMode"><option>UPI</option><option>Cash</option><option>Split</option><option>Udhaar</option></select>
+            <select id="billMode"><option>UPI</option><option>Cash</option><option>Split</option><option>Udhaar</option></select>
           </div>
         </div>
-        <div class="no-print">
-          <label>Billing Category</label>
-          <div id="billCatPills" class="pill-row"></div>
-          <div class="form-grid" style="align-items:end;background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;">
-            <div class="form-group" style="margin-bottom:0;"><label>Item Name</label><input type="text" id="itemName" /></div>
-            <div class="form-group" style="margin-bottom:0;"><label>Qty</label><input type="number" id="itemQty" value="1" min="1" /></div>
-            <div class="form-group" style="margin-bottom:0;"><label>Rate (₹)</label><input type="number" id="itemRate" value="0" min="0" /></div>
-            <div class="form-group" style="margin-bottom:0;"><label>Cost Price / Item (₹)</label><input type="number" id="itemCost" value="0" min="0" /></div>
-            <div class="form-group" style="margin-bottom:0;"><label>Discount (₹)</label><input type="number" id="itemDisc" value="0" min="0" /></div>
-            <div class="form-group" style="margin-bottom:0;"><button class="btn btn-primary" style="width:100%;" onclick="addBillItem()">+ Add</button></div>
-          </div>
+        <div id="admBillPills" class="pill-row no-print"></div>
+        <div class="form-grid no-print" style="align-items:end;background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;">
+          <div class="form-group" style="margin-bottom:0;"><label>Item / Service</label><input type="text" id="bItemName" /></div>
+          <div class="form-group" style="margin-bottom:0;"><label>Qty</label><input type="number" id="bQty" value="1" min="1" /></div>
+          <div class="form-group" style="margin-bottom:0;"><label>Cost Price (₹)</label><input type="number" id="bCost" value="0" min="0" /></div>
+          <div class="form-group" style="margin-bottom:0;"><label>Sell Rate (₹)</label><input type="number" id="bRate" value="0" min="0" /></div>
+          <div class="form-group" style="margin-bottom:0;"><button class="btn btn-primary" style="width:100%;" onclick="addAdmBillItem()">+ Add</button></div>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>#</th><th>Item</th><th>Category</th><th>Qty</th><th>Rate</th><th>Cost</th><th>Disc</th><th>Total</th><th class="no-print">Del</th></tr></thead>
-            <tbody id="billTableBody"></tbody>
+            <thead><tr><th>#</th><th>Item</th><th>Category</th><th>Qty</th><th>Cost</th><th>Rate</th><th>Total</th><th class="no-print">Del</th></tr></thead>
+            <tbody id="admBillBody"></tbody>
           </table>
         </div>
-        <div style="display:flex;justify-content:flex-end;margin-top:10px;">
-          <div style="width:260px;background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #cbd5e1;">
-            <div style="display:flex;justify-content:space-between;"><span>Net Total:</span><strong id="billNetTotal">₹0</strong></div>
-            <div style="display:flex;justify-content:space-between;color:#16a34a;"><span>Est. Profit:</span><strong id="billProfitTotal">₹0</strong></div>
-          </div>
-        </div>
         <div class="btn-row no-print" style="justify-content:flex-end;">
-          <button class="btn btn-success" onclick="saveBill()">Save Bill</button>
-          <button class="btn btn-primary" onclick="printBill()">Print Bill</button>
-          <button class="btn btn-outline" onclick="clearBill()">Clear</button>
+          <strong style="align-self:center;margin-right:auto;font-size:1.05rem;color:#0f766e;" id="admBillTotalText">Total: ₹0</strong>
+          <button class="btn btn-success" onclick="saveAdmBill()">Save Bill</button>
+          <button class="btn btn-primary" onclick="printAdmBill()">Print Bill</button>
+          <button class="btn btn-outline" onclick="admBillItems=[];renderAdmBillTable();">Clear</button>
         </div>
       </div>
 
-      <!-- Sub-tab: Orders & Reports -->
-      <div id="adm-sub-orders" class="card" style="display:none;">
-        <h2><span>All Form Orders (Customer &amp; Student)</span><button class="btn btn-outline btn-sm" onclick="exportCSV('orders')">Export CSV</button></h2>
+      <div class="card">
+        <h2>
+          <span>All Customer &amp; Student Orders</span>
+          <button class="btn btn-outline btn-sm" onclick="exportOrdersCSV()">Export CSV</button>
+        </h2>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Order ID</th><th>Desk</th><th>Date</th><th>Name</th><th>Phone</th><th>Service</th><th>Fee/UTR</th><th>Status</th><th>Del</th></tr></thead>
+            <thead><tr><th>ID</th><th>Portal</th><th>Date</th><th>Name</th><th>Phone</th><th>Service</th><th>Fee/UTR</th><th>Status</th><th>Action</th></tr></thead>
             <tbody id="admOrdersBody"></tbody>
           </table>
         </div>
-        <h2 style="margin-top:18px;"><span>Sales &amp; Profit History</span><button class="btn btn-outline btn-sm" onclick="exportCSV('bills')">Export CSV</button></h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Categories</th><th>Mode</th><th>Total</th><th>Profit</th><th>Del</th></tr></thead>
-            <tbody id="admBillsBody"></tbody>
-          </table>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Shop Settings &amp; UPI QR (Live Dashboard Edit — No Code Change)</span>
+          <button class="btn btn-success btn-sm" onclick="saveShopSettings()">Save Settings</button>
+        </h2>
+        <div class="form-grid">
+          <div class="form-group"><label>Shop Name</label><input type="text" id="cfgName" /></div>
+          <div class="form-group"><label>Address</label><input type="text" id="cfgAddr" /></div>
+          <div class="form-group"><label>WhatsApp (91...)</label><input type="text" id="cfgWa" /></div>
+          <div class="form-group"><label>UPI ID</label><input type="text" id="cfgUpi" /></div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="cfgStatus"><option value="OPEN">OPEN</option><option value="CLOSED">CLOSED</option></select>
+          </div>
+          <div class="form-group"><label>Upload QR Image</label><input type="file" accept="image/*" onchange="uploadQr(event)" /></div>
+          <div class="form-group"><label>Primary Color</label><input type="color" id="cfgPrimary" value="#1b365d" /></div>
+          <div class="form-group"><label>Accent Color</label><input type="color" id="cfgAccent" value="#0f766e" /></div>
+          <div class="form-group" style="grid-column:1/-1;"><label>Public Notice Banner</label><input type="text" id="cfgNotice" /></div>
+          <div class="form-group" style="grid-column:1/-1;"><label>Footer Disclaimer Text</label><input type="text" id="cfgFooter" /></div>
         </div>
       </div>
 
-      <!-- Sub-tab: Editable Services, Categories, Archive & Catalog -->
-      <div id="adm-sub-edit" class="card" style="display:none;">
-        <h2><span>Add / Edit / Hide / Archive Services &amp; Categories</span></h2>
-        <div class="grid-2">
+      <div class="card">
+        <h2>Manage Categories (Customer, Student &amp; Billing — Live Add / Rename / Archive)</h2>
+        <div class="grid-3">
           <div>
-            <label>Add Category</label>
-            <div class="form-grid">
-              <select id="newCatDesk"><option value="customer">Customer Desk</option><option value="student">Student Desk</option><option value="billing">Billing POS</option></select>
-              <input type="text" id="newCatName" placeholder="Category name" />
-              <button class="btn btn-primary" onclick="addCategory()">+ Add Category</button>
+            <h3 style="font-size:0.95rem;color:var(--primary);margin-bottom:6px;">Customer Categories</h3>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <input type="text" id="newCustCat" placeholder="New Customer Category" />
+              <button class="btn btn-accent btn-sm" onclick="addCategory('Customer')">+ Add</button>
             </div>
-            <div id="admCategoriesList" style="margin-top:8px;"></div>
+            <div id="admCustCatList"></div>
           </div>
           <div>
-            <label>Add Custom Form Field</label>
-            <div class="form-grid">
-              <select id="newFieldDesk"><option value="customer">Customer Desk</option><option value="student">Student Desk</option></select>
-              <input type="text" id="newFieldLabel" placeholder="e.g. Roll No. / Samagra ID" />
-              <button class="btn btn-primary" onclick="addCustomField()">+ Add Field</button>
+            <h3 style="font-size:0.95rem;color:var(--primary);margin-bottom:6px;">Student Categories</h3>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <input type="text" id="newStuCat" placeholder="New Student Category" />
+              <button class="btn btn-accent btn-sm" onclick="addCategory('Student')">+ Add</button>
             </div>
-            <div id="admCustomFieldsList" style="margin-top:8px;"></div>
+            <div id="admStuCatList"></div>
+          </div>
+          <div>
+            <h3 style="font-size:0.95rem;color:var(--primary);margin-bottom:6px;">Billing / POS Categories</h3>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <input type="text" id="newBillCat" placeholder="New Billing Category" />
+              <button class="btn btn-accent btn-sm" onclick="addCategory('Billing')">+ Add</button>
+            </div>
+            <div id="admBillCatList"></div>
           </div>
         </div>
+      </div>
 
-        <h3 style="margin-top:16px;color:var(--accent);">Add / Edit Service</h3>
-        <div class="form-grid" style="background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;">
-          <select id="svcDesk" onchange="fillSvcCatDropdown()"><option value="customer">Customer Desk</option><option value="student">Student Desk</option></select>
-          <select id="svcCat"></select>
-          <input type="text" id="svcName" placeholder="Service / Form name" />
-          <input type="number" id="svcFee" value="50" placeholder="Fee ₹" />
-          <input type="text" id="svcDocs" placeholder="Docs (comma separated)" />
-          <button class="btn btn-accent" onclick="saveService()">Save Service</button>
+      <div class="card">
+        <h2>Manage Services &amp; Rates (Live Add / Edit / Pause / Archive)</h2>
+        <div class="form-grid" style="background:#f8fafc;padding:10px;border-radius:8px;margin-bottom:10px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Portal</label>
+            <select id="svcPortal"><option value="Customer">Customer</option><option value="Student">Student</option></select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;"><label>Category</label><input type="text" id="svcCat" placeholder="e.g. NIELIT & Computer Courses" /></div>
+          <div class="form-group" style="margin-bottom:0;"><label>Service Name</label><input type="text" id="svcName" /></div>
+          <div class="form-group" style="margin-bottom:0;"><label>Fee (₹)</label><input type="number" id="svcFee" value="50" /></div>
+          <div class="form-group" style="margin-bottom:0;"><label>Docs (optional)</label><input type="text" id="svcDocs" placeholder="Aadhaar, Photo" /></div>
+          <div class="form-group" style="margin-bottom:0;display:flex;align-items:end;"><button class="btn btn-accent" style="width:100%;" onclick="saveServiceItem()">+ Save Service</button></div>
         </div>
-
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Desk</th><th>Category</th><th>Service</th><th>Fee</th><th>Visible</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Portal</th><th>Category</th><th>Service</th><th>Fee</th><th>State</th><th>Action</th></tr></thead>
             <tbody id="admSvcBody"></tbody>
           </table>
         </div>
-
-        <h3 style="margin-top:18px;color:var(--danger);">Archive / Trash Vault (Removed Items Stored Here — Restore Anytime)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Type</th><th>Desk / Cat</th><th>Name</th><th>Removed Date</th><th>Action</th></tr></thead>
-            <tbody id="admArchiveBody"></tbody>
-          </table>
-        </div>
       </div>
 
-      <!-- Sub-tab: Shop Settings & Admin Login ID/Password -->
-      <div id="adm-sub-security" class="card" style="display:none;">
-        <h2><span>Shop Settings, UPI QR &amp; Backup</span><button class="btn btn-success btn-sm" onclick="saveShopSettings()">Save Settings</button></h2>
-        <div class="form-grid">
-          <div class="form-group"><label>Shop Name</label><input type="text" id="setShopName" /></div>
-          <div class="form-group"><label>Address</label><input type="text" id="setShopAddr" /></div>
-          <div class="form-group"><label>WhatsApp (91...)</label><input type="text" id="setWA" /></div>
-          <div class="form-group"><label>UPI ID</label><input type="text" id="setUPI" /></div>
-          <div class="form-group"><label>Status</label><select id="setStatus"><option value="OPEN">OPEN</option><option value="CLOSED">CLOSED</option></select></div>
-          <div class="form-group"><label>Profit Margin % (for Services)</label><input type="number" id="setSvcMargin" value="60" min="0" max="100" /></div>
-          <div class="form-group"><label>Upload UPI QR</label><input type="file" accept="image/*" onchange="uploadQR(event)" /></div>
-        </div>
-
-        <h2 style="margin-top:16px;"><span>Change Admin Login ID &amp; Password</span></h2>
-        <div class="form-grid">
-          <div class="form-group"><label>New Admin User ID</label><input type="text" id="newAdminUser" /></div>
-          <div class="form-group"><label>New Admin Password</label><input type="password" id="newAdminPass" placeholder="New password likhein" /></div>
-          <div class="form-group" style="display:flex;align-items:end;">
-            <button class="btn btn-primary" style="width:100%;" onclick="updateAdminCredentials()">Update Login ID &amp; Password</button>
+      <div class="card">
+        <h2>
+          <span>Archive / Trash Vault (Removed Services &amp; Categories Stored Here)</span>
+          <span class="badge" style="background:#fef3c7;color:#92400e;">Restore Anytime</span>
+        </h2>
+        <div class="grid-2">
+          <div>
+            <h3 style="font-size:0.95rem;color:var(--primary);margin-bottom:6px;">Archived Services</h3>
+            <div id="archiveSvcList"></div>
+          </div>
+          <div>
+            <h3 style="font-size:0.95rem;color:var(--primary);margin-bottom:6px;">Archived Billing Categories</h3>
+            <div id="archiveBillCatList"></div>
           </div>
         </div>
-
-        <div class="btn-row" style="margin-top:16px;">
-          <button class="btn btn-outline" onclick="exportBackup()">Download Backup (.json)</button>
-          <label class="btn btn-outline" style="margin:0;cursor:pointer;">Restore Backup (.json)<input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" /></label>
-          <button class="btn btn-danger" onclick="resetDefaults()">Reset Defaults</button>
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn btn-primary" onclick="downloadBackup()">Download JSON Backup</button>
+          <label class="btn btn-outline" style="margin:0;cursor:pointer;">
+            Restore JSON Backup
+            <input type="file" accept=".json" style="display:none;" onchange="restoreBackup(event)" />
+          </label>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer id="ftrDisclaimer">
-  Aradhya Digital Admission Form &amp; CSC Center ek private service/assistance desk hai. Sales/profit data sirf Admin Login ke baad dikhta hai. Kabhi bhi OTP/ATM PIN share na karein.
+<footer id="ftrText">
+  Aradhya Digital Admission Form &amp; CSC Center ek private service/assistance desk hai. Documents upload mandatory nahi hai; OTP/PIN kabhi share na karein.
 </footer>
 
 <div id="toast"></div>
 
 <script>
-  const STORAGE_KEY = "aradhya_portal_v2";
-  const SESSION_KEY = "aradhya_admin_auth_v2";
-
-  const DEFAULT_DATA = {
-    auth: { userId: "admin", passHash: hashStr("1234") },
+  const KEY = "aradhya_portal_v3";
+  const DEFAULT = {
+    auth: { user: "admin", pass: "Abcz123@" },
     settings: {
       shopName: "ARADHYA SHOP & ARADHYA DIGITAL ADMISSION FORM AND CSC CENTER",
       shopAddress: "Chewar Purab, Post Chewar Paschim, Tehsil Lalganj, Azamgarh (U.P.)",
@@ -638,517 +702,559 @@
       upiId: "yourshop@upi",
       status: "OPEN",
       qrDataUrl: "",
-      svcMarginPct: 60
+      footerText: "Aradhya Digital Admission Form & CSC Center ek private service/assistance desk hai. Documents upload mandatory nahi hai; OTP/PIN kabhi share na karein.",
+      primaryColor: "#1b365d",
+      accentColor: "#0f766e",
+      publicNotice: "Sales report, total profit, aur admin billing records visitors ko nahi dikhte — woh sirf Admin Login ke andar surakshit hain. Documents upload mandatory nahi hai; aap WhatsApp par bhej sakte hain."
     },
-    customerCats: ["CSC & e-District UP", "Sahaj, Banking & Utility", "Sarkari Schemes", "Printing & Document Services"],
-    studentCats: ["School Admissions", "Scholarships", "ITI / Polytechnic / Diploma", "UG / PG / Entrance Exams", "Sarkari Jobs & TET/CTET"],
-    billingCats: ["STATIONERY", "COSMETIC / FANCY", "MOBILE ACCESSORIES", "DIGITAL / CSC SERVICES"],
-    services: [
-      { id: 1, desk: "customer", cat: "CSC & e-District UP", name: "Aay / Jaati / Niwas Certificate", fee: 60, docs: "Aadhaar, Photo, Swa-ghoshna", active: true },
-      { id: 2, desk: "customer", cat: "CSC & e-District UP", name: "Ration Card (New / Correction)", fee: 100, docs: "Aadhaar, Bank Passbook, Photo", active: true },
-      { id: 3, desk: "customer", cat: "Sarkari Schemes", name: "PM-KISAN / Ayushman / e-Shram", fee: 50, docs: "Aadhaar, Ration Card, Mobile", active: true },
-      { id: 4, desk: "customer", cat: "Sahaj, Banking & Utility", name: "Electricity Bill / IRCTC Ticket", fee: 30, docs: "Consumer ID / Passenger Details", active: true },
-      { id: 5, desk: "customer", cat: "Printing & Document Services", name: "Passport Photo / PDF Resize", fee: 40, docs: "Photo / Soft Copy", active: true },
-      { id: 6, desk: "student", cat: "School Admissions", name: "Nursery to Class 12 Admission Form", fee: 60, docs: "Aadhaar, Photo, Marksheet, TC", active: true },
-      { id: 7, desk: "student", cat: "Scholarships", name: "UP Scholarship (Fresh / Renewal)", fee: 80, docs: "Aadhaar, Income/Caste, Marksheet, Passbook", active: true },
-      { id: 8, desk: "student", cat: "ITI / Polytechnic / Diploma", name: "JEECUP / UP ITI Registration", fee: 100, docs: "10th/12th Marksheet, Photo, Sign", active: true },
-      { id: 9, desk: "student", cat: "UG / PG / Entrance Exams", name: "CUET / University Admission Form", fee: 100, docs: "Marksheets, Photo, Sign, Caste Cert", active: true },
-      { id: 10, desk: "student", cat: "Sarkari Jobs & TET/CTET", name: "SSC / UPSSSC / Railway / CTET Form", fee: 100, docs: "Certificates, Photo, Sign, Aadhaar", active: true }
+    customerCats: [
+      "CSC & e-District UP",
+      "Sahaj & Banking Utility",
+      "Sarkari Schemes & Jobs",
+      "Printing & Document Services"
     ],
-    customFields: { customer: [], student: [] },
-    archive: [],
+    studentCats: [
+      "School & Board (High School - Inter)",
+      "ITI, Diploma & Pharmacy",
+      "Degree, B.Ed & B.Tech (UG/PG)",
+      "NIELIT & Computer Courses",
+      "Scholarships & Entrance Exams"
+    ],
+    billingCats: ["STATIONERY", "COSMETIC / FANCY", "MOBILE ACCESSORIES", "DIGITAL / CSC SERVICES"],
+    archivedBillingCats: [],
+    services: [
+      // CSC & Sahaj / Customer Services
+      { id: 1, portal: "Customer", cat: "CSC & e-District UP", name: "Aay / Jaati / Niwas Certificate", fee: 60, docs: "Aadhaar, Photo, Swa-ghoshna", active: true },
+      { id: 2, portal: "Customer", cat: "CSC & e-District UP", name: "Ration Card (New / Correction)", fee: 100, docs: "Aadhaar, Bank Passbook", active: true },
+      { id: 3, portal: "Customer", cat: "CSC & e-District UP", name: "PAN Card / Voter ID / Khatauni", fee: 100, docs: "Aadhaar, Photo, Sign", active: true },
+      { id: 4, portal: "Customer", cat: "Sahaj & Banking Utility", name: "Sahaj Portal Services / AePS / DMT", fee: 30, docs: "Aadhaar, Mobile", active: true },
+      { id: 5, portal: "Customer", cat: "Sahaj & Banking Utility", name: "Bijli Bill / Gas / IRCTC / Insurance", fee: 30, docs: "Consumer ID / Details", active: true },
+      { id: 6, portal: "Customer", cat: "Sarkari Schemes & Jobs", name: "PM-KISAN / Ayushman / Surya Ghar / Pension", fee: 50, docs: "Aadhaar, Bank Passbook", active: true },
+      { id: 7, portal: "Customer", cat: "Sarkari Schemes & Jobs", name: "SSC / UPSSSC / Railway / Police / GDS", fee: 100, docs: "Marksheets, Photo, Sign", active: true },
+      { id: 8, portal: "Customer", cat: "Printing & Document Services", name: "Passport Photo / Resume / PDF Resize", fee: 50, docs: "Optional soft copy", active: true },
+
+      // School & Board (High School - Inter)
+      { id: 9, portal: "Student", cat: "School & Board (High School - Inter)", name: "High School (Class 9–10) Admission & Exam", fee: 60, docs: "Aadhaar, Photo, Previous TC", active: true },
+      { id: 10, portal: "Student", cat: "School & Board (High School - Inter)", name: "Intermediate (Class 11–12) — Science/Commerce/Arts/Ag", fee: 70, docs: "10th Marksheet, Photo, Aadhaar", active: true },
+
+      // ITI, Diploma & Pharmacy
+      { id: 11, portal: "Student", cat: "ITI, Diploma & Pharmacy", name: "ITI Admission (SCVTUP / NCVT)", fee: 80, docs: "10th Marksheet, Photo, Aadhaar", active: true },
+      { id: 12, portal: "Student", cat: "ITI, Diploma & Pharmacy", name: "Diploma in Pharmacy (D.Pharm)", fee: 120, docs: "10th/12th Marksheet, Photo, Caste", active: true },
+      { id: 13, portal: "Student", cat: "ITI, Diploma & Pharmacy", name: "Polytechnic / Diploma (JEECUP)", fee: 100, docs: "10th/12th Marksheet, Photo", active: true },
+
+      // Degree, B.Ed & B.Tech (UG/PG)
+      { id: 14, portal: "Student", cat: "Degree, B.Ed & B.Tech (UG/PG)", name: "UG Degree (BA / B.Sc / B.Com / BCA / BBA)", fee: 100, docs: "10th/12th Marksheet, Photo, Sign", active: true },
+      { id: 15, portal: "Student", cat: "Degree, B.Ed & B.Tech (UG/PG)", name: "B.Ed / D.El.Ed (BTC) Admission", fee: 120, docs: "Graduation Marksheet, Photo, ID", active: true },
+      { id: 16, portal: "Student", cat: "Degree, B.Ed & B.Tech (UG/PG)", name: "B.Tech / B.E. Engineering Admission", fee: 120, docs: "10th/12th Marksheet, JEE/Score", active: true },
+      { id: 17, portal: "Student", cat: "Degree, B.Ed & B.Tech (UG/PG)", name: "PG Degree (MA / M.Sc / M.Com / MCA / MBA)", fee: 100, docs: "UG Marksheet, Photo, Sign", active: true },
+
+      // NIELIT & Computer Courses
+      { id: 18, portal: "Student", cat: "NIELIT & Computer Courses", name: "NIELIT CCC (Course on Computer Concepts)", fee: 80, docs: "Photo, Signature, Aadhaar", active: true },
+      { id: 19, portal: "Student", cat: "NIELIT & Computer Courses", name: "NIELIT O Level / A Level / B Level / C Level", fee: 120, docs: "10th/12th/UG Cert, Photo, Sign", active: true },
+      { id: 20, portal: "Student", cat: "NIELIT & Computer Courses", name: "NIELIT BCC / ECC / Diploma Computer Courses", fee: 80, docs: "Photo, Signature, ID", active: true },
+
+      // Scholarships & Entrance Exams
+      { id: 21, portal: "Student", cat: "Scholarships & Entrance Exams", name: "UP Scholarship (Pre-Matric / Post-Matric / Dashmottar)", fee: 80, docs: "Income/Caste, Marksheet, Passbook", active: true },
+      { id: 22, portal: "Student", cat: "Scholarships & Entrance Exams", name: "CUET / NEET / JEE / TET / CTET Form", fee: 100, docs: "Marksheets, Photo, Sign", active: true }
+    ],
+    archivedServices: [],
     orders: [],
     bills: [],
-    nextOrderSeq: 101,
-    nextInvSeq: 1
+    orderSeq: 101,
+    invSeq: 1
   };
 
-  let appData = loadData();
-  let publicDesk = "customer";
-  let selectedBillCat = appData.billingCats[0] || "STATIONERY";
-  let currentBillItems = [];
+  let db = loadDB();
+  let isAdminLoggedIn = false;
+  let admBillItems = [];
+  let selectedAdmBillCat = db.billingCats[0] || "STATIONERY";
   let editingSvcId = null;
 
-  function hashStr(s) {
-    let h = 2166136261;
-    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return (h >>> 0).toString(16);
-  }
-  function loadData() {
+  function loadDB() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), JSON.parse(raw));
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT,
+          ...parsed,
+          auth: { ...DEFAULT.auth, ...(parsed.auth || {}) },
+          settings: { ...DEFAULT.settings, ...(parsed.settings || {}) }
+        };
+      }
     } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    return JSON.parse(JSON.stringify(DEFAULT));
   }
-  function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
-  function isAdminLoggedIn() { return sessionStorage.getItem(SESSION_KEY) === "1"; }
+  function saveDB() { localStorage.setItem(KEY, JSON.stringify(db)); }
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.style.display = "block";
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => t.style.display = "none", 2600);
+  }
   function todayStr() { return new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }); }
   function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
-  function toast(msg) {
-    const el = document.getElementById("toast");
-    el.textContent = msg; el.style.display = "block";
-    clearTimeout(window._t); window._t = setTimeout(() => el.style.display = "none", 2500);
+
+  function switchTab(tab) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + tab).classList.add("active");
+    const map = { customer: 0, student: 1, admin: 2 };
+    document.querySelectorAll(".tab-btn")[map[tab]].classList.add("active");
+    if (tab === "admin") renderAdminAuthView();
   }
 
-  function switchTopTab(tab) {
-    document.getElementById("sec-public").classList.toggle("active", tab === "public");
-    document.getElementById("sec-admin").classList.toggle("active", tab === "admin");
-    document.getElementById("navPublic").classList.toggle("active", tab === "public");
-    document.getElementById("navAdmin").classList.toggle("active", tab === "admin");
-    document.getElementById("hdrModeBadge").textContent = tab === "admin" ? "Admin Mode" : "Public Desk";
-    if (tab === "admin") syncAdminAuthView();
+  function renderHeader() {
+    const s = db.settings;
+    document.getElementById("hdrShopName").textContent = s.shopName;
+    document.getElementById("hdrShopAddress").textContent = `${s.shopAddress} | WhatsApp: +${s.whatsapp}`;
+    document.getElementById("prtShopName").textContent = s.shopName;
+    document.getElementById("prtShopAddr").textContent = s.shopAddress;
+    const b = document.getElementById("hdrStatusBadge");
+    b.textContent = s.status; b.className = "badge " + (s.status === "OPEN" ? "open" : "closed");
+    document.getElementById("hdrDate").textContent = todayStr();
+    document.getElementById("custOrderId").textContent = `ARD-C-${db.orderSeq}`;
+    document.getElementById("stuOrderId").textContent = `ARD-S-${db.orderSeq}`;
+    document.getElementById("admInvNo").textContent = `INV-2027-${String(db.invSeq).padStart(3, "0")}`;
+    document.getElementById("custUpiText").textContent = s.upiId;
+    document.getElementById("stuUpiText").textContent = s.upiId;
+    if (s.primaryColor) document.documentElement.style.setProperty("--primary", s.primaryColor);
+    if (s.accentColor) document.documentElement.style.setProperty("--accent", s.accentColor);
+    if (s.footerText) document.getElementById("ftrText").textContent = s.footerText;
+    if (s.publicNotice) {
+      document.getElementById("publicNotice").innerHTML = `<strong>Public Privacy Notice:</strong> ${esc(s.publicNotice)}`;
+    }
+    const defaultQr = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%23fff'/><rect x='10' y='10' width='35' height='35' fill='%231b365d'/><rect x='75' y='10' width='35' height='35' fill='%231b365d'/><rect x='10' y='75' width='35' height='35' fill='%231b365d'/><text x='60' y='114' text-anchor='middle' font-size='9' fill='%2364748b'>UPI QR</text></svg>";
+    const qrSrc = s.qrDataUrl || defaultQr;
+    document.getElementById("custQrImg").src = qrSrc;
+    document.getElementById("stuQrImg").src = qrSrc;
   }
 
-  function syncAdminAuthView() {
-    const logged = isAdminLoggedIn();
-    document.getElementById("adminLoginView").style.display = logged ? "none" : "block";
-    document.getElementById("adminPanelView").style.display = logged ? "block" : "none";
-    if (logged) {
-      document.getElementById("activeAdminUser").textContent = appData.auth.userId;
-      renderAdminAll();
+  /* CUSTOMER PORTAL */
+  function focusCustomerCat(cat) {
+    if (db.customerCats.includes(cat)) {
+      document.getElementById("custCat").value = cat;
+      populateCustServices();
+    }
+  }
+  function populateCustServices() {
+    const cc = document.getElementById("custCat");
+    const cur = cc.value;
+    cc.innerHTML = db.customerCats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    if (cur && db.customerCats.includes(cur)) cc.value = cur;
+    const list = db.services.filter(s => s.portal === "Customer" && s.cat === cc.value && s.active !== false);
+    const cs = document.getElementById("custService");
+    cs.innerHTML = list.length ? list.map(s => `<option value="${s.id}">${esc(s.name)} — ₹${s.fee}</option>`).join("") : `<option value="">No active service</option>`;
+    updateCustFee();
+  }
+  function updateCustFee() {
+    const svc = db.services.find(s => s.id === Number(document.getElementById("custService").value));
+    document.getElementById("custFeeDisplay").value = svc ? `₹${svc.fee}` : "₹0";
+    const docs = (svc && svc.docs ? svc.docs : "Aadhaar, Photo").split(",").map(x => x.trim()).filter(Boolean);
+    document.getElementById("custDocChips").innerHTML = docs.map(d => `<label class="chip"><input type="checkbox" class="c-doc" value="${esc(d)}" /> ${esc(d)}</label>`).join("");
+  }
+  function renderCustRateTable() {
+    const rows = db.services.filter(s => s.portal === "Customer" && s.active !== false);
+    document.getElementById("custRateTable").innerHTML = `<table><thead><tr><th>Category</th><th>Service</th><th>Fee</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${esc(r.cat)}</td><td><strong>${esc(r.name)}</strong></td><td style="font-weight:700;color:#0f766e;">₹${r.fee}</td></tr>`).join("") + `</tbody></table>`;
+  }
+
+  /* STUDENT PORTAL */
+  function populateStuServices() {
+    const sc = document.getElementById("stuCat");
+    const cur = sc.value;
+    sc.innerHTML = db.studentCats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    if (cur && db.studentCats.includes(cur)) sc.value = cur;
+    const list = db.services.filter(s => s.portal === "Student" && s.cat === sc.value && s.active !== false);
+    const ss = document.getElementById("stuService");
+    ss.innerHTML = list.length ? list.map(s => `<option value="${s.id}">${esc(s.name)} — ₹${s.fee}</option>`).join("") : `<option value="">No active service</option>`;
+    updateStuFee();
+  }
+  function updateStuFee() {
+    const svc = db.services.find(s => s.id === Number(document.getElementById("stuService").value));
+    document.getElementById("stuFeeDisplay").value = svc ? `₹${svc.fee}` : "₹0";
+    const docs = (svc && svc.docs ? svc.docs : "Marksheet, Photo, Aadhaar").split(",").map(x => x.trim()).filter(Boolean);
+    document.getElementById("stuDocChips").innerHTML = docs.map(d => `<label class="chip"><input type="checkbox" class="s-doc" value="${esc(d)}" /> ${esc(d)}</label>`).join("");
+  }
+  function renderStuRateTable() {
+    const rows = db.services.filter(s => s.portal === "Student" && s.active !== false);
+    document.getElementById("stuRateTable").innerHTML = `<table><thead><tr><th>Category</th><th>Course / Program</th><th>Fee</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td>${esc(r.cat)}</td><td><strong>${esc(r.name)}</strong></td><td style="font-weight:700;color:#0f766e;">₹${r.fee}</td></tr>`).join("") + `</tbody></table>`;
+  }
+
+  function submitPortalOrder(portal, openWA) {
+    const isStu = portal === "Student";
+    const name = document.getElementById(isStu ? "sName" : "cName").value.trim();
+    const phone = document.getElementById(isStu ? "sPhone" : "cPhone").value.trim();
+    if (!name || !phone) { toast("Naam aur Mobile/WhatsApp number zaroori hai!"); return; }
+    const svcId = Number(document.getElementById(isStu ? "stuService" : "custService").value);
+    const svc = db.services.find(s => s.id === svcId);
+    const optFile = document.getElementById(isStu ? "sOptionalDoc" : "cOptionalDoc").files[0];
+    const docs = Array.from(document.querySelectorAll(isStu ? ".s-doc:checked" : ".c-doc:checked")).map(x => x.value);
+
+    const order = {
+      id: (isStu ? "ARD-S-" : "ARD-C-") + (db.orderSeq++),
+      portal,
+      date: todayStr(),
+      service: svc ? svc.name : "General Request",
+      fee: svc ? svc.fee : 0,
+      name,
+      phone,
+      extra: isStu ? `${document.getElementById("stuLevel").value} | ${document.getElementById("stuStream").value}` : document.getElementById("cAddress").value.trim(),
+      utr: document.getElementById(isStu ? "sUtr" : "cUtr").value.trim(),
+      optionalFileName: optFile ? optFile.name : "Not uploaded (WhatsApp option)",
+      docs,
+      notes: document.getElementById(isStu ? "sNotes" : "cNotes").value.trim(),
+      status: "Pending"
+    };
+    db.orders.unshift(order);
+    saveDB();
+    renderHeader();
+    toast(`Saved: ${order.id}`);
+
+    if (openWA) {
+      let msg = `*${portal.toUpperCase()} REQUEST - ${db.settings.shopName}*%0A`;
+      msg += `ID: ${order.id}%0AService: ${order.service} (₹${order.fee})%0A`;
+      msg += `Name: ${order.name}%0AMobile: ${order.phone}%0A`;
+      if (order.extra) msg += `Details: ${order.extra}%0A`;
+      if (docs.length) msg += `Docs Checked: ${docs.join(", ")}%0A`;
+      if (order.utr) msg += `UTR: ${order.utr}%0A`;
+      msg += `Note: Documents upload mandatory nahi hai, main yahan WhatsApp par bhej raha/rahi hoon.`;
+      window.open(`https://wa.me/${db.settings.whatsapp}?text=${msg}`, "_blank");
     }
   }
 
-  function attemptAdminLogin() {
+  /* ADMIN AUTH */
+  function adminLogin() {
     const u = document.getElementById("loginUser").value.trim();
     const p = document.getElementById("loginPass").value;
-    if (u === appData.auth.userId && hashStr(p) === appData.auth.passHash) {
-      sessionStorage.setItem(SESSION_KEY, "1");
-      document.getElementById("loginPass").value = "";
+    if (u === db.auth.user && p === db.auth.pass) {
+      isAdminLoggedIn = true;
+      renderAdminAuthView();
       toast("Admin Login Successful!");
-      syncAdminAuthView();
     } else {
-      toast("Galat User ID ya Password!");
+      toast("Invalid User ID ya Password!");
     }
   }
-
-  function logoutAdmin() {
-    sessionStorage.removeItem(SESSION_KEY);
-    syncAdminAuthView();
-    toast("Logged out.");
+  function adminLogout() {
+    isAdminLoggedIn = false;
+    document.getElementById("loginPass").value = "";
+    renderAdminAuthView();
   }
-
+  function renderAdminAuthView() {
+    document.getElementById("adminLoginBox").style.display = isAdminLoggedIn ? "none" : "block";
+    document.getElementById("adminPanelBox").style.display = isAdminLoggedIn ? "block" : "none";
+    if (isAdminLoggedIn) renderAdminDashboard();
+  }
   function updateAdminCredentials() {
     const nu = document.getElementById("newAdminUser").value.trim();
     const np = document.getElementById("newAdminPass").value;
-    if (!nu || np.length < 4) { toast("User ID aur kam se kam 4-char password dalein!"); return; }
-    appData.auth.userId = nu;
-    appData.auth.passHash = hashStr(np);
-    saveData();
+    if (!nu || !np) { toast("Naya User ID aur Password dono likhein!"); return; }
+    db.auth = { user: nu, pass: np };
+    saveDB();
     document.getElementById("newAdminPass").value = "";
-    document.getElementById("activeAdminUser").textContent = nu;
-    toast("Admin User ID & Password updated!");
+    toast("Admin User ID & Password updated in browser storage!");
   }
 
-  /* PUBLIC DESK */
-  function selectPublicDesk(desk) {
-    publicDesk = desk;
-    document.getElementById("cardCustomer").classList.toggle("active", desk === "customer");
-    document.getElementById("cardStudent").classList.toggle("active", desk === "student");
-    document.getElementById("publicFormTitle").textContent = desk === "student" ? "Student Admission & Exam Form" : "Customer Service Request Form";
-    document.getElementById("pubRateTitle").textContent = desk === "student" ? "Student Courses, Exams & Rates" : "Customer Services & Rates";
-    populatePublicCategories();
-    renderPublicCustomFields();
-    renderPublicRateList();
-  }
+  /* ADMIN DASHBOARD */
+  function renderAdminDashboard() {
+    document.getElementById("newAdminUser").value = db.auth.user;
+    document.getElementById("cfgName").value = db.settings.shopName;
+    document.getElementById("cfgAddr").value = db.settings.shopAddress;
+    document.getElementById("cfgWa").value = db.settings.whatsapp;
+    document.getElementById("cfgUpi").value = db.settings.upiId;
+    document.getElementById("cfgStatus").value = db.settings.status;
+    document.getElementById("cfgPrimary").value = db.settings.primaryColor || "#1b365d";
+    document.getElementById("cfgAccent").value = db.settings.accentColor || "#0f766e";
+    document.getElementById("cfgNotice").value = db.settings.publicNotice || "";
+    document.getElementById("cfgFooter").value = db.settings.footerText || "";
+    renderCategoryManagers();
 
-  function populatePublicCategories() {
-    const cats = publicDesk === "student" ? appData.studentCats : appData.customerCats;
-    document.getElementById("pubCategory").innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
-    populatePublicServices();
-  }
-
-  function populatePublicServices() {
-    const cat = document.getElementById("pubCategory").value;
-    const svcs = appData.services.filter(s => s.desk === publicDesk && s.cat === cat && s.active !== false);
-    document.getElementById("pubService").innerHTML = svcs.length
-      ? svcs.map(s => `<option value="${s.id}">${esc(s.name)} — ₹${s.fee}</option>`).join("")
-      : `<option value="">No service available</option>`;
-    updatePublicServiceDetails();
-  }
-
-  function updatePublicServiceDetails() {
-    const id = Number(document.getElementById("pubService").value);
-    const svc = appData.services.find(s => s.id === id);
-    document.getElementById("pubFeeDisplay").value = svc ? `₹${svc.fee}` : "₹0";
-    const docs = svc && svc.docs ? svc.docs.split(",").map(x => x.trim()).filter(Boolean) : ["Aadhaar", "Photo"];
-    document.getElementById("pubDocChecklist").innerHTML = docs.map(d => `<label class="chip"><input type="checkbox" class="pub-doc" value="${esc(d)}" checked /> ${esc(d)}</label>`).join("");
-  }
-
-  function renderPublicCustomFields() {
-    const fields = appData.customFields[publicDesk] || [];
-    document.getElementById("pubCustomFields").innerHTML = fields.map(f => `<div class="form-group"><label>${esc(f)}</label><input type="text" class="pub-dyn" data-label="${esc(f)}" /></div>`).join("");
-  }
-
-  function renderPublicRateList() {
-    const q = (document.getElementById("pubSearch").value || "").toLowerCase();
-    const list = appData.services.filter(s => s.desk === publicDesk && s.active !== false && (s.name.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q)));
-    document.getElementById("pubRateList").innerHTML = `<table><thead><tr><th>Service</th><th>Category</th><th>Fee</th></tr></thead><tbody>` +
-      list.map(s => `<tr style="cursor:pointer;" onclick="pickPublicService(${s.id})"><td><strong>${esc(s.name)}</strong><br><small style="color:#64748b;">${esc(s.docs)}</small></td><td>${esc(s.cat)}</td><td style="font-weight:700;color:#0f766e;">₹${s.fee}</td></tr>`).join("") +
-      `</tbody></table>`;
-  }
-
-  function pickPublicService(id) {
-    const s = appData.services.find(x => x.id === id);
-    if (!s) return;
-    selectPublicDesk(s.desk);
-    document.getElementById("pubCategory").value = s.cat;
-    populatePublicServices();
-    document.getElementById("pubService").value = s.id;
-    updatePublicServiceDetails();
-    toast(`Selected: ${s.name}`);
-  }
-
-  function submitPublicOrder(openWA) {
-    const name = document.getElementById("pubName").value.trim();
-    const phone = document.getElementById("pubPhone").value.trim();
-    if (!name || !phone) { toast("Naam aur Mobile number zaroori hai!"); return; }
-    const svc = appData.services.find(s => s.id === Number(document.getElementById("pubService").value));
-    const docs = Array.from(document.querySelectorAll(".pub-doc:checked")).map(x => x.value);
-    const order = {
-      orderId: `ARD-2027-${appData.nextOrderSeq++}`,
-      desk: publicDesk,
-      date: todayStr(),
-      cat: document.getElementById("pubCategory").value,
-      service: svc ? svc.name : "General",
-      fee: svc ? svc.fee : 0,
-      name,
-      father: document.getElementById("pubFather").value.trim(),
-      phone,
-      dob: document.getElementById("pubDob").value,
-      address: document.getElementById("pubAddress").value.trim(),
-      notes: document.getElementById("pubNotes").value.trim(),
-      utr: document.getElementById("pubUtr").value.trim(),
-      docs,
-      status: "Pending"
-    };
-    appData.orders.unshift(order);
-    saveData();
-    renderHeader();
-    toast(`Submitted! Order ID: ${order.orderId}`);
-    if (openWA) {
-      const msg = `*${publicDesk.toUpperCase()} REQUEST - ${appData.settings.shopName}*%0AOrder ID: ${order.orderId}%0AService: ${order.service} (₹${order.fee})%0AName: ${order.name}%0AMobile: ${order.phone}%0AUTR: ${order.utr || "-"}`;
-      window.open(`https://wa.me/${appData.settings.whatsapp}?text=${msg}`, "_blank");
-    }
-    ["pubName","pubFather","pubPhone","pubDob","pubAddress","pubNotes","pubUtr"].forEach(id => document.getElementById(id).value = "");
-  }
-
-  function trackMyOrder() {
-    const q = document.getElementById("trackInput").value.trim().toLowerCase();
-    const out = document.getElementById("trackResult");
-    if (!q) { out.textContent = "Order ID ya Mobile number dalein."; return; }
-    const found = appData.orders.find(o => o.orderId.toLowerCase() === q || o.phone.toLowerCase() === q);
-    if (!found) { out.innerHTML = `<span style="color:#dc2626;">Koi order nahi mila.</span>`; return; }
-    out.innerHTML = `<strong>${esc(found.orderId)}</strong> — ${esc(found.name)} | Service: ${esc(found.service)} | Status: <strong style="color:#0f766e;">${esc(found.status)}</strong>`;
-  }
-
-  /* ADMIN PANEL */
-  function switchAdminSub(sub) {
-    ["billing","orders","edit","security"].forEach(k => {
-      document.getElementById("adm-sub-" + k).style.display = k === sub ? "block" : "none";
-      document.getElementById("subTab" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("active", k === sub);
-    });
-  }
-
-  function renderAdminAll() {
-    renderAdminStats();
-    renderBillingPills();
-    renderBillTable();
-    renderOrdersAndBills();
-    renderEditLists();
-    renderSettingsForm();
-  }
-
-  function renderAdminStats() {
     const today = todayStr();
-    const ordCount = appData.orders.filter(o => o.date === today).length;
-    let st = 0, cs = 0, rev = 0, profit = 0;
-    appData.bills.filter(b => b.date === today).forEach(b => {
-      rev += Number(b.netTotal) || 0;
-      profit += Number(b.profit) || 0;
+    const todayOrders = db.orders.filter(o => o.date === today).length;
+    let st = 0, cs = 0, rev = 0, costTot = 0;
+    db.bills.filter(b => b.date === today).forEach(b => {
+      rev += b.total || 0;
       (b.items || []).forEach(it => {
-        const line = Math.max(0, it.qty * it.rate - it.disc);
+        const line = it.qty * it.rate;
+        costTot += (it.qty * (it.cost || 0));
         const c = (it.cat || "").toUpperCase();
         if (c.includes("STATIONERY")) st += line;
         else if (c.includes("COSMETIC") || c.includes("FANCY")) cs += line;
       });
     });
-    document.getElementById("admStatOrders").textContent = ordCount;
-    document.getElementById("admStatSt").textContent = `₹${st}`;
-    document.getElementById("admStatCs").textContent = `₹${cs}`;
-    document.getElementById("admStatRev").textContent = `₹${rev}`;
-    document.getElementById("admStatProfit").textContent = `₹${profit}`;
-    document.getElementById("admInvNo").textContent = `INV-2027-${String(appData.nextInvSeq).padStart(3,"0")}`;
+    document.getElementById("admOrdersCount").textContent = todayOrders;
+    document.getElementById("admStSale").textContent = `₹${st}`;
+    document.getElementById("admCsSale").textContent = `₹${cs}`;
+    document.getElementById("admRevTotal").textContent = `₹${rev}`;
+    document.getElementById("admProfitTotal").textContent = `₹${Math.max(0, rev - costTot)}`;
+
+    renderAdmBillPills();
+    renderAdmBillTable();
+    renderAdmOrders();
+    renderAdmServices();
+    renderArchive();
   }
 
-  function renderBillingPills() {
-    if (!appData.billingCats.includes(selectedBillCat)) selectedBillCat = appData.billingCats[0] || "GENERAL";
-    document.getElementById("billCatPills").innerHTML = appData.billingCats.map(c =>
-      `<button type="button" class="cat-pill ${c === selectedBillCat ? "active" : ""}" onclick="selectedBillCat='${esc(c)}';renderBillingPills();">${esc(c)}</button>`
-    ).join("");
+  function selectAdmBillCat(cat) {
+    selectedAdmBillCat = cat;
+    renderAdmBillPills();
   }
-
-  function addBillItem() {
-    const name = document.getElementById("itemName").value.trim();
-    const qty = Number(document.getElementById("itemQty").value) || 1;
-    const rate = Number(document.getElementById("itemRate").value) || 0;
-    const cost = Number(document.getElementById("itemCost").value) || 0;
-    const disc = Number(document.getElementById("itemDisc").value) || 0;
-    if (!name || rate <= 0) { toast("Item name aur rate dalein!"); return; }
-    currentBillItems.push({ cat: selectedBillCat, name, qty, rate, cost, disc });
-    document.getElementById("itemName").value = "";
-    document.getElementById("itemRate").value = 0;
-    document.getElementById("itemCost").value = 0;
-    document.getElementById("itemDisc").value = 0;
-    renderBillTable();
+  function renderAdmBillPills() {
+    if (!db.billingCats.includes(selectedAdmBillCat)) selectedAdmBillCat = db.billingCats[0] || "GENERAL";
+    document.getElementById("admBillPills").innerHTML = db.billingCats.map(c =>
+      `<button type="button" class="cat-pill ${c === selectedAdmBillCat ? 'active' : ''}" data-cat="${esc(c)}" onclick="selectAdmBillCat(this.dataset.cat)">${esc(c)}</button>`
+    ).join("") + `<button type="button" class="btn btn-outline btn-sm" onclick="archiveSelectedBillCat()">Archive Selected Cat</button>`;
   }
-
-  function renderBillTable() {
-    let net = 0, profit = 0;
-    document.getElementById("billTableBody").innerHTML = currentBillItems.map((it, i) => {
-      const line = Math.max(0, it.qty * it.rate - it.disc);
-      const p = line - (it.qty * it.cost);
-      net += line; profit += p;
-      return `<tr><td>${i+1}</td><td>${esc(it.name)}</td><td>${esc(it.cat)}</td><td>${it.qty}</td><td>₹${it.rate}</td><td>₹${it.cost}</td><td>₹${it.disc}</td><td><strong>₹${line}</strong></td><td class="no-print"><button class="btn btn-danger btn-sm" onclick="currentBillItems.splice(${i},1);renderBillTable();">X</button></td></tr>`;
+  function archiveSelectedBillCat() {
+    if (db.billingCats.length <= 1) { toast("Kam se kam 1 billing category rehni chahiye."); return; }
+    const idx = db.billingCats.indexOf(selectedAdmBillCat);
+    if (idx > -1) {
+      db.archivedBillingCats.push(db.billingCats[idx]);
+      db.billingCats.splice(idx, 1);
+      selectedAdmBillCat = db.billingCats[0];
+      saveDB(); renderAdmBillPills(); renderArchive(); toast("Category moved to Archive!");
+    }
+  }
+  function addAdmBillItem() {
+    const name = document.getElementById("bItemName").value.trim();
+    const qty = Number(document.getElementById("bQty").value) || 1;
+    const cost = Number(document.getElementById("bCost").value) || 0;
+    const rate = Number(document.getElementById("bRate").value) || 0;
+    if (!name || rate <= 0) { toast("Item aur rate dalein!"); return; }
+    admBillItems.push({ cat: selectedAdmBillCat, name, qty, cost, rate });
+    document.getElementById("bItemName").value = "";
+    renderAdmBillTable();
+  }
+  function renderAdmBillTable() {
+    let tot = 0;
+    document.getElementById("admBillBody").innerHTML = admBillItems.map((it, i) => {
+      const line = it.qty * it.rate; tot += line;
+      return `<tr><td>${i+1}</td><td>${esc(it.name)}</td><td>${esc(it.cat)}</td><td>${it.qty}</td><td>₹${it.cost}</td><td>₹${it.rate}</td><td><strong>₹${line}</strong></td><td class="no-print"><button class="btn btn-danger btn-sm" onclick="admBillItems.splice(${i},1);renderAdmBillTable();">X</button></td></tr>`;
     }).join("");
-    document.getElementById("billNetTotal").textContent = `₹${net}`;
-    document.getElementById("billProfitTotal").textContent = `₹${profit}`;
+    document.getElementById("admBillTotalText").textContent = `Total: ₹${tot}`;
+  }
+  function saveAdmBill() {
+    if (!admBillItems.length) { toast("Bill khali hai!"); return; }
+    const total = admBillItems.reduce((a, b) => a + b.qty * b.rate, 0);
+    db.bills.unshift({ inv: `INV-2027-${String(db.invSeq++).padStart(3, "0")}`, date: todayStr(), cust: document.getElementById("billCust").value.trim() || "Walk-in", mode: document.getElementById("billMode").value, items: JSON.parse(JSON.stringify(admBillItems)), total });
+    admBillItems = [];
+    saveDB(); renderHeader(); renderAdminDashboard(); toast("Bill Saved!");
+  }
+  function printAdmBill() {
+    const sec = document.getElementById("tab-admin");
+    sec.classList.add("print-target"); window.print(); sec.classList.remove("print-target");
   }
 
-  function saveBill() {
-    if (!currentBillItems.length) { toast("Item add karein!"); return; }
-    let net = 0, profit = 0;
-    currentBillItems.forEach(it => {
-      const line = Math.max(0, it.qty * it.rate - it.disc);
-      net += line; profit += (line - it.qty * it.cost);
-    });
-    appData.bills.unshift({
-      invNo: `INV-2027-${String(appData.nextInvSeq++).padStart(3,"0")}`,
-      date: todayStr(),
-      custName: document.getElementById("billCustName").value.trim() || "Walk-in",
-      payMode: document.getElementById("billPayMode").value,
-      items: JSON.parse(JSON.stringify(currentBillItems)),
-      netTotal: net,
-      profit
-    });
-    saveData();
-    currentBillItems = [];
-    renderBillTable();
-    renderAdminStats();
-    renderOrdersAndBills();
-    toast("Bill & Profit saved!");
-  }
-
-  function printBill() {
-    const sec = document.getElementById("sec-admin");
-    sec.classList.add("print-target");
-    window.print();
-    sec.classList.remove("print-target");
-  }
-
-  function clearBill() { currentBillItems = []; renderBillTable(); }
-
-  function renderOrdersAndBills() {
-    document.getElementById("admOrdersBody").innerHTML = appData.orders.map((o, i) => `
+  function renderAdmOrders() {
+    document.getElementById("admOrdersBody").innerHTML = db.orders.length ? db.orders.map((o, i) => `
       <tr>
-        <td><strong>${esc(o.orderId)}</strong></td><td>${esc(o.desk)}</td><td>${esc(o.date)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.service)}</td><td>₹${o.fee}/${esc(o.utr||"-")}</td>
-        <td><select onchange="appData.orders[${i}].status=this.value;saveData();toast('Status updated');">
-          ${["Pending","Paid","In Progress","Completed"].map(st => `<option ${o.status===st?"selected":""}>${st}</option>`).join("")}
-        </select></td>
-        <td><button class="btn btn-danger btn-sm" onclick="appData.orders.splice(${i},1);saveData();renderOrdersAndBills();">Del</button></td>
-      </tr>`).join("") || `<tr><td colspan="9">No orders yet.</td></tr>`;
-
-    document.getElementById("admBillsBody").innerHTML = appData.bills.map((b, i) => {
-      const cats = [...new Set((b.items||[]).map(x=>x.cat))].join(", ");
-      return `<tr><td><strong>${esc(b.invNo)}</strong></td><td>${esc(b.date)}</td><td>${esc(b.custName)}</td><td>${esc(cats)}</td><td>${esc(b.payMode)}</td><td>₹${b.netTotal}</td><td style="color:#16a34a;font-weight:700;">₹${b.profit||0}</td><td><button class="btn btn-danger btn-sm" onclick="appData.bills.splice(${i},1);saveData();renderOrdersAndBills();renderAdminStats();">Del</button></td></tr>`;
-    }).join("") || `<tr><td colspan="8">No bills yet.</td></tr>`;
+        <td><strong>${esc(o.id)}</strong></td><td>${esc(o.portal)}</td><td>${esc(o.date)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td>
+        <td>${esc(o.service)}<br><small style="color:#64748b;">${esc(o.extra || "")}</small></td>
+        <td>₹${o.fee}<br><small>${esc(o.utr || "-")}</small></td>
+        <td><select onchange="db.orders[${i}].status=this.value;saveDB();toast('Status updated');">${["Pending","Paid","In Progress","Completed"].map(st => `<option ${o.status===st?'selected':''}>${st}</option>`).join("")}</select></td>
+        <td><button class="btn btn-danger btn-sm" onclick="db.orders.splice(${i},1);saveDB();renderAdmOrders();">Del</button></td>
+      </tr>
+    `).join("") : `<tr><td colspan="9" style="text-align:center;color:#64748b;">No orders yet.</td></tr>`;
   }
 
-  function fillSvcCatDropdown() {
-    const desk = document.getElementById("svcDesk").value;
-    const cats = desk === "student" ? appData.studentCats : appData.customerCats;
-    document.getElementById("svcCat").innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  function saveShopSettings() {
+    db.settings.shopName = document.getElementById("cfgName").value.trim() || db.settings.shopName;
+    db.settings.shopAddress = document.getElementById("cfgAddr").value.trim();
+    db.settings.whatsapp = document.getElementById("cfgWa").value.trim().replace(/[^0-9]/g, "");
+    db.settings.upiId = document.getElementById("cfgUpi").value.trim();
+    db.settings.status = document.getElementById("cfgStatus").value;
+    db.settings.primaryColor = document.getElementById("cfgPrimary").value;
+    db.settings.accentColor = document.getElementById("cfgAccent").value;
+    db.settings.publicNotice = document.getElementById("cfgNotice").value.trim();
+    db.settings.footerText = document.getElementById("cfgFooter").value.trim();
+    saveDB(); renderHeader(); toast("Settings saved!");
+  }
+  function uploadQr(e) {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => { db.settings.qrDataUrl = ev.target.result; saveDB(); renderHeader(); toast("QR updated!"); };
+    r.readAsDataURL(f);
   }
 
-  function addCategory() {
-    const desk = document.getElementById("newCatDesk").value;
-    const name = document.getElementById("newCatName").value.trim();
-    if (!name) return;
-    const arr = desk === "student" ? appData.studentCats : desk === "billing" ? appData.billingCats : appData.customerCats;
-    if (!arr.includes(name)) arr.push(name);
-    document.getElementById("newCatName").value = "";
-    saveData(); populatePublicCategories(); renderBillingPills(); renderEditLists(); toast("Category added!");
-  }
-
-  function archiveCategory(desk, idx) {
-    const arr = desk === "student" ? appData.studentCats : desk === "billing" ? appData.billingCats : appData.customerCats;
-    const [removed] = arr.splice(idx, 1);
-    appData.archive.unshift({ type: "category", desk, name: removed, date: todayStr() });
-    saveData(); populatePublicCategories(); renderBillingPills(); renderEditLists(); toast("Moved to Archive!");
-  }
-
-  function addCustomField() {
-    const desk = document.getElementById("newFieldDesk").value;
-    const label = document.getElementById("newFieldLabel").value.trim();
-    if (!label) return;
-    appData.customFields[desk].push(label);
-    document.getElementById("newFieldLabel").value = "";
-    saveData(); renderPublicCustomFields(); renderEditLists(); toast("Field added!");
-  }
-
-  function saveService() {
-    const desk = document.getElementById("svcDesk").value;
-    const cat = document.getElementById("svcCat").value;
+  function saveServiceItem() {
+    const portal = document.getElementById("svcPortal").value;
+    const cat = document.getElementById("svcCat").value.trim() || (portal === "Student" ? "School & Board (High School - Inter)" : "CSC & e-District UP");
     const name = document.getElementById("svcName").value.trim();
     const fee = Number(document.getElementById("svcFee").value) || 0;
-    const docs = document.getElementById("svcDocs").value.trim() || "Aadhaar, Photo";
-    if (!name) return;
+    const docs = document.getElementById("svcDocs").value.trim() || "Optional";
+    if (!name) { toast("Service naam likhein!"); return; }
     if (editingSvcId) {
-      const idx = appData.services.findIndex(s => s.id === editingSvcId);
-      if (idx > -1) appData.services[idx] = { ...appData.services[idx], desk, cat, name, fee, docs };
+      const idx = db.services.findIndex(x => x.id === editingSvcId);
+      if (idx > -1) db.services[idx] = { ...db.services[idx], portal, cat, name, fee, docs };
       editingSvcId = null;
     } else {
-      appData.services.push({ id: Date.now(), desk, cat, name, fee, docs, active: true });
+      db.services.push({ id: Date.now(), portal, cat, name, fee, docs, active: true });
     }
+    if (portal === "Customer" && !db.customerCats.includes(cat)) db.customerCats.push(cat);
+    if (portal === "Student" && !db.studentCats.includes(cat)) db.studentCats.push(cat);
     document.getElementById("svcName").value = "";
-    saveData(); populatePublicServices(); renderPublicRateList(); renderEditLists(); toast("Service saved!");
+    saveDB(); refreshAllPortals(); renderAdmServices(); toast("Service saved!");
   }
-
-  function archiveService(id) {
-    const idx = appData.services.findIndex(s => s.id === id);
-    if (idx < 0) return;
-    const [svc] = appData.services.splice(idx, 1);
-    appData.archive.unshift({ type: "service", data: svc, date: todayStr() });
-    saveData(); populatePublicServices(); renderPublicRateList(); renderEditLists(); toast("Service moved to Archive!");
+  function renderAdmServices() {
+    document.getElementById("admSvcBody").innerHTML = db.services.map(s => `
+      <tr>
+        <td>${esc(s.portal)}</td><td>${esc(s.cat)}</td><td><strong>${esc(s.name)}</strong></td><td>₹${s.fee}</td>
+        <td><button class="btn btn-sm ${s.active!==false?'btn-success':'btn-outline'}" onclick="toggleSvc(${s.id})">${s.active!==false?'Active':'Paused'}</button></td>
+        <td>
+          <button class="btn btn-outline btn-sm" onclick="startEditSvc(${s.id})">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="archiveService(${s.id})">Archive</button>
+        </td>
+      </tr>
+    `).join("");
   }
-
-  function restoreArchive(idx) {
-    const item = appData.archive[idx];
-    if (!item) return;
-    if (item.type === "service") {
-      appData.services.push(item.data);
-    } else if (item.type === "category") {
-      const arr = item.desk === "student" ? appData.studentCats : item.desk === "billing" ? appData.billingCats : appData.customerCats;
-      if (!arr.includes(item.name)) arr.push(item.name);
-    }
-    appData.archive.splice(idx, 1);
-    saveData(); populatePublicCategories(); populatePublicServices(); renderPublicRateList(); renderBillingPills(); renderEditLists(); toast("Restored!");
-  }
-
-  function renderEditLists() {
-    fillSvcCatDropdown();
-    const catHtml = (desk, arr) => arr.map((c, i) => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e2e8f0;"><span>[${desk}] ${esc(c)}</span><button class="btn btn-danger btn-sm" onclick="archiveCategory('${desk}',${i})">Archive</button></div>`).join("");
-    document.getElementById("admCategoriesList").innerHTML = catHtml("customer", appData.customerCats) + catHtml("student", appData.studentCats) + catHtml("billing", appData.billingCats);
-
-    const fldHtml = (desk) => (appData.customFields[desk]||[]).map((f,i) => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #e2e8f0;"><span>[${desk}] ${esc(f)}</span><button class="btn btn-danger btn-sm" onclick="appData.customFields['${desk}'].splice(${i},1);saveData();renderPublicCustomFields();renderEditLists();">X</button></div>`).join("");
-    document.getElementById("admCustomFieldsList").innerHTML = fldHtml("customer") + fldHtml("student");
-
-    document.getElementById("admSvcBody").innerHTML = appData.services.map(s => `
-      <tr><td>${esc(s.desk)}</td><td>${esc(s.cat)}</td><td><strong>${esc(s.name)}</strong></td><td>₹${s.fee}</td>
-      <td><button class="btn btn-sm ${s.active!==false?"btn-success":"btn-outline"}" onclick="sActiveToggle(${s.id})">${s.active!==false?"Visible":"Hidden"}</button></td>
-      <td>
-        <button class="btn btn-outline btn-sm" onclick="startEditSvc(${s.id})">Edit</button>
-        <button class="btn btn-danger btn-sm" onclick="archiveService(${s.id})">Archive</button>
-      </td></tr>`).join("");
-
-    document.getElementById("admArchiveBody").innerHTML = appData.archive.map((a, i) => `
-      <tr><td>${esc(a.type)}</td><td>${esc(a.desk || a.data?.desk || "")}</td><td>${esc(a.name || a.data?.name || "")}</td><td>${esc(a.date)}</td>
-      <td>
-        <button class="btn btn-success btn-sm" onclick="restoreArchive(${i})">Restore</button>
-        <button class="btn btn-danger btn-sm" onclick="appData.archive.splice(${i},1);saveData();renderEditLists();">Delete Forever</button>
-      </td></tr>`).join("") || `<tr><td colspan="5">Archive empty.</td></tr>`;
-  }
-
-  function sActiveToggle(id) {
-    const s = appData.services.find(x => x.id === id);
-    if (s) { s.active = s.active === false ? true : false; saveData(); populatePublicServices(); renderPublicRateList(); renderEditLists(); }
+  function toggleSvc(id) {
+    const s = db.services.find(x => x.id === id);
+    if (!s) return;
+    s.active = s.active === false ? true : false;
+    saveDB(); refreshAllPortals(); renderAdmServices();
   }
   function startEditSvc(id) {
-    const s = appData.services.find(x => x.id === id);
+    const s = db.services.find(x => x.id === id);
     if (!s) return;
-    editingSvcId = id;
-    document.getElementById("svcDesk").value = s.desk; fillSvcCatDropdown();
+    editingSvcId = s.id;
+    document.getElementById("svcPortal").value = s.portal;
     document.getElementById("svcCat").value = s.cat;
     document.getElementById("svcName").value = s.name;
     document.getElementById("svcFee").value = s.fee;
     document.getElementById("svcDocs").value = s.docs;
-    toast("Edit karke Save Service dabayein");
+    toast("Editing service — Save Service dabayein");
+  }
+  function archiveService(id) {
+    const idx = db.services.findIndex(x => x.id === id);
+    if (idx > -1) {
+      db.archivedServices.push(db.services[idx]);
+      db.services.splice(idx, 1);
+      saveDB(); refreshAllPortals(); renderAdmServices(); renderArchive(); toast("Moved to Archive!");
+    }
+  }
+  function renderArchive() {
+    document.getElementById("archiveSvcList").innerHTML = db.archivedServices.length ? db.archivedServices.map((s, i) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid #e2e8f0;">
+        <span>${esc(s.name)} (${esc(s.portal)})</span>
+        <button class="btn btn-success btn-sm" onclick="restoreSvc(${i})">Restore</button>
+      </div>
+    `).join("") : `<small style="color:var(--muted);">Archive khali hai.</small>`;
+
+    document.getElementById("archiveBillCatList").innerHTML = db.archivedBillingCats.length ? db.archivedBillingCats.map((c, i) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid #e2e8f0;">
+        <span>${esc(c)}</span>
+        <button class="btn btn-success btn-sm" onclick="restoreBillCat(${i})">Restore</button>
+      </div>
+    `).join("") : `<small style="color:var(--muted);">Koi archived category nahi hai.</small>`;
+  }
+  function restoreSvc(i) {
+    const item = db.archivedServices.splice(i, 1)[0];
+    if (item) {
+      db.services.push(item);
+      if (item.portal === "Customer" && !db.customerCats.includes(item.cat)) db.customerCats.push(item.cat);
+      if (item.portal === "Student" && !db.studentCats.includes(item.cat)) db.studentCats.push(item.cat);
+      saveDB(); refreshAllPortals(); renderAdmServices(); renderArchive();
+    }
+  }
+  function restoreBillCat(i) {
+    const cat = db.archivedBillingCats.splice(i, 1)[0];
+    if (cat) { db.billingCats.push(cat); saveDB(); renderAdmBillPills(); renderArchive(); }
   }
 
-  function renderSettingsForm() {
-    const s = appData.settings;
-    document.getElementById("setShopName").value = s.shopName;
-    document.getElementById("setShopAddr").value = s.shopAddress;
-    document.getElementById("setWA").value = s.whatsapp;
-    document.getElementById("setUPI").value = s.upiId;
-    document.getElementById("setStatus").value = s.status;
-    document.getElementById("setSvcMargin").value = s.svcMarginPct ?? 60;
-    document.getElementById("newAdminUser").value = appData.auth.userId;
+  function downloadBackup() {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
+    a.download = `aradhya_backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
   }
-
-  function saveShopSettings() {
-    appData.settings.shopName = document.getElementById("setShopName").value.trim();
-    appData.settings.shopAddress = document.getElementById("setShopAddr").value.trim();
-    appData.settings.whatsapp = document.getElementById("setWA").value.trim().replace(/[^0-9]/g,"");
-    appData.settings.upiId = document.getElementById("setUPI").value.trim();
-    appData.settings.status = document.getElementById("setStatus").value;
-    appData.settings.svcMarginPct = Number(document.getElementById("setSvcMargin").value) || 0;
-    saveData(); renderHeader(); toast("Settings saved!");
-  }
-
-  function uploadQR(e) {
+  function restoreBackup(e) {
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader();
-    r.onload = ev => { appData.settings.qrDataUrl = ev.target.result; saveData(); renderHeader(); toast("QR updated!"); };
-    r.readAsDataURL(f);
-  }
-
-  function exportBackup() {
-    const b = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "aradhya_backup.json"; a.click();
-  }
-  function importBackup(e) {
-    const f = e.target.files[0]; if (!f) return;
-    const r = new FileReader();
-    r.onload = ev => { try { appData = Object.assign({}, DEFAULT_DATA, JSON.parse(ev.target.result)); saveData(); init(); toast("Restored!"); } catch { toast("Invalid JSON"); } };
+    r.onload = ev => { try { db = { ...DEFAULT, ...JSON.parse(ev.target.result) }; saveDB(); init(); toast("Backup restored!"); } catch { toast("Invalid JSON"); } };
     r.readAsText(f);
   }
-  function resetDefaults() {
-    if (!confirm("Reset all to default?")) return;
-    appData = JSON.parse(JSON.stringify(DEFAULT_DATA)); saveData(); init(); toast("Reset done!");
-  }
-  function exportCSV(type) {
-    let csv = type === "orders" ? "OrderID,Desk,Date,Name,Phone,Service,Fee,Status
-" : "Invoice,Date,Customer,Mode,Total,Profit
-";
-    if (type === "orders") appData.orders.forEach(o => csv += `"${o.orderId}","${o.desk}","${o.date}","${o.name}","${o.phone}","${o.service}",${o.fee},"${o.status}"
-`);
-    else appData.bills.forEach(b => csv += `"${b.invNo}","${b.date}","${b.custName}","${b.payMode}",${b.netTotal},${b.profit||0}
-`);
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = `aradhya_${type}.csv`; a.click();
+  function exportOrdersCSV() {
+    let csv = "ID,Portal,Date,Name,Phone,Service,Fee,UTR,Status\n";
+    db.orders.forEach(o => csv += `"${o.id}","${o.portal}","${o.date}","${o.name}","${o.phone}","${o.service}",${o.fee},"${o.utr}","${o.status}"\n`);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = "aradhya_orders.csv"; a.click();
   }
 
-  function renderHeader() {
-    const s = appData.settings;
-    document.getElementById("hdrShopName").textContent = s.shopName;
-    document.getElementById("hdrShopAddress").textContent = `${s.shopAddress} | WhatsApp: +${s.whatsapp}`;
-    document.getElementById("prtShopName").textContent = s.shopName;
-    document.getElementById("prtShopAddr").textContent = `${s.shopAddress}`;
-    const badge = document.getElementById("hdrStatusBadge");
-    badge.textContent = s.status; badge.className = "badge " + (s.status === "OPEN" ? "open" : "closed");
-    document.getElementById("hdrDate").textContent = todayStr();
-    document.getElementById("pubUpiText").textContent = s.upiId;
-    if (s.qrDataUrl) document.getElementById("pubQrImg").src = s.qrDataUrl;
-    document.getElementById("pubOrderId").textContent = `ARD-2027-${appData.nextOrderSeq}`;
+  function addCategory(type) {
+    const inputId = type === "Customer" ? "newCustCat" : (type === "Student" ? "newStuCat" : "newBillCat");
+    const val = document.getElementById(inputId).value.trim();
+    if (!val) { toast("Category naam likhein!"); return; }
+    const arr = type === "Customer" ? db.customerCats : (type === "Student" ? db.studentCats : db.billingCats);
+    if (arr.includes(val)) { toast("Category pehle se maujood hai!"); return; }
+    arr.push(val);
+    document.getElementById(inputId).value = "";
+    saveDB(); refreshAllPortals(); renderAdmBillPills(); renderCategoryManagers(); toast("Category added!");
+  }
+  function renameCategory(type, idx) {
+    const arr = type === "Customer" ? db.customerCats : (type === "Student" ? db.studentCats : db.billingCats);
+    const oldName = arr[idx];
+    const nextName = prompt("Naya category naam likhein:", oldName);
+    if (!nextName || !nextName.trim() || nextName.trim() === oldName) return;
+    const clean = nextName.trim();
+    arr[idx] = clean;
+    if (type === "Customer" || type === "Student") {
+      db.services.forEach(s => { if (s.portal === type && s.cat === oldName) s.cat = clean; });
+    } else {
+      db.bills.forEach(b => (b.items || []).forEach(it => { if (it.cat === oldName) it.cat = clean; }));
+      if (selectedAdmBillCat === oldName) selectedAdmBillCat = clean;
+    }
+    saveDB(); refreshAllPortals(); renderAdmBillPills(); renderCategoryManagers(); toast("Category renamed!");
+  }
+  function removeCategory(type, idx) {
+    const arr = type === "Customer" ? db.customerCats : (type === "Student" ? db.studentCats : db.billingCats);
+    if (arr.length <= 1) { toast("Kam se kam 1 category rehni chahiye!"); return; }
+    const removed = arr.splice(idx, 1)[0];
+    if (type === "Billing") {
+      db.archivedBillingCats.push(removed);
+      if (selectedAdmBillCat === removed) selectedAdmBillCat = arr[0];
+    }
+    saveDB(); refreshAllPortals(); renderAdmBillPills(); renderCategoryManagers(); renderArchive(); toast("Category updated!");
+  }
+  function renderCategoryManagers() {
+    const renderList = (type, arr, elId) => {
+      document.getElementById(elId).innerHTML = arr.map((c, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid #e2e8f0;">
+          <span style="font-size:0.84rem;font-weight:600;">${esc(c)}</span>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-outline btn-sm" onclick="renameCategory('${type}',${i})">Rename</button>
+            <button class="btn btn-danger btn-sm" onclick="removeCategory('${type}',${i})">Del</button>
+          </div>
+        </div>
+      `).join("");
+    };
+    renderList("Customer", db.customerCats, "admCustCatList");
+    renderList("Student", db.studentCats, "admStuCatList");
+    renderList("Billing", db.billingCats, "admBillCatList");
   }
 
+  function refreshAllPortals() {
+    populateCustServices();
+    populateStuServices();
+    renderCustRateTable();
+    renderStuRateTable();
+  }
   function init() {
-    renderHeader();
-    selectPublicDesk("customer");
-    syncAdminAuthView();
+    try {
+      renderHeader();
+      refreshAllPortals();
+      renderAdminAuthView();
+    } catch (err) {
+      console.error("Init error:", err);
+      toast("Page load error — console check karein");
+    }
   }
-  init();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 </script>
 </body>
 </html>
