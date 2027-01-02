@@ -31,11 +31,14 @@
       background-color: #222019;
       color: #ffffff;
       border: 1px solid #3f3d35;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      transition: background-color 0.2s ease, transform 0.12s ease;
     }
     .nav-tile:hover, .nav-tile.active {
       background-color: #ff6f00;
       color: #ffffff;
+    }
+    .nav-tile:active {
+      transform: scale(0.985);
     }
 
     .utility-bar {
@@ -53,42 +56,41 @@
     ::-webkit-scrollbar-track { background: #f1f1f1; }
     ::-webkit-scrollbar-thumb { background: #bdbdbd; border-radius: 999px; }
 
-    /* Print styles for A4 Admission Form */
+    /* Print styles for A4 Admission Form & Billing Receipt */
     @media print {
       body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
-      #printArea {
+      .print-active, .print-active * { visibility: visible; }
+      .print-active {
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
-        background: #fff !important;
-        color: #000 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
         box-shadow: none !important;
-        border: 1px solid #000 !important;
+        border: 1px solid #000000 !important;
         padding: 20px !important;
+        display: block !important;
       }
       .no-print { display: none !important; }
     }
 
-    /* Floating Chat Animation */
     @keyframes popIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .chat-pop { animation: popIn 0.22s ease-out forwards; }
+    .chat-pop { animation: popIn 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- TOAST NOTIFICATION CONTAINER (No alert/confirm used) -->
+  <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toastContainer" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 max-w-xs w-full pointer-events-none no-print"></div>
 
-  <!-- TOP HEADER & LOGO (Editable from Admin) -->
+  <!-- 1. EDITABLE HEADER & LOGO -->
   <header class="bg-white shadow-sm border-b border-gray-200 no-print">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center gap-3 text-center sm:text-left">
-        <!-- Logo Box -->
         <div id="headerLogoContainer" class="w-14 h-14 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
           <i class="fa-solid fa-landmark text-2xl text-[#ff6f00]"></i>
         </div>
@@ -97,18 +99,22 @@
             Aradhya Digital Admission Form & CSC Center
           </h1>
           <p id="headerSubtitle" class="text-xs sm:text-sm text-gray-600 font-medium mt-0.5">
-            Chewar Purab, Post Chewar Pashchim, Tehsil Lalganj, Azamgarh, UP
+            Chewar Purab, Lalganj, Azamgarh, UP
           </p>
         </div>
       </div>
 
-      <!-- Contact Strip -->
+      <!-- Quick Actions -->
       <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
         <a id="headerPhoneLink" href="tel:+919876543210" class="flex items-center gap-1.5 bg-green-50 text-green-700 border border-green-200 px-3 py-1.5 rounded-lg hover:bg-green-100 transition">
           <i class="fa-solid fa-phone"></i>
           <span id="headerPhone">+91 98765 43210</span>
         </a>
-        <button onclick="openAdminGate()" class="flex items-center gap-1.5 bg-gray-900 text-white px-3 py-1.5 rounded-lg hover:bg-[#ff6f00] transition">
+        <button type="button" onclick="switchSection('billing')" class="flex items-center gap-1.5 bg-orange-50 text-[#ff6f00] border border-orange-200 px-3 py-1.5 rounded-lg hover:bg-orange-100 transition">
+          <i class="fa-solid fa-cash-register"></i>
+          <span data-i18n="quickPos">POS</span>
+        </button>
+        <button type="button" onclick="openAdminGate()" class="flex items-center gap-1.5 bg-gray-900 text-white px-3 py-1.5 rounded-lg hover:bg-[#ff6f00] transition">
           <i class="fa-solid fa-lock"></i>
           <span data-i18n="adminBtn">Admin</span>
         </button>
@@ -116,22 +122,18 @@
     </div>
   </header>
 
-  <!-- STACKED FULL-WIDTH COLORED UTILITY BARS (Matching Reference Screenshot) -->
-  <section id="utilityBarsContainer" class="w-full flex flex-col gap-1.5 py-1.5 bg-white no-print">
-    <!-- Dynamically rendered by JS -->
-  </section>
+  <!-- 2. 5 STACKED FULL-WIDTH COLORED UTILITY BARS -->
+  <section id="utilityBarsContainer" class="w-full flex flex-col gap-1.5 py-1.5 bg-white no-print"></section>
 
-  <!-- 2-COLUMN GRID NAVIGATION TILES (Matching Reference Screenshot) -->
+  <!-- 3. 2-COLUMN DARK CHARCOAL NAVIGATION TILE GRID -->
   <nav class="w-full max-w-5xl mx-auto px-0 sm:px-4 mt-1 no-print">
-    <div id="navGrid" class="grid grid-cols-2 gap-[1px] bg-gray-400 border border-gray-400 sm:rounded-lg overflow-hidden shadow-md">
-      <!-- Tiles rendered by JS -->
-    </div>
+    <div id="navGrid" class="grid grid-cols-2 gap-[1px] bg-gray-400 border border-gray-400 sm:rounded-lg overflow-hidden shadow-md"></div>
   </nav>
 
   <!-- MAIN CONTENT AREA -->
   <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-4 py-6">
 
-    <!-- 1. HOME SECTION -->
+    <!-- ==================== 1. HOME / DASHBOARD ==================== -->
     <section id="section-home" class="page-section space-y-6">
       <div class="bg-gradient-to-r from-[#222019] to-[#3a362a] text-white rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden">
         <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl">
@@ -145,16 +147,20 @@
             Welcome to Aradhya Digital Center
           </h2>
           <p class="text-gray-200 text-sm sm:text-base mt-2" data-i18n="heroDesc">
-            One-stop destination for Student Admission Forms, Scholarships, CSC / Jan Seva Kendra services, Printing, Lamination, PayNearby AePS Banking, and Mobile Support.
+            One-stop destination for Student Admission Forms, CSC / Jan Seva Kendra services, PayNearby AePS Banking, Transparent Service Charges, and Retail Billing (Stationery, Cosmetics & Mobile Accessories).
           </p>
           <div class="mt-5 flex flex-wrap gap-3">
-            <button onclick="switchSection('student')" class="bg-[#ff6f00] hover:bg-orange-600 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow transition flex items-center gap-2">
+            <button type="button" onclick="switchSection('student')" class="bg-[#ff6f00] hover:bg-orange-600 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow transition flex items-center gap-2">
               <i class="fa-solid fa-user-graduate"></i>
               <span data-i18n="goStudent">Student Admission Form</span>
             </button>
-            <button onclick="switchSection('customer')" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
-              <i class="fa-solid fa-briefcase"></i>
-              <span data-i18n="goCustomer">CSC / Customer Services</span>
+            <button type="button" onclick="switchSection('billing')" class="bg-[#7cb342] hover:bg-green-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-cash-register"></i>
+              <span data-i18n="goBilling">Billing / POS</span>
+            </button>
+            <button type="button" onclick="switchSection('rates')" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-tags"></i>
+              <span data-i18n="goRates">Service Charges</span>
             </button>
           </div>
         </div>
@@ -162,97 +168,64 @@
 
       <!-- Quick Highlights -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div onclick="switchSection('student')" class="cursor-pointer bg-white p-4 rounded-xl shadow-sm border border-gray-200 hover:border-[#ff6f00] transition text-center">
+        <button type="button" onclick="switchSection('student')" class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 hover:border-[#ff6f00] transition text-center">
           <div class="w-11 h-11 mx-auto rounded-full bg-orange-50 text-[#ff6f00] flex items-center justify-center text-lg mb-2">
             <i class="fa-solid fa-file-signature"></i>
           </div>
-          <h3 class="font-bold text-sm text-gray-800" data-i18n="hl1">Admission Forms</h3>
-          <p class="text-xs text-gray-500 mt-1" data-i18n="hl1sub">Fast Online & A4 Print</p>
-        </div>
-        <div onclick="switchSection('customer')" class="cursor-pointer bg-white p-4 rounded-xl shadow-sm border border-gray-200 hover:border-[#7cb342] transition text-center">
+          <h3 class="font-bold text-sm text-gray-800" data-i18n="hl1">Admission Form</h3>
+          <p class="text-xs text-gray-500 mt-1" data-i18n="hl1sub">Live A4 Print Preview</p>
+        </button>
+        <button type="button" onclick="switchSection('customer')" class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 hover:border-[#7cb342] transition text-center">
           <div class="w-11 h-11 mx-auto rounded-full bg-green-50 text-[#7cb342] flex items-center justify-center text-lg mb-2">
-            <i class="fa-solid fa-fingerprint"></i>
+            <i class="fa-solid fa-briefcase"></i>
           </div>
-          <h3 class="font-bold text-sm text-gray-800" data-i18n="hl2">CSC / Jan Seva</h3>
-          <p class="text-xs text-gray-500 mt-1" data-i18n="hl2sub">PAN, Caste, Income, e-KYC</p>
-        </div>
-        <div onclick="switchSection('notices')" class="cursor-pointer bg-white p-4 rounded-xl shadow-sm border border-gray-200 hover:border-[#1565c0] transition text-center">
+          <h3 class="font-bold text-sm text-gray-800" data-i18n="hl2">Customer Services</h3>
+          <p class="text-xs text-gray-500 mt-1" data-i18n="hl2sub">CSC, AePS, Print</p>
+        </button>
+        <button type="button" onclick="switchSection('rates')" class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 hover:border-[#1565c0] transition text-center">
           <div class="w-11 h-11 mx-auto rounded-full bg-blue-50 text-[#1565c0] flex items-center justify-center text-lg mb-2">
-            <i class="fa-solid fa-bullhorn"></i>
+            <i class="fa-solid fa-indian-rupee-sign"></i>
           </div>
-          <h3 class="font-bold text-sm text-gray-800" data-i18n="hl3">Latest Orders</h3>
-          <p class="text-xs text-gray-500 mt-1" data-i18n="hl3sub">Govt Notices & Dates</p>
-        </div>
-        <div onclick="toggleChat(true)" class="cursor-pointer bg-white p-4 rounded-xl shadow-sm border border-gray-200 hover:border-gray-900 transition text-center">
+          <h3 class="font-bold text-sm text-gray-800" data-i18n="hl3">Service Charges</h3>
+          <p class="text-xs text-gray-500 mt-1" data-i18n="hl3sub">Editable Rate List</p>
+        </button>
+        <button type="button" onclick="switchSection('billing')" class="bg-white p-4 rounded-xl shadow-sm border border-gray-200 hover:border-gray-900 transition text-center">
           <div class="w-11 h-11 mx-auto rounded-full bg-gray-100 text-gray-900 flex items-center justify-center text-lg mb-2">
-            <i class="fa-solid fa-comments"></i>
+            <i class="fa-solid fa-receipt"></i>
           </div>
-          <h3 class="font-bold text-sm text-gray-800" data-i18n="hl4">Chat Support</h3>
-          <p class="text-xs text-gray-500 mt-1" data-i18n="hl4sub">Instant Help 24x7</p>
-        </div>
+          <h3 class="font-bold text-sm text-gray-800" data-i18n="hl4">Billing Dashboard</h3>
+          <p class="text-xs text-gray-500 mt-1" data-i18n="hl4sub">POS & Receipts</p>
+        </button>
       </div>
 
-      <!-- Recent Notices Preview -->
+      <!-- Recent Notices -->
       <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
         <div class="flex items-center justify-between mb-4">
           <h3 class="font-bold text-gray-900 flex items-center gap-2">
-            <i class="fa-solid fa-bell text-[#ff6f00]"></i>
+            <i class="fa-solid fa-bullhorn text-[#ff6f00]"></i>
             <span data-i18n="latestUpdates">Latest Notices & Updates</span>
           </h3>
-          <button onclick="switchSection('notices')" class="text-xs font-semibold text-[#1565c0] hover:underline" data-i18n="viewAll">View All →</button>
+          <button type="button" onclick="switchSection('notices')" class="text-xs font-semibold text-[#1565c0] hover:underline" data-i18n="viewAll">View All →</button>
         </div>
         <div id="homeNoticesList" class="space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- 2. ABOUT CENTER / SCHEME -->
-    <section id="section-about" class="page-section hidden space-y-5">
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
-        <h2 class="text-xl font-extrabold text-gray-900 border-b border-gray-100 pb-3 mb-4 flex items-center gap-2">
-          <i class="fa-solid fa-circle-info text-[#ff6f00]"></i>
-          <span data-i18n="aboutHeading">About Our Center</span>
-        </h2>
-        <div class="grid md:grid-cols-2 gap-6 text-sm text-gray-700 leading-relaxed">
-          <div class="space-y-3">
-            <p data-i18n="aboutP1">
-              <strong>Aradhya Digital Admission Form & CSC Center</strong> is dedicated to serving students, farmers, and citizens of Chewar Purab, Lalganj, and nearby villages in Azamgarh, Uttar Pradesh.
-            </p>
-            <p data-i18n="aboutP2">
-              We provide transparent, fast, and reliable online services including school/college admission forms, scholarship applications, government certificates, banking through PayNearby AePS, photocopy/lamination, and mobile/tablet assistance.
-            </p>
-            <div class="bg-orange-50 border border-orange-200 rounded-xl p-4 mt-4">
-              <h4 class="font-bold text-[#ff6f00] mb-1" data-i18n="timingTitle">Opening Hours</h4>
-              <p class="text-xs text-gray-700" data-i18n="timingText">Monday – Sunday: 8:00 AM to 8:00 PM</p>
-            </div>
-          </div>
-          <div class="bg-gray-50 rounded-xl p-4 border border-gray-200 space-y-2.5">
-            <h4 class="font-bold text-gray-900" data-i18n="contactDetailsTitle">Center Address & Contact</h4>
-            <p class="flex items-start gap-2 text-xs sm:text-sm"><i class="fa-solid fa-location-dot text-[#ff6f00] mt-1"></i> <span id="aboutAddress">Chewar Purab, Post Chewar Pashchim, Tehsil Lalganj, Azamgarh, Uttar Pradesh</span></p>
-            <p class="flex items-center gap-2 text-xs sm:text-sm"><i class="fa-solid fa-phone text-[#7cb342]"></i> <span id="aboutPhone">+91 98765 43210</span></p>
-            <p class="flex items-center gap-2 text-xs sm:text-sm"><i class="fa-solid fa-envelope text-[#1565c0]"></i> <span>aradhyadigitalcsc@example.com</span></p>
-            <p class="flex items-center gap-2 text-xs sm:text-sm"><i class="fa-solid fa-shield-halved text-gray-700"></i> <span data-i18n="safeNotice">We never store your real Aadhaar number on this website.</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. STUDENT SERVICES & ADMISSION FORM -->
+    <!-- ==================== 2. STUDENT ADMISSION FORM ==================== -->
     <section id="section-student" class="page-section hidden space-y-6">
-      <!-- Quick Student Links -->
+      <!-- Quick Student Services -->
       <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 flex items-center gap-2">
             <i class="fa-solid fa-user-graduate text-[#ff6f00]"></i>
-            <span data-i18n="studentServicesTitle">Student Corner & Services</span>
+            <span data-i18n="studentServicesTitle">Student Admission Form & Services</span>
           </h2>
-          <button onclick="toggleChat(true, 'Admission Form')" class="text-xs bg-blue-50 text-[#1565c0] border border-blue-200 px-3 py-1.5 rounded-lg font-semibold hover:bg-blue-100 flex items-center gap-1.5">
+          <button type="button" onclick="toggleChat(true, 'Admission Form')" class="text-xs bg-blue-50 text-[#1565c0] border border-blue-200 px-3 py-1.5 rounded-lg font-semibold hover:bg-blue-100 flex items-center gap-1.5">
             <i class="fa-solid fa-comment-dots"></i>
             <span data-i18n="chatWithUs">Chat with Us</span>
           </button>
         </div>
-        <div id="studentServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="studentServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
       <!-- Interactive Student Admission Form -->
@@ -260,7 +233,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-3 mb-5">
           <div>
             <h3 class="text-lg font-extrabold text-gray-900" data-i18n="admFormTitle">Student Admission Form</h3>
-            <p class="text-xs text-gray-500" data-i18n="admFormSub">Fill details below to submit & generate a clean A4 print preview.</p>
+            <p class="text-xs text-gray-500" data-i18n="admFormSub">Fill details below to save record & generate an A4 print preview.</p>
           </div>
           <button type="button" onclick="printAdmissionForm()" class="bg-gray-900 hover:bg-[#ff6f00] text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-2 transition">
             <i class="fa-solid fa-print"></i>
@@ -271,11 +244,11 @@
         <form id="admissionForm" onsubmit="handleAdmissionSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1" data-i18n="lblName">Student Full Name *</label>
-            <input type="text" id="stuName" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6f00]" placeholder="e.g. Rahul Verma" />
+            <input type="text" id="stuName" required oninput="updateLiveDeclaration()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6f00]" placeholder="e.g. Rahul Verma" />
           </div>
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1" data-i18n="lblFather">Father's Name *</label>
-            <input type="text" id="stuFather" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6f00]" placeholder="e.g. Ramesh Verma" />
+            <input type="text" id="stuFather" required oninput="updateLiveDeclaration()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6f00]" placeholder="e.g. Ramesh Verma" />
           </div>
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1" data-i18n="lblMother">Mother's Name *</label>
@@ -287,7 +260,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1" data-i18n="lblCourse">Class / Course *</label>
-            <select id="stuCourse" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6f00]">
+            <select id="stuCourse" required onchange="updateLiveDeclaration()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6f00]">
               <option value="Class 9th">Class 9th</option>
               <option value="Class 10th (High School)">Class 10th (High School)</option>
               <option value="Class 11th">Class 11th</option>
@@ -306,7 +279,6 @@
             <textarea id="stuAddress" rows="2" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff6f00]" placeholder="Village, Post, Tehsil, District..."></textarea>
           </div>
 
-          <!-- Document Checklist -->
           <div class="sm:col-span-2 bg-gray-50 p-4 rounded-xl border border-gray-200">
             <p class="text-xs font-bold text-gray-800 mb-2" data-i18n="docChecklist">Document Checklist (tick what you have ready):</p>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
@@ -317,11 +289,11 @@
             </div>
           </div>
 
-          <!-- Declaration -->
-          <div class="sm:col-span-2 bg-orange-50/70 p-3 rounded-xl border border-orange-200 text-xs text-gray-700">
+          <!-- Auto-Filled Declaration -->
+          <div class="sm:col-span-2 bg-orange-50/70 p-3.5 rounded-xl border border-orange-200 text-xs text-gray-800">
             <label class="flex items-start gap-2 cursor-pointer">
               <input type="checkbox" required class="mt-0.5 accent-[#ff6f00]" />
-              <span data-i18n="declarationText">
+              <span id="liveDeclarationText">
                 <strong>Declaration:</strong> I hereby declare that all the information provided above is true and correct to the best of my knowledge.
               </span>
             </label>
@@ -332,29 +304,18 @@
               <i class="fa-solid fa-paper-plane"></i>
               <span data-i18n="submitForm">Submit Admission Form</span>
             </button>
-            <button type="reset" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold px-5 py-2.5 rounded-xl text-sm transition" data-i18n="resetForm">
+            <button type="button" onclick="printAdmissionForm()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-print"></i> Print A4
+            </button>
+            <button type="reset" onclick="setTimeout(updateLiveDeclaration, 50)" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold px-5 py-2.5 rounded-xl text-sm transition" data-i18n="resetForm">
               Reset
             </button>
           </div>
         </form>
       </div>
-
-      <!-- Hidden/Visible Printable Area -->
-      <div id="printArea" class="hidden bg-white rounded-2xl border-2 border-gray-800 p-6 shadow-md">
-        <div class="text-center border-b-2 border-gray-800 pb-3 mb-4">
-          <h2 id="printCenterTitle" class="text-xl font-extrabold uppercase">Aradhya Digital Admission Form & CSC Center</h2>
-          <p id="printCenterSub" class="text-xs text-gray-700">Chewar Purab, Post Chewar Pashchim, Tehsil Lalganj, Azamgarh, UP</p>
-          <p class="text-sm font-bold mt-2 underline">STUDENT ADMISSION FORM SLIP</p>
-        </div>
-        <div id="printBody" class="grid grid-cols-2 gap-3 text-sm"></div>
-        <div class="mt-8 flex justify-between text-xs pt-6 border-t border-dashed border-gray-400">
-          <div>Student Signature</div>
-          <div>Center Stamp & Signature</div>
-        </div>
-      </div>
     </section>
 
-    <!-- 4. CUSTOMER SERVICES SECTION -->
+    <!-- ==================== 3. CUSTOMER SERVICES ==================== -->
     <section id="section-customer" class="page-section hidden space-y-6">
       <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -362,20 +323,18 @@
             <i class="fa-solid fa-briefcase text-[#7cb342]"></i>
             <span data-i18n="custServicesTitle">Customer & CSC Services</span>
           </h2>
-          <button onclick="toggleChat(true, 'CSC Services')" class="text-xs bg-green-50 text-green-700 border border-green-200 px-3 py-1.5 rounded-lg font-semibold hover:bg-green-100 flex items-center gap-1.5">
+          <button type="button" onclick="toggleChat(true, 'CSC Services')" class="text-xs bg-green-50 text-green-700 border border-green-200 px-3 py-1.5 rounded-lg font-semibold hover:bg-green-100 flex items-center gap-1.5">
             <i class="fa-solid fa-comment-dots"></i>
             <span data-i18n="chatWithUs">Chat with Us</span>
           </button>
         </div>
-        <div id="customerServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="customerServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- Customer Enquiry Form -->
+      <!-- Customer Request Form -->
       <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
-        <h3 class="text-lg font-extrabold text-gray-900 mb-1" data-i18n="custEnqTitle">Request a Service / Enquiry</h3>
-        <p class="text-xs text-gray-500 mb-4" data-i18n="custEnqSub">Leave your requirement and our team will contact you quickly.</p>
+        <h3 class="text-lg font-extrabold text-gray-900 mb-1" data-i18n="custEnqTitle">Request a Customer Service</h3>
+        <p class="text-xs text-gray-500 mb-4" data-i18n="custEnqSub">Submit your requirement and we will contact you quickly.</p>
         <form id="customerEnquiryForm" onsubmit="handleCustomerSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-gray-700 mb-1" data-i18n="lblCustName">Your Name *</label>
@@ -389,10 +348,10 @@
             <label class="block text-xs font-bold text-gray-700 mb-1" data-i18n="lblServiceNeed">Service Needed *</label>
             <select id="custService" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7cb342]">
               <option>CSC / Jan Seva Kendra</option>
-              <option>PAN / Aadhaar Update Guide</option>
-              <option>Photocopy / Lamination / Print</option>
               <option>PayNearby AePS Banking</option>
-              <option>Mobile / Tablet Accessories & Help</option>
+              <option>Print / Photocopy / Lamination</option>
+              <option>PAN / Passport Size Photo</option>
+              <option>Stationery / Cosmetic / Mobile Accessories</option>
               <option>Other</option>
             </select>
           </div>
@@ -410,121 +369,247 @@
       </div>
     </section>
 
-    <!-- 5. GOVERNMENT ORDERS & NOTICES -->
+    <!-- ==================== 4. SERVICE CHARGES RATE LIST ==================== -->
+    <section id="section-rates" class="page-section hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-3 mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-gray-900 flex items-center gap-2">
+              <i class="fa-solid fa-indian-rupee-sign text-[#7cb342]"></i>
+              <span data-i18n="ratesHeading">Service Charge Rate List</span>
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5" data-i18n="ratesSub">Transparent government & center charges (editable from Admin Dashboard).</p>
+          </div>
+          <button type="button" onclick="printRateList()" class="bg-gray-900 hover:bg-[#ff6f00] text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-2 transition">
+            <i class="fa-solid fa-print"></i> Print Rate List
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+          <input type="text" id="rateSearchInput" oninput="renderRateList()" placeholder="Search service name..." class="flex-1 min-w-[200px] border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7cb342]" />
+          <select id="rateCategoryFilter" onchange="renderRateList()" class="border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7cb342]">
+            <option value="ALL">All Categories</option>
+            <option value="CSC SERVICES">CSC SERVICES</option>
+            <option value="STATIONERY">STATIONERY</option>
+            <option value="COSMETIC / FANCY">COSMETIC / FANCY</option>
+            <option value="MOBILE ACCESSORIES">MOBILE ACCESSORIES</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto border border-gray-200 rounded-xl">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-gray-900 text-white text-xs uppercase">
+                <th class="p-3">#</th>
+                <th class="p-3">Service Name</th>
+                <th class="p-3">Category</th>
+                <th class="p-3">Charge (INR)</th>
+                <th class="p-3">Processing Time</th>
+              </tr>
+            </thead>
+            <tbody id="rateListTableBody" class="divide-y divide-gray-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. BILLING DASHBOARD / POS ==================== -->
+    <section id="section-billing" class="page-section hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-3 mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-gray-900 flex items-center gap-2">
+              <i class="fa-solid fa-cash-register text-[#ff6f00]"></i>
+              <span data-i18n="billingHeading">Billing Dashboard / POS</span>
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5">Select strict category tab, add items to bill, save invoice & print receipt.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="clearCurrentBill()" class="bg-red-50 text-red-600 border border-red-200 text-xs font-bold px-3 py-2 rounded-lg hover:bg-red-100">Clear Bill</button>
+          </div>
+        </div>
+
+        <!-- Customer Info for Bill -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 bg-gray-50 p-3 rounded-xl border border-gray-200">
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Customer Name</label>
+            <input type="text" id="billCustName" value="Walk-in Customer" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Mobile (Optional)</label>
+            <input type="tel" id="billCustPhone" maxlength="10" placeholder="10-digit mobile" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Payment Mode</label>
+            <select id="billPayMode" class="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm bg-white font-semibold">
+              <option value="Cash">Cash</option>
+              <option value="UPI / QR">UPI / QR</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- STRICT SEPARATE CATEGORY TABS -->
+        <div class="flex flex-wrap gap-2 mb-4" id="posCategoryTabs">
+          <button type="button" onclick="setPosCategory('STATIONERY')" class="pos-cat-tab px-3.5 py-2 rounded-lg text-xs font-extrabold border transition" data-cat="STATIONERY">
+            <i class="fa-solid fa-pen-ruler mr-1"></i> STATIONERY
+          </button>
+          <button type="button" onclick="setPosCategory('COSMETIC / FANCY')" class="pos-cat-tab px-3.5 py-2 rounded-lg text-xs font-extrabold border transition" data-cat="COSMETIC / FANCY">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> COSMETIC / FANCY
+          </button>
+          <button type="button" onclick="setPosCategory('MOBILE ACCESSORIES')" class="pos-cat-tab px-3.5 py-2 rounded-lg text-xs font-extrabold border transition" data-cat="MOBILE ACCESSORIES">
+            <i class="fa-solid fa-mobile-screen-button mr-1"></i> MOBILE ACCESSORIES
+          </button>
+          <button type="button" onclick="setPosCategory('CSC SERVICES')" class="pos-cat-tab px-3.5 py-2 rounded-lg text-xs font-extrabold border transition" data-cat="CSC SERVICES">
+            <i class="fa-solid fa-building-columns mr-1"></i> CSC SERVICES
+          </button>
+        </div>
+
+        <!-- Quick Add Item Row for Selected Category -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4 p-3 rounded-xl bg-orange-50/60 border border-orange-200 items-end">
+          <div class="sm:col-span-5">
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Item / Service (<span id="activePosCatLabel">STATIONERY</span>)</label>
+            <input type="text" id="posItemName" placeholder="e.g. Notebook / Charger / Print" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Rate (₹)</label>
+            <input type="number" id="posItemPrice" min="0" step="1" placeholder="50" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-gray-700 mb-1">Qty</label>
+            <input type="number" id="posItemQty" min="1" value="1" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white" />
+          </div>
+          <div class="sm:col-span-3">
+            <button type="button" onclick="addPosItemManual()" class="w-full bg-[#ff6f00] hover:bg-orange-600 text-white font-bold py-2 px-3 rounded-lg text-sm">
+              + Add to Bill
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick-Pick Presets from Rate List for Active Category -->
+        <div class="mb-5">
+          <p class="text-[11px] font-bold text-gray-500 uppercase mb-2">Quick-Pick items in <span id="quickPickCatName">STATIONERY</span>:</p>
+          <div id="posQuickPickGrid" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Bill Items Table -->
+        <div class="overflow-x-auto border border-gray-200 rounded-xl mb-4">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-gray-900 text-white text-xs uppercase">
+                <th class="p-2.5">Item</th>
+                <th class="p-2.5">Category</th>
+                <th class="p-2.5 text-right">Rate</th>
+                <th class="p-2.5 text-center">Qty</th>
+                <th class="p-2.5 text-right">Total</th>
+                <th class="p-2.5 text-center">Del</th>
+              </tr>
+            </thead>
+            <tbody id="billItemsBody" class="divide-y divide-gray-200 bg-white"></tbody>
+          </table>
+        </div>
+
+        <!-- Bill Summary & Actions -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saveInvoice()" class="bg-[#7cb342] hover:bg-green-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow flex items-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i> Save Invoice
+            </button>
+            <button type="button" onclick="printCurrentReceipt()" class="bg-gray-900 hover:bg-[#ff6f00] text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow flex items-center gap-2">
+              <i class="fa-solid fa-print"></i> Print Receipt
+            </button>
+          </div>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Subtotal:</span>
+              <span class="font-bold">₹ <span id="billSubtotal">0</span></span>
+            </div>
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-gray-600">Discount (₹):</span>
+              <input type="number" id="billDiscount" min="0" value="0" oninput="recalcBill()" class="w-24 border border-gray-300 rounded px-2 py-1 text-right font-bold bg-white" />
+            </div>
+            <div class="flex justify-between text-base font-extrabold text-gray-900 border-t border-gray-300 pt-2">
+              <span>Grand Total:</span>
+              <span class="text-[#ff6f00]">₹ <span id="billGrandTotal">0</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. NOTICES & UPDATES ==================== -->
     <section id="section-notices" class="page-section hidden">
       <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
         <h2 class="text-xl font-extrabold text-gray-900 border-b border-gray-100 pb-3 mb-4 flex items-center gap-2">
-          <i class="fa-solid fa-file-lines text-[#1565c0]"></i>
-          <span data-i18n="noticesHeading">Government Orders & Notices</span>
+          <i class="fa-solid fa-bullhorn text-[#1565c0]"></i>
+          <span data-i18n="noticesHeading">Notices & Updates</span>
         </h2>
         <div id="noticesList" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- 6. GALLERY -->
-    <section id="section-gallery" class="page-section hidden">
+    <!-- ==================== 7. FAQs & LOCATION ==================== -->
+    <section id="section-faqs" class="page-section hidden space-y-5">
       <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
         <h2 class="text-xl font-extrabold text-gray-900 border-b border-gray-100 pb-3 mb-4 flex items-center gap-2">
-          <i class="fa-solid fa-images text-[#ff6f00]"></i>
-          <span data-i18n="galleryHeading">Center Gallery</span>
+          <i class="fa-solid fa-location-dot text-[#ff6f00]"></i>
+          <span data-i18n="locationHeading">Center Location & Contact</span>
         </h2>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-          <div class="rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
-            <img src="https://placehold.co/600x400/222019/ffffff?text=Digital+CSC+Counter" onerror="this.src='https://placehold.co/600x400/cccccc/333333?text=Center+Photo'" alt="Digital CSC Counter" class="w-full h-36 object-cover" />
-            <p class="p-2 text-xs font-semibold text-gray-700 text-center">Digital CSC Counter</p>
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+          <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-2">
+            <h3 class="font-bold text-gray-900">Aradhya Digital Admission Form & CSC Center</h3>
+            <p><i class="fa-solid fa-map-pin text-[#ff6f00] mr-2"></i><span id="locAddress">Chewar Purab, Lalganj, Azamgarh, UP</span></p>
+            <p><i class="fa-solid fa-phone text-[#7cb342] mr-2"></i><span id="locPhone">+91 98765 43210</span></p>
+            <p><i class="fa-solid fa-clock text-[#1565c0] mr-2"></i>Monday – Sunday: 8:00 AM to 8:00 PM</p>
           </div>
-          <div class="rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
-            <img src="https://placehold.co/600x400/ff6f00/ffffff?text=Admission+Help+Desk" onerror="this.src='https://placehold.co/600x400/cccccc/333333?text=Help+Desk'" alt="Admission Help Desk" class="w-full h-36 object-cover" />
-            <p class="p-2 text-xs font-semibold text-gray-700 text-center">Admission Help Desk</p>
-          </div>
-          <div class="rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
-            <img src="https://placehold.co/600x400/7cb342/ffffff?text=Printing+%26+Lamination" onerror="this.src='https://placehold.co/600x400/cccccc/333333?text=Printing'" alt="Printing & Lamination" class="w-full h-36 object-cover" />
-            <p class="p-2 text-xs font-semibold text-gray-700 text-center">Printing & Lamination</p>
-          </div>
-          <div class="rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
-            <img src="https://placehold.co/600x400/1565c0/ffffff?text=PayNearby+Banking" onerror="this.src='https://placehold.co/600x400/cccccc/333333?text=Banking'" alt="PayNearby Banking" class="w-full h-36 object-cover" />
-            <p class="p-2 text-xs font-semibold text-gray-700 text-center">PayNearby AePS Banking</p>
-          </div>
-          <div class="rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
-            <img src="https://placehold.co/600x400/333333/ffffff?text=Mobile+Support" onerror="this.src='https://placehold.co/600x400/cccccc/333333?text=Mobile+Support'" alt="Mobile Support" class="w-full h-36 object-cover" />
-            <p class="p-2 text-xs font-semibold text-gray-700 text-center">Mobile & Tablet Support</p>
-          </div>
-          <div class="rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
-            <img src="https://placehold.co/600x400/e65100/ffffff?text=Student+Corner" onerror="this.src='https://placehold.co/600x400/cccccc/333333?text=Student+Corner'" alt="Student Corner" class="w-full h-36 object-cover" />
-            <p class="p-2 text-xs font-semibold text-gray-700 text-center">Student Corner</p>
+          <div class="bg-orange-50/70 p-4 rounded-xl border border-orange-200 flex flex-col justify-between gap-3">
+            <p class="text-xs text-gray-700">Have a question about Admission Forms, Service Charges, CSC services, or Retail items? Chat with our assistant instantly.</p>
+            <button type="button" onclick="toggleChat(true)" class="self-start bg-[#ff6f00] hover:bg-orange-600 text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-2">
+              <i class="fa-solid fa-comments"></i> Chat with Us
+            </button>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- 7. FAQs -->
-    <section id="section-faqs" class="page-section hidden">
       <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6">
         <h2 class="text-xl font-extrabold text-gray-900 border-b border-gray-100 pb-3 mb-4 flex items-center gap-2">
           <i class="fa-solid fa-circle-question text-[#ff6f00]"></i>
-          <span data-i18n="faqsHeading">Help & FAQs</span>
+          <span data-i18n="faqsHeading">Frequently Asked Questions (FAQs)</span>
         </h2>
         <div id="faqsList" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- 7B. CONTACT US / LOCATION -->
-    <section id="section-contact" class="page-section hidden">
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6 space-y-5">
-        <h2 class="text-xl font-extrabold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
-          <i class="fa-solid fa-location-dot text-[#ff6f00]"></i>
-          <span data-i18n="contactHeading">Contact Us & Location</span>
-        </h2>
-        <div class="grid md:grid-cols-2 gap-6 text-sm text-gray-700">
-          <div class="space-y-3 bg-gray-50 p-4 rounded-xl border border-gray-200">
-            <h3 class="font-bold text-gray-900">Aradhya Digital Admission Form & CSC Center</h3>
-            <p class="flex items-start gap-2"><i class="fa-solid fa-map-pin text-[#ff6f00] mt-1"></i> <span id="contactAddressText">Chewar Purab, Lalganj, Azamgarh, UP</span></p>
-            <p class="flex items-center gap-2"><i class="fa-solid fa-phone text-[#7cb342]"></i> <span id="contactPhoneText">+91 98765 43210</span></p>
-            <p class="flex items-center gap-2"><i class="fa-solid fa-clock text-[#1565c0]"></i> <span data-i18n="timingText">Monday – Sunday: 8:00 AM to 8:00 PM</span></p>
-            <p class="text-xs text-gray-500 pt-2 border-t border-gray-200" data-i18n="safeNotice">We never store your real Aadhaar number on this website.</p>
-          </div>
-          <div class="bg-orange-50/70 p-4 rounded-xl border border-orange-200 space-y-2.5">
-            <h3 class="font-bold text-[#ff6f00]" data-i18n="quickHelpTitle">Need Instant Help?</h3>
-            <p class="text-xs text-gray-700" data-i18n="quickHelpDesc">Use our online chat assistant for admission form details, required documents, CSC services, stationery & mobile accessories.</p>
-            <button onclick="toggleChat(true)" class="bg-[#ff6f00] hover:bg-orange-600 text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-2 transition">
-              <i class="fa-solid fa-comments"></i>
-              <span data-i18n="chatWithUs">Chat with Us</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. ADMIN DASHBOARD -->
+    <!-- ==================== 8. ADMIN DASHBOARD ==================== -->
     <section id="section-admin" class="page-section hidden space-y-5">
       <div class="bg-gray-900 text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 shadow">
         <div>
           <h2 class="text-xl font-extrabold flex items-center gap-2">
-            <i class="fa-solid fa-gauge-high text-[#ff6f00]"></i>
-            Admin Dashboard
+            <i class="fa-solid fa-gauge-high text-[#ff6f00]"></i> Admin Dashboard
           </h2>
-          <p class="text-xs text-gray-300 mt-0.5">Edit Header, Utility Bars, Services, Notices, FAQs & Manage One-Click Backup Restore.</p>
+          <p class="text-xs text-gray-300 mt-0.5">Manage Header, Utility Bars, Services, Rate List, Admissions, Invoices, Recycle Bin & Backup.</p>
         </div>
-        <button onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
+        <button type="button" onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
           <i class="fa-solid fa-right-from-bracket"></i> Logout
         </button>
       </div>
 
       <!-- Admin Tabs -->
       <div class="flex flex-wrap gap-2">
-        <button onclick="switchAdminTab('header')" class="admin-tab-btn bg-[#ff6f00] text-white px-3 py-2 rounded-lg text-xs font-bold" data-tab="header"><i class="fa-solid fa-heading mr-1"></i> Header & Logo</button>
-        <button onclick="switchAdminTab('bars')" class="admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold" data-tab="bars"><i class="fa-solid fa-bars mr-1"></i> Utility Bars</button>
-        <button onclick="switchAdminTab('services')" class="admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold" data-tab="services"><i class="fa-solid fa-layer-group mr-1"></i> Services, Notices & FAQs</button>
-        <button onclick="switchAdminTab('submissions')" class="admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold" data-tab="submissions"><i class="fa-solid fa-inbox mr-1"></i> Submissions</button>
-        <button onclick="switchAdminTab('backup')" class="admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold" data-tab="backup"><i class="fa-solid fa-trash-arrow-up mr-1"></i> Recycle Bin & Backup</button>
+        <button type="button" onclick="switchAdminTab('header')" class="admin-tab-btn bg-[#ff6f00] text-white px-3 py-2 rounded-lg text-xs font-bold" data-tab="header">Header & Bars</button>
+        <button type="button" onclick="switchAdminTab('services')" class="admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold" data-tab="services">Services & Notices</button>
+        <button type="button" onclick="switchAdminTab('rates')" class="admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold" data-tab="rates">Service Charge Rates</button>
+        <button type="button" onclick="switchAdminTab('submissions')" class="admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold" data-tab="submissions">Admissions & Requests</button>
+        <button type="button" onclick="switchAdminTab('invoices')" class="admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold" data-tab="invoices">Invoices & Sales</button>
+        <button type="button" onclick="switchAdminTab('backup')" class="admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold" data-tab="backup">Recycle Bin & Backup</button>
       </div>
 
-      <!-- TAB 1: Header & Logo -->
-      <div id="admin-tab-header" class="admin-tab-panel bg-white rounded-2xl border border-gray-200 p-5 space-y-4">
-        <h3 class="font-bold text-gray-900">Edit Website Header & Logo</h3>
+      <!-- TAB 1: Header & 5 Utility Bars -->
+      <div id="admin-tab-header" class="admin-tab-panel bg-white rounded-2xl border border-gray-200 p-5 space-y-5">
+        <h3 class="font-bold text-gray-900">Edit Header & Logo</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Center Title</label>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Business Name</label>
             <input type="text" id="admTitle" class="w-full border rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
@@ -532,74 +617,67 @@
             <input type="text" id="admPhone" class="w-full border rounded-lg px-3 py-2 text-sm" />
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-gray-700 mb-1">Subtitle / Address</label>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Address / Subtitle</label>
             <input type="text" id="admSubtitle" class="w-full border rounded-lg px-3 py-2 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Logo Emoji / Icon Text (optional)</label>
-            <input type="text" id="admLogoEmoji" class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="e.g. 🏛️ or leave empty for default" />
+            <label class="block text-xs font-bold text-gray-700 mb-1">Logo Emoji / Short Text</label>
+            <input type="text" id="admLogoEmoji" class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="e.g. 🏛️" />
           </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">Upload Logo Image (optional)</label>
-            <input type="file" id="admLogoFile" accept="image/*" class="w-full text-xs border rounded-lg p-1.5" />
+          <div class="flex items-end">
+            <button type="button" onclick="saveHeaderSettings()" class="bg-[#ff6f00] hover:bg-orange-600 text-white font-bold px-5 py-2 rounded-lg text-sm">Save Header</button>
           </div>
         </div>
-        <button onclick="saveHeaderSettings()" class="bg-[#ff6f00] hover:bg-orange-600 text-white font-bold px-5 py-2 rounded-lg text-sm">
-          <i class="fa-solid fa-floppy-disk mr-1"></i> Save Header Settings
-        </button>
-      </div>
 
-      <!-- TAB 2: Utility Bars Manager -->
-      <div id="admin-tab-bars" class="admin-tab-panel hidden bg-white rounded-2xl border border-gray-200 p-5 space-y-4">
-        <h3 class="font-bold text-gray-900">Manage Top Colored Utility Bars</h3>
-        <div id="adminBarsList" class="space-y-3"></div>
         <div class="border-t pt-4">
-          <h4 class="font-bold text-sm text-gray-800 mb-2">Add New Utility Bar</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-            <input type="text" id="newBarEn" placeholder="Title (English)" class="border rounded-lg px-3 py-2 text-sm" />
-            <input type="text" id="newBarHi" placeholder="Title (Hindi)" class="border rounded-lg px-3 py-2 text-sm" />
-            <input type="color" id="newBarColor" value="#ff6f00" class="border rounded-lg w-full h-10 p-1 cursor-pointer" />
-            <button onclick="addUtilityBar()" class="bg-[#7cb342] text-white font-bold rounded-lg px-3 py-2 text-sm">+ Add Bar</button>
-          </div>
-          <textarea id="newBarContent" rows="2" placeholder="Modal content/instructions when clicked..." class="w-full border rounded-lg px-3 py-2 text-sm mt-2"></textarea>
+          <h3 class="font-bold text-gray-900 mb-3">Edit 5 Utility Bar Titles</h3>
+          <div id="adminBarsList" class="space-y-2.5"></div>
         </div>
       </div>
 
-      <!-- TAB 3: Services, Notices & FAQs -->
-      <div id="admin-tab-services" class="admin-tab-panel hidden bg-white rounded-2xl border border-gray-200 p-5 space-y-6">
+      <!-- TAB 2: Services, Notices & FAQs -->
+      <div id="admin-tab-services" class="admin-tab-panel hidden bg-white rounded-2xl border border-gray-200 p-5 space-y-5">
         <div class="bg-gray-50 p-4 rounded-xl border space-y-3">
-          <h3 class="font-bold text-sm text-gray-900">Add New Item (Student Service / Customer Service / Notice / FAQ)</h3>
+          <h3 class="font-bold text-sm text-gray-900">Add New Item</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <select id="newItemType" class="border rounded-lg px-3 py-2 text-sm bg-white">
               <option value="studentServices">Student Service</option>
               <option value="customerServices">Customer Service</option>
-              <option value="notices">Government Notice / Order</option>
+              <option value="notices">Notice / Update</option>
               <option value="faqs">FAQ</option>
             </select>
             <input type="text" id="newItemTitle" placeholder="Title / Question" class="border rounded-lg px-3 py-2 text-sm" />
-            <button onclick="addContentItem()" class="bg-[#1565c0] text-white font-bold rounded-lg px-3 py-2 text-sm">+ Add Item</button>
+            <button type="button" onclick="addContentItem()" class="bg-[#1565c0] text-white font-bold rounded-lg px-3 py-2 text-sm">+ Add Item</button>
           </div>
           <textarea id="newItemDesc" rows="2" placeholder="Description / Answer" class="w-full border rounded-lg px-3 py-2 text-sm"></textarea>
         </div>
 
         <div class="space-y-4">
-          <div>
-            <h4 class="font-bold text-sm text-[#ff6f00] mb-2">Student Services</h4>
-            <div id="adminStudentList" class="space-y-2"></div>
-          </div>
-          <div>
-            <h4 class="font-bold text-sm text-[#7cb342] mb-2">Customer Services</h4>
-            <div id="adminCustomerList" class="space-y-2"></div>
-          </div>
-          <div>
-            <h4 class="font-bold text-sm text-[#1565c0] mb-2">Government Orders & Notices</h4>
-            <div id="adminNoticesList" class="space-y-2"></div>
-          </div>
-          <div>
-            <h4 class="font-bold text-sm text-gray-800 mb-2">FAQs</h4>
-            <div id="adminFaqsList" class="space-y-2"></div>
-          </div>
+          <div><h4 class="font-bold text-sm text-[#ff6f00] mb-2">Student Services</h4><div id="adminStudentList" class="space-y-2"></div></div>
+          <div><h4 class="font-bold text-sm text-[#7cb342] mb-2">Customer Services</h4><div id="adminCustomerList" class="space-y-2"></div></div>
+          <div><h4 class="font-bold text-sm text-[#1565c0] mb-2">Notices & Updates</h4><div id="adminNoticesList" class="space-y-2"></div></div>
+          <div><h4 class="font-bold text-sm text-gray-800 mb-2">FAQs</h4><div id="adminFaqsList" class="space-y-2"></div></div>
         </div>
+      </div>
+
+      <!-- TAB 3: Service Charge Rates -->
+      <div id="admin-tab-rates" class="admin-tab-panel hidden bg-white rounded-2xl border border-gray-200 p-5 space-y-5">
+        <div class="bg-gray-50 p-4 rounded-xl border space-y-3">
+          <h3 class="font-bold text-sm text-gray-900">Add New Rate List Item</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input type="text" id="newRateName" placeholder="Service / Item Name" class="border rounded-lg px-3 py-2 text-sm bg-white" />
+            <select id="newRateCat" class="border rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="CSC SERVICES">CSC SERVICES</option>
+              <option value="STATIONERY">STATIONERY</option>
+              <option value="COSMETIC / FANCY">COSMETIC / FANCY</option>
+              <option value="MOBILE ACCESSORIES">MOBILE ACCESSORIES</option>
+            </select>
+            <input type="number" id="newRatePrice" placeholder="Charge (INR)" min="0" class="border rounded-lg px-3 py-2 text-sm bg-white" />
+            <input type="text" id="newRateTime" placeholder="Time (e.g. Same Day)" class="border rounded-lg px-3 py-2 text-sm bg-white" />
+          </div>
+          <button type="button" onclick="addRateItem()" class="bg-[#7cb342] hover:bg-green-700 text-white font-bold px-4 py-2 rounded-lg text-xs">+ Add Rate Item</button>
+        </div>
+        <div id="adminRatesList" class="space-y-2"></div>
       </div>
 
       <!-- TAB 4: Submissions -->
@@ -609,20 +687,30 @@
           <div id="adminAdmissionsList" class="space-y-2"></div>
         </div>
         <div class="border-t pt-4">
-          <h3 class="font-bold text-gray-900 mb-2">Customer Enquiries</h3>
+          <h3 class="font-bold text-gray-900 mb-2">Customer Service Requests</h3>
           <div id="adminEnquiriesList" class="space-y-2"></div>
         </div>
       </div>
 
-      <!-- TAB 5: Recycle Bin & JSON Backup -->
-      <div id="admin-tab-backup" class="admin-tab-panel hidden bg-white rounded-2xl border border-gray-200 p-5 space-y-6">
+      <!-- TAB 5: Invoices & Sales Summary -->
+      <div id="admin-tab-invoices" class="admin-tab-panel hidden bg-white rounded-2xl border border-gray-200 p-5 space-y-5">
+        <h3 class="font-bold text-gray-900">Sales Summary by Category</h3>
+        <div id="salesSummaryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div class="border-t pt-4">
+          <h3 class="font-bold text-gray-900 mb-2">Saved Invoices</h3>
+          <div id="adminInvoicesList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- TAB 6: Recycle Bin & Backup -->
+      <div id="admin-tab-backup" class="admin-tab-panel hidden bg-white rounded-2xl border border-gray-200 p-5 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 bg-blue-50 border border-blue-200 p-4 rounded-xl">
           <div>
             <h3 class="font-bold text-sm text-blue-900">Full Website Backup (JSON)</h3>
-            <p class="text-xs text-blue-700">Download all settings, services, notices & submissions or restore anytime.</p>
+            <p class="text-xs text-blue-700">Download all data or restore from a saved JSON file.</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button onclick="downloadBackupJSON()" class="bg-[#1565c0] text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
+            <button type="button" onclick="downloadBackupJSON()" class="bg-[#1565c0] text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
               <i class="fa-solid fa-download"></i> Download Backup
             </button>
             <label class="cursor-pointer bg-white text-[#1565c0] border border-[#1565c0] text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-1.5">
@@ -631,14 +719,10 @@
             </label>
           </div>
         </div>
-
         <div>
           <div class="flex items-center justify-between mb-3">
-            <h3 class="font-bold text-gray-900 flex items-center gap-2">
-              <i class="fa-solid fa-trash-can text-red-500"></i>
-              Recycle Bin (1-Click Restore)
-            </h3>
-            <button onclick="emptyRecycleBin()" class="text-xs text-red-600 hover:underline font-semibold">Empty Trash</button>
+            <h3 class="font-bold text-gray-900"><i class="fa-solid fa-trash-can text-red-500 mr-1"></i> Recycle Bin (1-Click Restore)</h3>
+            <button type="button" onclick="emptyRecycleBin()" class="text-xs text-red-600 hover:underline font-semibold">Empty Trash</button>
           </div>
           <div id="recycleBinList" class="space-y-2"></div>
         </div>
@@ -646,37 +730,27 @@
     </section>
   </main>
 
+  <!-- PRINTABLE CONTAINERS (Used by @media print) -->
+  <div id="printAdmissionArea" class="hidden bg-white p-6"></div>
+  <div id="printReceiptArea" class="hidden bg-white p-6"></div>
+
   <!-- FOOTER -->
   <footer class="bg-[#222019] text-gray-300 text-xs py-5 px-4 text-center mt-8 no-print">
     <p id="footerTitle" class="font-bold text-white">Aradhya Digital Admission Form & CSC Center</p>
-    <p id="footerSub" class="mt-1">Chewar Purab, Post Chewar Pashchim, Tehsil Lalganj, Azamgarh, Uttar Pradesh</p>
+    <p id="footerSub" class="mt-1">Chewar Purab, Lalganj, Azamgarh, UP</p>
     <p class="mt-2 text-gray-500">© 2027 All Rights Reserved.</p>
   </footer>
-
-  <!-- INFO MODAL (For Utility Bars) -->
-  <div id="infoModal" class="fixed inset-0 bg-black/60 z-[990] hidden items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl chat-pop">
-      <div id="infoModalHeader" class="bg-[#ff6f00] text-white px-5 py-3.5 flex items-center justify-between">
-        <h3 id="infoModalTitle" class="font-bold text-base">Info</h3>
-        <button onclick="closeModal('infoModal')" class="text-white hover:text-gray-200 text-lg"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div id="infoModalBody" class="p-5 text-sm text-gray-700 leading-relaxed whitespace-pre-line"></div>
-      <div class="bg-gray-50 px-5 py-3 flex justify-end border-t">
-        <button onclick="closeModal('infoModal')" class="bg-gray-900 text-white text-xs font-bold px-4 py-2 rounded-lg">Close</button>
-      </div>
-    </div>
-  </div>
 
   <!-- ADMIN LOGIN MODAL -->
   <div id="adminLoginModal" class="fixed inset-0 bg-black/60 z-[990] hidden items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl chat-pop">
       <div class="bg-gray-900 text-white px-5 py-4 flex items-center justify-between">
         <h3 class="font-bold text-base"><i class="fa-solid fa-lock mr-2 text-[#ff6f00]"></i>Admin Login</h3>
-        <button onclick="closeModal('adminLoginModal')" class="text-white hover:text-gray-300"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" onclick="closeModal('adminLoginModal')" class="text-white hover:text-gray-300"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="handleAdminLogin(event)" class="p-5 space-y-4">
         <p class="text-xs text-gray-600 bg-orange-50 border border-orange-200 p-2.5 rounded-lg">
-          Demo PIN/Password: <strong class="text-gray-900">admin123</strong>
+          Demo Password: <strong class="text-gray-900">admin123</strong>
         </p>
         <div>
           <label class="block text-xs font-bold text-gray-700 mb-1">Enter Admin Password</label>
@@ -689,245 +763,157 @@
 
   <!-- FLOATING "CHAT WITH US" CHATBOT WIDGET -->
   <div class="fixed bottom-4 right-4 z-[980] no-print">
-    <!-- Chat Window -->
     <div id="chatWindow" class="hidden w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden mb-3 flex flex-col chat-pop" style="height: 430px;">
       <div class="bg-[#222019] text-white px-4 py-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-full bg-[#ff6f00] flex items-center justify-center text-sm">
-            <i class="fa-solid fa-robot"></i>
-          </div>
+          <div class="w-8 h-8 rounded-full bg-[#ff6f00] flex items-center justify-center text-sm"><i class="fa-solid fa-robot"></i></div>
           <div>
-            <h4 class="font-bold text-sm leading-tight" data-i18n="chatTitle">Chat with Us</h4>
+            <h4 class="font-bold text-sm leading-tight">Chat with Us</h4>
             <p class="text-[10px] text-green-400 flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-400 rounded-full inline-block"></span> Online Assistant</p>
           </div>
         </div>
-        <button onclick="toggleChat(false)" class="text-gray-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" onclick="toggleChat(false)" class="text-gray-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
       </div>
-
-      <!-- Messages -->
       <div id="chatMessages" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-gray-50 text-xs"></div>
-
-      <!-- Quick Reply Chips -->
-      <div id="chatChips" class="px-3 py-2 bg-white border-t border-gray-100 flex gap-1.5 overflow-x-auto">
-        <button onclick="sendQuickChat('Admission Form')" class="shrink-0 bg-orange-50 text-[#ff6f00] border border-orange-200 px-2.5 py-1 rounded-full text-[11px] font-semibold">Admission Form</button>
-        <button onclick="sendQuickChat('Required Documents')" class="shrink-0 bg-blue-50 text-[#1565c0] border border-blue-200 px-2.5 py-1 rounded-full text-[11px] font-semibold">Required Docs</button>
-        <button onclick="sendQuickChat('CSC Services')" class="shrink-0 bg-green-50 text-green-700 border border-green-200 px-2.5 py-1 rounded-full text-[11px] font-semibold">CSC Services</button>
-        <button onclick="sendQuickChat('Shop Timing & Address')" class="shrink-0 bg-gray-100 text-gray-800 border border-gray-200 px-2.5 py-1 rounded-full text-[11px] font-semibold">Timing & Address</button>
-        <button onclick="sendQuickChat('Contact Us')" class="shrink-0 bg-gray-100 text-gray-800 border border-gray-200 px-2.5 py-1 rounded-full text-[11px] font-semibold">Contact</button>
+      <div class="px-3 py-2 bg-white border-t border-gray-100 flex gap-1.5 overflow-x-auto">
+        <button type="button" onclick="sendQuickChat('Admission Form')" class="shrink-0 bg-orange-50 text-[#ff6f00] border border-orange-200 px-2.5 py-1 rounded-full text-[11px] font-semibold">Admission Form</button>
+        <button type="button" onclick="sendQuickChat('Service Charges')" class="shrink-0 bg-blue-50 text-[#1565c0] border border-blue-200 px-2.5 py-1 rounded-full text-[11px] font-semibold">Service Charges</button>
+        <button type="button" onclick="sendQuickChat('Billing')" class="shrink-0 bg-green-50 text-green-700 border border-green-200 px-2.5 py-1 rounded-full text-[11px] font-semibold">Billing</button>
+        <button type="button" onclick="sendQuickChat('Shop Timing')" class="shrink-0 bg-gray-100 text-gray-800 border border-gray-200 px-2.5 py-1 rounded-full text-[11px] font-semibold">Shop Timing</button>
+        <button type="button" onclick="sendQuickChat('Location')" class="shrink-0 bg-gray-100 text-gray-800 border border-gray-200 px-2.5 py-1 rounded-full text-[11px] font-semibold">Location</button>
       </div>
-
-      <!-- Input -->
       <form onsubmit="handleChatSubmit(event)" class="p-2 bg-white border-t border-gray-200 flex gap-2">
         <input type="text" id="chatInput" placeholder="Type your question..." class="flex-1 border border-gray-300 rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#ff6f00]" />
-        <button type="submit" class="bg-[#ff6f00] hover:bg-orange-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
-    const STORAGE_KEY = 'aradhya_csc_portal_v2';
+        <button type="submit" class="bg-[#ff6f00] hover:bg-orange-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+
+    <button type="button" onclick="toggleChat()" class="ml-auto bg-[#ff6f00] hover:bg-orange-600 text-white font-bold px-4 py-3 rounded-full shadow-xl flex items-center gap-2 text-sm transition">
+      <i class="fa-solid fa-comments text-base"></i>
+      <span>Chat with Us</span>
+    </button>
+  </div>
+
+  <!-- APPLICATION SCRIPT (Clean Vanilla JavaScript) -->
+  <script>
+    const STORAGE_KEY = 'aradhya_csc_portal_v3';
     let currentLang = 'en';
     let currentSection = 'home';
     let isAdminLoggedIn = false;
+    let activePosCategory = 'STATIONERY';
+    let currentBillItems = [];
+
+    const CATEGORIES = ['STATIONERY', 'COSMETIC / FANCY', 'MOBILE ACCESSORIES', 'CSC SERVICES'];
 
     const DEFAULT_STATE = {
       header: {
         title: 'Aradhya Digital Admission Form & CSC Center',
         subtitle: 'Chewar Purab, Lalganj, Azamgarh, UP',
         phone: '+91 98765 43210',
-        logoEmoji: '',
-        logoDataUrl: ''
+        logoEmoji: ''
       },
       utilityBars: [
-        {
-          id: 'bar-1',
-          titleEn: 'Online Admission Portal',
-          titleHi: 'ऑनलाइन एडमिशन पोर्टल',
-          color: '#ff6f00',
-          type: 'section',
-          target: 'student',
-          content: ''
-        },
-        {
-          id: 'bar-2',
-          titleEn: 'CSC & Jan Seva Kendra Services',
-          titleHi: 'सीएससी एवं जन सेवा केंद्र सेवाएं',
-          color: '#7cb342',
-          type: 'section',
-          target: 'customer',
-          content: ''
-        },
-        {
-          id: 'bar-3',
-          titleEn: 'Document Upload & Print Rules',
-          titleHi: 'दस्तावेज़ अपलोड एवं प्रिंट नियम',
-          color: '#222019',
-          type: 'modal',
-          content: '• Keep passport-size photo clear with a light background.\n• Bring original previous marksheet & ID copy directly to the counter.\n• For A4 print preview, use Chrome/Edge Print -> Save as PDF.\n• Note: We never store your real Aadhaar number on this website.'
-        },
-        {
-          id: 'bar-4',
-          titleEn: 'Stationery, Cosmetic & Mobile Accessories',
-          titleHi: 'स्टेशनरी, कॉस्मेटिक एवं मोबाइल एक्सेसरीज़',
-          color: '#ff6f00',
-          type: 'section',
-          target: 'gallery',
-          content: ''
-        },
-        {
-          id: 'bar-5',
-          titleEn: 'Hindi / English',
-          titleHi: 'English / हिन्दी',
-          color: '#1565c0',
-          type: 'lang',
-          content: ''
-        }
+        { id: 'bar-1', titleEn: 'Online Admission Form (Quick Open)', titleHi: 'ऑनलाइन एडमिशन फॉर्म (तुरंत खोलें)', color: '#ff6f00', type: 'section', target: 'student' },
+        { id: 'bar-2', titleEn: 'CSC & Service Charge Rate List', titleHi: 'सीएससी एवं सेवा शुल्क रेट लिस्ट', color: '#7cb342', type: 'section', target: 'rates' },
+        { id: 'bar-3', titleEn: 'Billing Dashboard / POS (Stationery, Cosmetic, Mobile)', titleHi: 'बिलिंग डैशबोर्ड / POS (स्टेशनरी, कॉस्मेटिक, मोबाइल)', color: '#222019', type: 'section', target: 'billing' },
+        { id: 'bar-4', titleEn: 'Customer Support & Location', titleHi: 'ग्राहक सहायता एवं पता', color: '#ff6f00', type: 'section', target: 'faqs' },
+        { id: 'bar-5', titleEn: 'Language Toggle (Hindi / English)', titleHi: 'भाषा बदलें (English / हिन्दी)', color: '#1565c0', type: 'lang', target: '' }
       ],
       studentServices: [
-        { id: 'st-1', title: 'Online Admission Form', desc: 'School, High School, Inter, BA/BSc/BCom online form filling & A4 slip print.' },
-        { id: 'st-2', title: 'Scholarship Registration', desc: 'Fresh & Renewal scholarship form filling, status check & correction help.' },
-        { id: 'st-3', title: 'Exam Results & Admit Card', desc: 'Download UP Board, University & competitive exam admit cards and results.' }
+        { id: 'st-1', title: 'Online Admission Form', desc: 'School, High School, Inter, BA/BSc/BCom online form filling & A4 print.' },
+        { id: 'st-2', title: 'Scholarship Registration', desc: 'Fresh & Renewal scholarship form filling and status check.' },
+        { id: 'st-3', title: 'Exam Results & Admit Card', desc: 'Download UP Board, University & exam admit cards and results.' }
       ],
       customerServices: [
         { id: 'cu-1', title: 'CSC / Jan Seva Kendra', desc: 'Income, Caste, Domicile certificates, Ration Card & citizen services.' },
-        { id: 'cu-2', title: 'PayNearby / AePS Banking', desc: 'Cash withdrawal, balance enquiry, mini statement & money transfer.' },
-        { id: 'cu-3', title: 'Printing, Photocopy & Lamination', desc: 'High-speed B&W/Color print, scanning, A4/ID lamination & passport photos.' },
-        { id: 'cu-4', title: 'Stationery & School Items', desc: 'Notebooks, pens, exam boards, project files, registers & office stationery.' },
-        { id: 'cu-5', title: 'Cosmetic & Fancy Store', desc: 'Daily cosmetics, bangles, hair accessories & fancy gift items.' },
-        { id: 'cu-6', title: 'Mobile Accessories', desc: 'Chargers, data cables, earphones, tempered glass & mobile covers.' }
+        { id: 'cu-2', title: 'PayNearby AePS Banking', desc: 'Cash withdrawal, balance enquiry, mini statement & money transfer.' },
+        { id: 'cu-3', title: 'Print, Photocopy & Lamination', desc: 'B&W/Color print, scanning, A4/ID lamination & passport size photos.' }
+      ],
+      rateList: [
+        { id: 'rt-1', name: 'Income / Caste / Domicile Certificate', category: 'CSC SERVICES', price: 50, time: '7–15 Days' },
+        { id: 'rt-2', name: 'Online Admission Form Filing', category: 'CSC SERVICES', price: 100, time: 'Same Day' },
+        { id: 'rt-3', name: 'Color Print / A4 Lamination', category: 'CSC SERVICES', price: 20, time: '5 Mins' },
+        { id: 'rt-4', name: 'Passport Size Photo (8 Copies)', category: 'CSC SERVICES', price: 40, time: '10 Mins' },
+        { id: 'rt-5', name: 'A4 Notebook (172 Pages)', category: 'STATIONERY', price: 50, time: 'Instant' },
+        { id: 'rt-6', name: 'Blue/Black Gel Pen Pack', category: 'STATIONERY', price: 25, time: 'Instant' },
+        { id: 'rt-7', name: 'Bangles / Hair Accessory Set', category: 'COSMETIC / FANCY', price: 60, time: 'Instant' },
+        { id: 'rt-8', name: 'Daily Cosmetic Item', category: 'COSMETIC / FANCY', price: 80, time: 'Instant' },
+        { id: 'rt-9', name: 'Tempered Glass (11D)', category: 'MOBILE ACCESSORIES', price: 100, time: 'Instant' },
+        { id: 'rt-10', name: 'Fast USB Data Cable', category: 'MOBILE ACCESSORIES', price: 120, time: 'Instant' }
       ],
       notices: [
         { id: 'nt-1', title: 'New Session Admissions Open', desc: 'Visit Aradhya Digital Center with passport photo & previous marksheet for fast admission form filing.' },
-        { id: 'nt-2', title: 'Stationery & Mobile Accessories Available', desc: 'Get school registers, exam items, cosmetics, chargers, cables & tempered glass at best prices.' }
+        { id: 'nt-2', title: 'Billing & Retail Items Available', desc: 'Get Stationery, Cosmetic/Fancy items, and Mobile Accessories with instant printed receipts.' }
       ],
       faqs: [
-        { id: 'fq-1', title: 'What documents are required for an Admission Form?', desc: 'Passport size photo, previous class marksheet, mobile number, and ID copy (bring directly to the center).' },
-        { id: 'fq-2', title: 'What are the shop timings?', desc: 'Monday to Sunday: 8:00 AM to 8:00 PM.' },
-        { id: 'fq-3', title: 'Do you also sell Stationery, Cosmetics & Mobile Accessories?', desc: 'Yes! All school stationery, daily cosmetic/fancy items, and mobile accessories are available at our counter.' }
+        { id: 'fq-1', title: 'What documents are needed for Admission Form?', desc: 'Passport size photo, previous marksheet, mobile number, and ID copy (bring directly to the center).' },
+        { id: 'fq-2', title: 'What are the shop timings?', desc: 'Monday to Sunday: 8:00 AM to 8:00 PM.' }
       ],
       admissions: [],
       enquiries: [],
+      invoices: [],
       recycleBin: []
     };
 
     const I18N = {
       en: {
-        adminBtn: 'Admin',
+        adminBtn: 'Admin', quickPos: 'POS',
         welcomeBadge: 'Authorized Digital Seva & Admission Center',
         heroTitle: 'Welcome to Aradhya Digital Center',
-        heroDesc: 'One-stop destination for Student Admission Forms, CSC / Jan Seva Kendra services, PayNearby AePS Banking, Printing, Lamination, Stationery, Cosmetics & Mobile Accessories.',
-        goStudent: 'Student Admission Form',
-        goCustomer: 'CSC / Customer Services',
-        hl1: 'Admission Forms', hl1sub: 'Fast Online & A4 Print',
-        hl2: 'CSC / Jan Seva', hl2sub: 'Certificates & AePS',
-        hl3: 'Notice Board', hl3sub: 'Updates & Dates',
-        hl4: 'Chat Support', hl4sub: 'Instant Help 24x7',
-        latestUpdates: 'Notice Board / Latest Updates',
-        viewAll: 'View All →',
-        aboutHeading: 'About Our Center',
-        aboutP1: 'Aradhya Digital Admission Form & CSC Center is dedicated to serving students, families, and citizens of Chewar Purab, Lalganj, and nearby villages in Azamgarh, Uttar Pradesh.',
-        aboutP2: 'We provide fast online admission forms, CSC/Jan Seva services, PayNearby AePS banking, photocopy/lamination, passport photos, stationery, cosmetic/fancy items, and mobile accessories.',
-        timingTitle: 'Opening Hours',
-        timingText: 'Monday – Sunday: 8:00 AM to 8:00 PM',
-        contactDetailsTitle: 'Center Address & Contact',
-        contactHeading: 'Contact Us & Location',
-        quickHelpTitle: 'Need Instant Help?',
-        quickHelpDesc: 'Use our online chat assistant for admission form details, required documents, CSC services, stationery & mobile accessories.',
-        safeNotice: 'We never store your real Aadhaar number on this website.',
-        studentServicesTitle: 'Student Services & Admission',
-        chatWithUs: 'Chat with Us',
-        chatTitle: 'Chat with Us',
-        admFormTitle: 'Student Admission Form',
-        admFormSub: 'Fill details below to submit & generate a clean A4 print preview.',
-        printPreview: 'A4 Print Preview',
-        lblName: 'Student Full Name *',
-        lblFather: "Father's Name *",
-        lblMother: "Mother's Name *",
-        lblDob: 'Date of Birth *',
-        lblCourse: 'Class / Course *',
-        lblMobile: 'Mobile Number *',
-        lblAddress: 'Full Address *',
-        docChecklist: 'Document Checklist (tick what you have ready):',
-        declarationText: 'Declaration: I hereby declare that all the information provided above is true and correct to the best of my knowledge.',
-        submitForm: 'Submit Admission Form',
-        resetForm: 'Reset',
+        heroDesc: 'One-stop destination for Student Admission Forms, CSC / Jan Seva Kendra services, PayNearby AePS Banking, Transparent Service Charges, and Retail Billing (Stationery, Cosmetics & Mobile Accessories).',
+        goStudent: 'Student Admission Form', goBilling: 'Billing / POS', goRates: 'Service Charges',
+        hl1: 'Admission Form', hl1sub: 'Live A4 Print Preview',
+        hl2: 'Customer Services', hl2sub: 'CSC, AePS, Print',
+        hl3: 'Service Charges', hl3sub: 'Editable Rate List',
+        hl4: 'Billing Dashboard', hl4sub: 'POS & Receipts',
+        latestUpdates: 'Latest Notices & Updates', viewAll: 'View All →',
+        studentServicesTitle: 'Student Admission Form & Services',
         custServicesTitle: 'Customer & CSC Services',
-        custEnqTitle: 'Request a Service / Enquiry',
-        custEnqSub: 'Leave your requirement and our team will contact you quickly.',
-        lblCustName: 'Your Name *',
-        lblServiceNeed: 'Service Needed *',
-        lblMessage: 'Message / Details',
-        submitEnq: 'Send Request',
-        noticesHeading: 'Notice Board / Updates',
-        galleryHeading: 'Shop Gallery / Items',
-        faqsHeading: 'Help & FAQs',
+        ratesHeading: 'Service Charge Rate List', ratesSub: 'Transparent government & center charges (editable from Admin Dashboard).',
+        billingHeading: 'Billing Dashboard / POS',
+        noticesHeading: 'Notices & Updates',
+        locationHeading: 'Center Location & Contact',
+        faqsHeading: 'Frequently Asked Questions (FAQs)',
+        chatWithUs: 'Chat with Us',
         nav: {
-          home: 'Home',
-          student: 'Student Services',
+          home: 'Home / Dashboard',
+          student: 'Student Admission Form',
           customer: 'Customer Services',
-          notices: 'Notice Board / Updates',
-          gallery: 'Shop Gallery / Items',
-          faqs: 'Help & FAQs',
-          admin: 'Admin Dashboard',
-          contact: 'Contact Us / Location'
+          rates: 'Service Charges',
+          billing: 'Billing Dashboard / POS',
+          notices: 'Notices & Updates',
+          faqs: 'FAQs & Location',
+          admin: 'Admin Dashboard'
         }
       },
       hi: {
-        adminBtn: 'एडमिन',
+        adminBtn: 'एडमिन', quickPos: 'बिलिंग',
         welcomeBadge: 'अधिकृत डिजिटल सेवा एवं एडमिशन केंद्र',
         heroTitle: 'आराध्या डिजिटल सेंटर में आपका स्वागत है',
-        heroDesc: 'छात्र एडमिशन फॉर्म, सीएससी / जन सेवा केंद्र, पेनियरबाई बैंकिंग, प्रिंटिंग, लैमिनेशन, स्टेशनरी, कॉस्मेटिक और मोबाइल एक्सेसरीज़ के लिए विश्वसनीय केंद्र।',
-        goStudent: 'छात्र एडमिशन फॉर्म',
-        goCustomer: 'सीएससी / ग्राहक सेवाएं',
-        hl1: 'एडमिशन फॉर्म', hl1sub: 'ऑनलाइन एवं A4 प्रिंट',
-        hl2: 'सीएससी / जन सेवा', hl2sub: 'प्रमाण पत्र एवं AePS',
-        hl3: 'सूचना पट्ट', hl3sub: 'अपडेट एवं तिथियां',
-        hl4: 'चैट सहायता', hl4sub: 'तुरंत मदद 24x7',
-        latestUpdates: 'सूचना पट्ट / नवीनतम अपडेट',
-        viewAll: 'सभी देखें →',
-        aboutHeading: 'हमारे केंद्र के बारे में',
-        aboutP1: 'आराध्या डिजिटल एडमिशन फॉर्म एवं सीएससी सेंटर चेवार पूरब, लालगंज, आजमगढ़ और आसपास के ग्रामीणों व छात्रों की सेवा के लिए समर्पित है।',
-        aboutP2: 'हम ऑनलाइन एडमिशन फॉर्म, सीएससी/जन सेवा, पेनियरबाई AePS बैंकिंग, फोटोकॉपी/लैमिनेशन, पासपोर्ट फोटो, स्टेशनरी, कॉस्मेटिक एवं मोबाइल एक्सेसरीज़ प्रदान करते हैं।',
-        timingTitle: 'खुलने का समय',
-        timingText: 'सोमवार – रविवार: सुबह 8:00 बजे से रात 8:00 बजे तक',
-        contactDetailsTitle: 'केंद्र का पता एवं संपर्क',
-        contactHeading: 'संपर्क करें एवं पता',
-        quickHelpTitle: 'तुरंत सहायता चाहिए?',
-        quickHelpDesc: 'एडमिशन फॉर्म, आवश्यक दस्तावेज़, सीएससी सेवाएं, स्टेशनरी और मोबाइल एक्सेसरीज़ की जानकारी के लिए चैट असिस्टेंट का उपयोग करें।',
-        safeNotice: 'हम इस वेबसाइट पर आपका वास्तविक आधार नंबर सेव नहीं करते हैं।',
-        studentServicesTitle: 'छात्र सेवाएं एवं एडमिशन',
-        chatWithUs: 'हमसे चैट करें',
-        chatTitle: 'हमसे चैट करें',
-        admFormTitle: 'छात्र एडमिशन फॉर्म',
-        admFormSub: 'नीचे विवरण भरें और A4 प्रिंट प्रीव्यू प्राप्त करें।',
-        printPreview: 'A4 प्रिंट प्रीव्यू',
-        lblName: 'छात्र का पूरा नाम *',
-        lblFather: 'पिता का नाम *',
-        lblMother: 'माता का नाम *',
-        lblDob: 'जन्म तिथि *',
-        lblCourse: 'कक्षा / कोर्स *',
-        lblMobile: 'मोबाइल नंबर *',
-        lblAddress: 'पूरा पता *',
-        docChecklist: 'दस्तावेज़ चेकलिस्ट (जो आपके पास हैं उन्हें चुनें):',
-        declarationText: 'घोषणा: मैं घोषणा करता/करती हूँ कि ऊपर दी गई सभी जानकारी मेरी जानकारी के अनुसार सत्य है।',
-        submitForm: 'एडमिशन फॉर्म जमा करें',
-        resetForm: 'रीसेट करें',
+        heroDesc: 'छात्र एडमिशन फॉर्म, सीएससी / जन सेवा केंद्र, पेनियरबाई बैंकिंग, सेवा शुल्क रेट लिस्ट और बिलिंग (स्टेशनरी, कॉस्मेटिक व मोबाइल एक्सेसरीज़)।',
+        goStudent: 'छात्र एडमिशन फॉर्म', goBilling: 'बिलिंग / POS', goRates: 'सेवा शुल्क',
+        hl1: 'एडमिशन फॉर्म', hl1sub: 'A4 प्रिंट प्रीव्यू',
+        hl2: 'ग्राहक सेवाएं', hl2sub: 'CSC, AePS, प्रिंट',
+        hl3: 'सेवा शुल्क', hl3sub: 'रेट लिस्ट देखें',
+        hl4: 'बिलिंग डैशबोर्ड', hl4sub: 'POS और रसीद',
+        latestUpdates: 'नवीनतम सूचनाएं एवं अपडेट', viewAll: 'सभी देखें →',
+        studentServicesTitle: 'छात्र एडमिशन फॉर्म एवं सेवाएं',
         custServicesTitle: 'ग्राहक एवं सीएससी सेवाएं',
-        custEnqTitle: 'सेवा अनुरोध / पूछताछ',
-        custEnqSub: 'अपनी आवश्यकता लिखें, हमारी टीम जल्द संपर्क करेगी।',
-        lblCustName: 'आपका नाम *',
-        lblServiceNeed: 'आवश्यक सेवा *',
-        lblMessage: 'संदेश / विवरण',
-        submitEnq: 'अनुरोध भेजें',
-        noticesHeading: 'सूचना पट्ट / अपडेट',
-        galleryHeading: 'दुकान गैलरी / आइटम',
-        faqsHeading: 'सहायता एवं प्रश्न (FAQs)',
+        ratesHeading: 'सेवा शुल्क रेट लिस्ट', ratesSub: 'सभी सेवाओं के स्पष्ट शुल्क (एडमिन डैशबोर्ड से संपादित करने योग्य)।',
+        billingHeading: 'बिलिंग डैशबोर्ड / POS',
+        noticesHeading: 'सूचनाएं एवं अपडेट',
+        locationHeading: 'केंद्र का पता एवं संपर्क',
+        faqsHeading: 'अक्सर पूछे जाने वाले प्रश्न (FAQs)',
+        chatWithUs: 'हमसे चैट करें',
         nav: {
-          home: 'होम',
-          student: 'छात्र सेवाएं',
+          home: 'होम / डैशबोर्ड',
+          student: 'छात्र एडमिशन फॉर्म',
           customer: 'ग्राहक सेवाएं',
-          notices: 'सूचना पट्ट / अपडेट',
-          gallery: 'दुकान गैलरी / आइटम',
-          faqs: 'सहायता एवं FAQs',
-          admin: 'एडमिन डैशबोर्ड',
-          contact: 'संपर्क करें / पता'
+          rates: 'सेवा शुल्क',
+          billing: 'बिलिंग डैशबोर्ड / POS',
+          notices: 'सूचनाएं एवं अपडेट',
+          faqs: 'FAQs एवं पता',
+          admin: 'एडमिन डैशबोर्ड'
         }
       }
     };
@@ -936,30 +922,28 @@
 
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {
-        console.error('Failed to load state', e);
-      }
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+        }
+      } catch (e) { console.error(e); }
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        showToast('Storage full or blocked!', 'error');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (e) { showToast('Storage error!', 'error'); }
     }
 
     function showToast(msg, type = 'success') {
-      const container = document.getElementById('toastContainer');
+      const box = document.getElementById('toastContainer');
       const div = document.createElement('div');
       const bg = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-blue-600' : 'bg-green-700';
       div.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 pointer-events-auto chat-pop`;
       div.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${msg}</span>`;
-      container.appendChild(div);
-      setTimeout(() => div.remove(), 3200);
+      box.appendChild(div);
+      setTimeout(() => div.remove(), 3000);
     }
 
     function renderAll() {
@@ -967,6 +951,8 @@
       renderUtilityBars();
       renderNavGrid();
       renderServices();
+      renderRateList();
+      renderPosUI();
       renderNotices();
       renderFaqs();
       applyTranslations();
@@ -978,39 +964,25 @@
       document.getElementById('headerTitle').textContent = h.title;
       document.getElementById('headerSubtitle').textContent = h.subtitle;
       document.getElementById('headerPhone').textContent = h.phone;
-      document.getElementById('headerPhoneLink').href = `tel:${h.phone.replace(/\s+/g, '')}`;
-      document.getElementById('aboutAddress').textContent = h.subtitle;
-      document.getElementById('aboutPhone').textContent = h.phone;
-      document.getElementById('contactAddressText').textContent = h.subtitle;
-      document.getElementById('contactPhoneText').textContent = h.phone;
+      document.getElementById('headerPhoneLink').href = 'tel:' + h.phone.replace(/\s+/g, '');
+      document.getElementById('locAddress').textContent = h.subtitle;
+      document.getElementById('locPhone').textContent = h.phone;
       document.getElementById('footerTitle').textContent = h.title;
       document.getElementById('footerSub').textContent = h.subtitle;
-      document.getElementById('printCenterTitle').textContent = h.title;
-      document.getElementById('printCenterSub').textContent = h.subtitle;
 
       const logoBox = document.getElementById('headerLogoContainer');
-      if (h.logoDataUrl) {
-        logoBox.innerHTML = `<img src="${h.logoDataUrl}" alt="Logo" class="w-full h-full object-cover" />`;
-      } else if (h.logoEmoji) {
-        logoBox.innerHTML = `<span class="text-3xl">${h.logoEmoji}</span>`;
-      } else {
-        logoBox.innerHTML = `<i class="fa-solid fa-landmark text-2xl text-[#ff6f00]"></i>`;
-      }
+      logoBox.innerHTML = h.logoEmoji
+        ? `<span class="text-3xl">${h.logoEmoji}</span>`
+        : `<i class="fa-solid fa-landmark text-2xl text-[#ff6f00]"></i>`;
     }
 
     function renderUtilityBars() {
-      const container = document.getElementById('utilityBarsContainer');
-      container.innerHTML = state.utilityBars.map(bar => {
-        const label = currentLang === 'hi' ? (bar.titleHi || bar.titleEn) : bar.titleEn;
-        return `
-          <button
-            onclick="handleUtilityBarClick('${bar.id}')"
-            style="background-color: ${bar.color}"
-            class="utility-bar w-full text-white font-semibold text-sm sm:text-[15px] py-2.5 px-4 text-center shadow-sm cursor-pointer">
-            ${label}
-          </button>
-        `;
-      }).join('');
+      document.getElementById('utilityBarsContainer').innerHTML = state.utilityBars.map(bar => `
+        <button type="button" onclick="handleUtilityBarClick('${bar.id}')" style="background-color: ${bar.color}"
+          class="utility-bar w-full text-white font-semibold text-sm sm:text-[15px] py-2.5 px-4 text-center shadow-sm cursor-pointer">
+          ${currentLang === 'hi' ? (bar.titleHi || bar.titleEn) : bar.titleEn}
+        </button>
+      `).join('');
     }
 
     function handleUtilityBarClick(id) {
@@ -1018,18 +990,11 @@
       if (!bar) return;
       if (bar.type === 'lang') {
         currentLang = currentLang === 'en' ? 'hi' : 'en';
-        showToast(currentLang === 'hi' ? 'भाषा बदली गई: हिन्दी' : 'Language switched: English', 'info');
+        showToast(currentLang === 'hi' ? 'भाषा: हिन्दी' : 'Language: English', 'info');
         renderAll();
         return;
       }
-      if (bar.type === 'section' && bar.target) {
-        switchSection(bar.target);
-        return;
-      }
-      document.getElementById('infoModalHeader').style.backgroundColor = bar.color;
-      document.getElementById('infoModalTitle').textContent = currentLang === 'hi' ? (bar.titleHi || bar.titleEn) : bar.titleEn;
-      document.getElementById('infoModalBody').textContent = bar.content || 'Contact Aradhya Digital Center for details.';
-      openModal('infoModal');
+      if (bar.target) switchSection(bar.target);
     }
 
     function renderNavGrid() {
@@ -1038,14 +1003,14 @@
         { id: 'home', icon: 'fa-house', label: labels.home },
         { id: 'student', icon: 'fa-user-graduate', label: labels.student },
         { id: 'customer', icon: 'fa-briefcase', label: labels.customer },
+        { id: 'rates', icon: 'fa-indian-rupee-sign', label: labels.rates },
+        { id: 'billing', icon: 'fa-cash-register', label: labels.billing },
         { id: 'notices', icon: 'fa-bullhorn', label: labels.notices },
-        { id: 'gallery', icon: 'fa-store', label: labels.gallery },
-        { id: 'faqs', icon: 'fa-circle-question', label: labels.faqs },
-        { id: 'admin', icon: 'fa-lock', label: labels.admin },
-        { id: 'contact', icon: 'fa-location-dot', label: labels.contact }
+        { id: 'faqs', icon: 'fa-location-dot', label: labels.faqs },
+        { id: 'admin', icon: 'fa-lock', label: labels.admin }
       ];
       document.getElementById('navGrid').innerHTML = tiles.map(t => `
-        <button onclick="${t.id === 'admin' ? 'openAdminGate()' : `switchSection('${t.id}')`}"
+        <button type="button" onclick="${t.id === 'admin' ? 'openAdminGate()' : `switchSection('${t.id}')`}"
           class="nav-tile ${currentSection === t.id ? 'active' : ''} py-5 px-3 flex flex-col items-center justify-center gap-2 text-center cursor-pointer">
           <i class="fa-solid ${t.icon} text-2xl"></i>
           <span class="text-xs sm:text-sm font-semibold">${t.label}</span>
@@ -1056,7 +1021,7 @@
     function switchSection(sectionId) {
       currentSection = sectionId;
       document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
-      const target = document.getElementById(`section-${sectionId}`);
+      const target = document.getElementById('section-' + sectionId);
       if (target) target.classList.remove('hidden');
       renderNavGrid();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1073,21 +1038,17 @@
     function renderServices() {
       document.getElementById('studentServicesGrid').innerHTML = state.studentServices.map(s => `
         <div class="border border-gray-200 rounded-xl p-4 bg-orange-50/40 hover:border-[#ff6f00] transition">
-          <h4 class="font-bold text-sm text-gray-900 mb-1 flex items-center gap-2">
-            <i class="fa-solid fa-graduation-cap text-[#ff6f00]"></i> ${s.title}
-          </h4>
+          <h4 class="font-bold text-sm text-gray-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-[#ff6f00]"></i>${s.title}</h4>
           <p class="text-xs text-gray-600">${s.desc}</p>
         </div>
-      `).join('') || '<p class="text-xs text-gray-500">No student services listed.</p>';
+      `).join('') || '<p class="text-xs text-gray-500">No student services.</p>';
 
       document.getElementById('customerServicesGrid').innerHTML = state.customerServices.map(s => `
         <div class="border border-gray-200 rounded-xl p-4 bg-green-50/40 hover:border-[#7cb342] transition">
-          <h4 class="font-bold text-sm text-gray-900 mb-1 flex items-center gap-2">
-            <i class="fa-solid fa-store text-[#7cb342]"></i> ${s.title}
-          </h4>
+          <h4 class="font-bold text-sm text-gray-900 mb-1 flex items-center gap-2"><i class="fa-solid fa-store text-[#7cb342]"></i>${s.title}</h4>
           <p class="text-xs text-gray-600">${s.desc}</p>
         </div>
-      `).join('') || '<p class="text-xs text-gray-500">No customer services listed.</p>';
+      `).join('') || '<p class="text-xs text-gray-500">No customer services.</p>';
     }
 
     function renderNotices() {
@@ -1096,7 +1057,7 @@
           <h4 class="font-bold text-sm text-gray-900">${n.title}</h4>
           <p class="text-xs text-gray-600 mt-1">${n.desc}</p>
         </div>
-      `).join('') || '<p class="text-xs text-gray-500">No notices available.</p>';
+      `).join('') || '<p class="text-xs text-gray-500">No notices.</p>';
       document.getElementById('noticesList').innerHTML = html;
       document.getElementById('homeNoticesList').innerHTML = state.notices.slice(0, 2).map(n => `
         <div class="border-l-4 border-[#ff6f00] bg-gray-50 p-3 rounded-r-lg">
@@ -1115,15 +1076,51 @@
           </summary>
           <div class="px-4 pb-3 text-xs text-gray-600 border-t border-gray-100 pt-2">${f.desc}</div>
         </details>
-      `).join('') || '<p class="text-xs text-gray-500">No FAQs added.</p>';
+      `).join('') || '<p class="text-xs text-gray-500">No FAQs.</p>';
     }
 
-    // Student Admission Submit & Print
+    // ==================== SERVICE CHARGES RATE LIST ====================
+    function renderRateList() {
+      const q = (document.getElementById('rateSearchInput')?.value || '').toLowerCase();
+      const cat = document.getElementById('rateCategoryFilter')?.value || 'ALL';
+      const filtered = state.rateList.filter(r =>
+        (cat === 'ALL' || r.category === cat) &&
+        (r.name.toLowerCase().includes(q) || r.category.toLowerCase().includes(q))
+      );
+      document.getElementById('rateListTableBody').innerHTML = filtered.map((r, i) => `
+        <tr class="hover:bg-gray-50">
+          <td class="p-3 text-xs text-gray-500">${i + 1}</td>
+          <td class="p-3 font-semibold text-gray-900">${r.name}</td>
+          <td class="p-3"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-800 border">${r.category}</span></td>
+          <td class="p-3 font-extrabold text-[#7cb342]">₹ ${r.price}</td>
+          <td class="p-3 text-xs text-gray-600">${r.time || '-'}</td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" class="p-4 text-center text-xs text-gray-400">No matching services found.</td></tr>';
+    }
+
+    function printRateList() {
+      const rows = state.rateList.map((r, i) => `
+        <tr><td style="border:1px solid #ccc;padding:6px">${i + 1}</td><td style="border:1px solid #ccc;padding:6px">${r.name}</td><td style="border:1px solid #ccc;padding:6px">${r.category}</td><td style="border:1px solid #ccc;padding:6px">₹ ${r.price}</td><td style="border:1px solid #ccc;padding:6px">${r.time || '-'}</td></tr>
+      `).join('');
+      const el = document.getElementById('printReceiptArea');
+      el.innerHTML = `<div style="text-align:center;margin-bottom:16px"><h2>${state.header.title}</h2><p>${state.header.subtitle} | ${state.header.phone}</p><h3>SERVICE CHARGE RATE LIST</h3></div><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="border:1px solid #000;padding:6px">#</th><th style="border:1px solid #000;padding:6px">Service</th><th style="border:1px solid #000;padding:6px">Category</th><th style="border:1px solid #000;padding:6px">Charge</th><th style="border:1px solid #000;padding:6px">Time</th></tr></thead><tbody>${rows}</tbody></table>`;
+      triggerPrintElement('printReceiptArea');
+    }
+
+    // ==================== STUDENT ADMISSION FORM ====================
+    function updateLiveDeclaration() {
+      const name = document.getElementById('stuName').value.trim() || '__________';
+      const father = document.getElementById('stuFather').value.trim() || '__________';
+      const course = document.getElementById('stuCourse').value;
+      document.getElementById('liveDeclarationText').innerHTML =
+        `<strong>Declaration:</strong> I, <strong>${name}</strong>, S/O or D/O <strong>${father}</strong>, hereby declare that all information provided for <strong>${course}</strong> admission is true and correct to the best of my knowledge.`;
+    }
+
     function handleAdmissionSubmit(e) {
       e.preventDefault();
       const docs = Array.from(document.querySelectorAll('.doc-check:checked')).map(c => c.value);
       const record = {
-        id: 'adm-' + Date.now(),
+        id: 'ADM-' + Date.now().toString().slice(-6),
         date: new Date().toLocaleString(),
         name: document.getElementById('stuName').value.trim(),
         father: document.getElementById('stuFather').value.trim(),
@@ -1132,38 +1129,50 @@
         course: document.getElementById('stuCourse').value,
         mobile: document.getElementById('stuMobile').value.trim(),
         address: document.getElementById('stuAddress').value.trim(),
-        docs: docs.join(', ') || 'None ticked'
+        docs: docs.join(', ') || 'None'
       };
       state.admissions.unshift(record);
       saveState();
-      populatePrintArea(record);
-      showToast('Admission form submitted successfully!');
+      showToast('Admission form saved! ID: ' + record.id);
       if (isAdminLoggedIn) renderAdminAll();
     }
 
-    function populatePrintArea(r) {
-      document.getElementById('printBody').innerHTML = `
-        <div><strong>Application ID:</strong> ${r.id}</div>
-        <div><strong>Date:</strong> ${r.date}</div>
-        <div><strong>Student Name:</strong> ${r.name}</div>
-        <div><strong>Father's Name:</strong> ${r.father}</div>
-        <div><strong>Mother's Name:</strong> ${r.mother}</div>
-        <div><strong>Date of Birth:</strong> ${r.dob}</div>
-        <div><strong>Class / Course:</strong> ${r.course}</div>
-        <div><strong>Mobile:</strong> ${r.mobile}</div>
-        <div class="col-span-2"><strong>Address:</strong> ${r.address}</div>
-        <div class="col-span-2"><strong>Documents Ready:</strong> ${r.docs}</div>
+    function buildAdmissionPrintHtml(r) {
+      return `
+        <div style="border:2px solid #000;padding:20px;font-family:Inter,sans-serif">
+          <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:14px">
+            <h2 style="font-size:20px;font-weight:800;margin:0">${state.header.title}</h2>
+            <p style="font-size:12px;margin:4px 0">${state.header.subtitle} | Ph: ${state.header.phone}</p>
+            <p style="font-size:14px;font-weight:700;text-decoration:underline;margin-top:8px">STUDENT ADMISSION FORM SLIP</p>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px">
+            <div><strong>Application ID:</strong> ${r.id}</div>
+            <div><strong>Date:</strong> ${r.date}</div>
+            <div><strong>Student Name:</strong> ${r.name}</div>
+            <div><strong>Father's Name:</strong> ${r.father}</div>
+            <div><strong>Mother's Name:</strong> ${r.mother}</div>
+            <div><strong>Date of Birth:</strong> ${r.dob}</div>
+            <div><strong>Class / Course:</strong> ${r.course}</div>
+            <div><strong>Mobile:</strong> ${r.mobile}</div>
+            <div style="grid-column:1/-1"><strong>Address:</strong> ${r.address}</div>
+            <div style="grid-column:1/-1"><strong>Documents Ready:</strong> ${r.docs}</div>
+          </div>
+          <div style="margin-top:18px;font-size:12px;border-top:1px dashed #666;padding-top:10px">
+            <strong>Declaration:</strong> I, ${r.name}, S/O or D/O ${r.father}, declare that all details above are true and correct.
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:40px;font-size:12px">
+            <div>Student Signature</div>
+            <div>Center Stamp & Signature</div>
+          </div>
+        </div>
       `;
     }
 
     function printAdmissionForm() {
       const name = document.getElementById('stuName').value.trim();
-      if (!name) {
-        showToast('Please fill the Student Name first!', 'error');
-        return;
-      }
+      if (!name) return showToast('Enter Student Name first!', 'error');
       const docs = Array.from(document.querySelectorAll('.doc-check:checked')).map(c => c.value);
-      populatePrintArea({
+      const record = {
         id: 'PREVIEW-' + Math.floor(1000 + Math.random() * 9000),
         date: new Date().toLocaleDateString(),
         name,
@@ -1174,159 +1183,316 @@
         mobile: document.getElementById('stuMobile').value || '-',
         address: document.getElementById('stuAddress').value || '-',
         docs: docs.join(', ') || 'None'
-      });
-      const printEl = document.getElementById('printArea');
-      printEl.classList.remove('hidden');
-      window.print();
-      setTimeout(() => printEl.classList.add('hidden'), 500);
+      };
+      document.getElementById('printAdmissionArea').innerHTML = buildAdmissionPrintHtml(record);
+      triggerPrintElement('printAdmissionArea');
     }
 
-    // Customer Enquiry Submit
+    function printSavedAdmission(id) {
+      const r = state.admissions.find(a => a.id === id);
+      if (!r) return;
+      document.getElementById('printAdmissionArea').innerHTML = buildAdmissionPrintHtml(r);
+      triggerPrintElement('printAdmissionArea');
+    }
+
+    function triggerPrintElement(elId) {
+      const el = document.getElementById(elId);
+      el.classList.add('print-active');
+      el.classList.remove('hidden');
+      window.print();
+      setTimeout(() => {
+        el.classList.remove('print-active');
+        el.classList.add('hidden');
+      }, 400);
+    }
+
+    // ==================== CUSTOMER REQUEST ====================
     function handleCustomerSubmit(e) {
       e.preventDefault();
-      const record = {
-        id: 'enq-' + Date.now(),
+      state.enquiries.unshift({
+        id: 'REQ-' + Date.now().toString().slice(-6),
         date: new Date().toLocaleString(),
         name: document.getElementById('custName').value.trim(),
         mobile: document.getElementById('custMobile').value.trim(),
         service: document.getElementById('custService').value,
         msg: document.getElementById('custMsg').value.trim()
-      };
-      state.enquiries.unshift(record);
+      });
       saveState();
       e.target.reset();
-      showToast('Request sent! We will contact you soon.');
+      showToast('Customer request submitted!');
       if (isAdminLoggedIn) renderAdminAll();
     }
 
-    // Modal Helpers
-    function openModal(id) {
-      const m = document.getElementById(id);
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function closeModal(id) {
-      const m = document.getElementById(id);
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+    // ==================== BILLING DASHBOARD / POS ====================
+    function setPosCategory(cat) {
+      activePosCategory = cat;
+      renderPosUI();
     }
 
-    // Admin Auth
-    function openAdminGate() {
-      if (isAdminLoggedIn) {
-        switchSection('admin');
-        renderAdminAll();
-      } else {
-        document.getElementById('adminPasswordInput').value = '';
-        openModal('adminLoginModal');
+    function renderPosUI() {
+      document.querySelectorAll('.pos-cat-tab').forEach(btn => {
+        if (btn.dataset.cat === activePosCategory) {
+          btn.className = 'pos-cat-tab px-3.5 py-2 rounded-lg text-xs font-extrabold border border-[#ff6f00] bg-[#ff6f00] text-white shadow-sm';
+        } else {
+          btn.className = 'pos-cat-tab px-3.5 py-2 rounded-lg text-xs font-extrabold border border-gray-300 bg-white text-gray-700 hover:bg-gray-100';
+        }
+      });
+      document.getElementById('activePosCatLabel').textContent = activePosCategory;
+      document.getElementById('quickPickCatName').textContent = activePosCategory;
+
+      const presets = state.rateList.filter(r => r.category === activePosCategory);
+      document.getElementById('posQuickPickGrid').innerHTML = presets.map(p => `
+        <button type="button" onclick="addBillItem('${p.name.replace(/'/g, "\\'")}', '${p.category}', ${p.price}, 1)"
+          class="bg-white border border-gray-300 hover:border-[#ff6f00] hover:bg-orange-50 px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-800 transition">
+          + ${p.name} <span class="text-[#7cb342] font-bold">₹${p.price}</span>
+        </button>
+      `).join('') || '<span class="text-xs text-gray-400">No preset items in this category. Add manually above.</span>';
+
+      renderBillTable();
+    }
+
+    function addPosItemManual() {
+      const name = document.getElementById('posItemName').value.trim();
+      const price = parseFloat(document.getElementById('posItemPrice').value);
+      const qty = parseInt(document.getElementById('posItemQty').value, 10) || 1;
+      if (!name || isNaN(price) || price < 0) {
+        return showToast('Enter valid item name and rate!', 'error');
       }
+      addBillItem(name, activePosCategory, price, qty);
+      document.getElementById('posItemName').value = '';
+      document.getElementById('posItemPrice').value = '';
+      document.getElementById('posItemQty').value = '1';
+    }
+
+    function addBillItem(name, category, price, qty) {
+      currentBillItems.push({ id: 'bi-' + Date.now() + Math.random(), name, category, price, qty });
+      renderBillTable();
+    }
+
+    function removeBillItem(id) {
+      currentBillItems = currentBillItems.filter(i => i.id !== id);
+      renderBillTable();
+    }
+
+    function clearCurrentBill() {
+      currentBillItems = [];
+      document.getElementById('billDiscount').value = 0;
+      renderBillTable();
+    }
+
+    function renderBillTable() {
+      document.getElementById('billItemsBody').innerHTML = currentBillItems.map(i => `
+        <tr>
+          <td class="p-2.5 font-semibold text-gray-900">${i.name}</td>
+          <td class="p-2.5"><span class="text-[10px] font-bold px-2 py-0.5 rounded bg-gray-100 border">${i.category}</span></td>
+          <td class="p-2.5 text-right">₹${i.price}</td>
+          <td class="p-2.5 text-center">${i.qty}</td>
+          <td class="p-2.5 text-right font-bold">₹${i.price * i.qty}</td>
+          <td class="p-2.5 text-center">
+            <button type="button" onclick="removeBillItem('${i.id}')" class="text-red-500 hover:text-red-700"><i class="fa-solid fa-trash"></i></button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" class="p-4 text-center text-xs text-gray-400">Bill is empty. Add items from above.</td></tr>';
+      recalcBill();
+    }
+
+    function recalcBill() {
+      const subtotal = currentBillItems.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const discount = Math.max(0, parseFloat(document.getElementById('billDiscount').value) || 0);
+      const grand = Math.max(0, subtotal - discount);
+      document.getElementById('billSubtotal').textContent = subtotal.toFixed(0);
+      document.getElementById('billGrandTotal').textContent = grand.toFixed(0);
+      return { subtotal, discount, grand };
+    }
+
+    function saveInvoice() {
+      if (currentBillItems.length === 0) return showToast('Add at least one item to bill!', 'error');
+      const totals = recalcBill();
+      const inv = {
+        id: 'INV-' + Date.now().toString().slice(-6),
+        date: new Date().toLocaleString(),
+        customer: document.getElementById('billCustName').value.trim() || 'Walk-in Customer',
+        phone: document.getElementById('billCustPhone').value.trim(),
+        payMode: document.getElementById('billPayMode').value,
+        items: JSON.parse(JSON.stringify(currentBillItems)),
+        subtotal: totals.subtotal,
+        discount: totals.discount,
+        total: totals.grand
+      };
+      state.invoices.unshift(inv);
+      saveState();
+      showToast('Invoice saved! ' + inv.id);
+      if (isAdminLoggedIn) renderAdminAll();
+      return inv;
+    }
+
+    function printReceiptHtml(inv) {
+      const rows = inv.items.map(i => `
+        <tr>
+          <td style="padding:4px 0">${i.name}<br/><small style="color:#555">${i.category}</small></td>
+          <td style="text-align:center">${i.qty}</td>
+          <td style="text-align:right">₹${i.price}</td>
+          <td style="text-align:right"><strong>₹${i.price * i.qty}</strong></td>
+        </tr>
+      `).join('');
+      return `
+        <div style="max-width:340px;margin:0 auto;font-family:monospace;font-size:12px;border:1px solid #000;padding:14px">
+          <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:8px;margin-bottom:8px">
+            <h3 style="margin:0;font-size:15px">${state.header.title}</h3>
+            <p style="margin:2px 0;font-size:11px">${state.header.subtitle}</p>
+            <p style="margin:2px 0;font-size:11px">Ph: ${state.header.phone}</p>
+          </div>
+          <p style="margin:2px 0"><strong>Bill No:</strong> ${inv.id}</p>
+          <p style="margin:2px 0"><strong>Date:</strong> ${inv.date}</p>
+          <p style="margin:2px 0"><strong>Customer:</strong> ${inv.customer} (${inv.payMode})</p>
+          <table style="width:100%;border-top:1px dashed #000;border-bottom:1px dashed #000;margin:8px 0;border-collapse:collapse">
+            <thead><tr style="border-bottom:1px dashed #000"><th style="text-align:left">Item</th><th>Qty</th><th style="text-align:right">Rate</th><th style="text-align:right">Amt</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div style="text-align:right">
+            <p style="margin:2px 0">Subtotal: ₹${inv.subtotal}</p>
+            <p style="margin:2px 0">Discount: ₹${inv.discount}</p>
+            <p style="margin:4px 0;font-size:14px"><strong>Grand Total: ₹${inv.total}</strong></p>
+          </div>
+          <p style="text-align:center;margin-top:12px;font-size:11px">Thank you for visiting! Visit again.</p>
+        </div>
+      `;
+    }
+
+    function printCurrentReceipt() {
+      const inv = currentBillItems.length > 0 ? saveInvoice() : null;
+      if (!inv) return;
+      document.getElementById('printReceiptArea').innerHTML = printReceiptHtml(inv);
+      triggerPrintElement('printReceiptArea');
+    }
+
+    function printSavedInvoice(id) {
+      const inv = state.invoices.find(x => x.id === id);
+      if (!inv) return;
+      document.getElementById('printReceiptArea').innerHTML = printReceiptHtml(inv);
+      triggerPrintElement('printReceiptArea');
+    }
+
+    // ==================== ADMIN DASHBOARD ====================
+    function openModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function openAdminGate() {
+      if (isAdminLoggedIn) { switchSection('admin'); renderAdminAll(); }
+      else { document.getElementById('adminPasswordInput').value = ''; openModal('adminLoginModal'); }
     }
 
     function handleAdminLogin(e) {
       e.preventDefault();
-      const pwd = document.getElementById('adminPasswordInput').value;
-      if (pwd === 'admin123') {
+      if (document.getElementById('adminPasswordInput').value === 'admin123') {
         isAdminLoggedIn = true;
         closeModal('adminLoginModal');
         switchSection('admin');
         renderAdminAll();
-        showToast('Welcome to Admin Dashboard!');
+        showToast('Admin Dashboard unlocked!');
       } else {
-        showToast('Invalid password! Demo PIN is admin123', 'error');
+        showToast('Wrong password! Demo: admin123', 'error');
       }
     }
 
     function logoutAdmin() {
       isAdminLoggedIn = false;
       switchSection('home');
-      showToast('Logged out from Admin Dashboard.', 'info');
+      showToast('Logged out.', 'info');
     }
 
     function switchAdminTab(tabName) {
       document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+      document.getElementById('admin-tab-' + tabName).classList.remove('hidden');
       document.querySelectorAll('.admin-tab-btn').forEach(b => {
-        if (b.dataset.tab === tabName) {
-          b.className = 'admin-tab-btn bg-[#ff6f00] text-white px-3 py-2 rounded-lg text-xs font-bold';
-        } else {
-          b.className = 'admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold';
-        }
+        b.className = b.dataset.tab === tabName
+          ? 'admin-tab-btn bg-[#ff6f00] text-white px-3 py-2 rounded-lg text-xs font-bold'
+          : 'admin-tab-btn bg-white text-gray-700 border px-3 py-2 rounded-lg text-xs font-bold';
       });
     }
 
     function renderAdminAll() {
-      // Header inputs
       document.getElementById('admTitle').value = state.header.title;
       document.getElementById('admSubtitle').value = state.header.subtitle;
       document.getElementById('admPhone').value = state.header.phone;
       document.getElementById('admLogoEmoji').value = state.header.logoEmoji || '';
 
-      // Bars list
       document.getElementById('adminBarsList').innerHTML = state.utilityBars.map(b => `
-        <div class="flex flex-wrap items-center justify-between gap-2 border p-3 rounded-xl bg-gray-50">
-          <div class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-full inline-block border" style="background:${b.color}"></span>
-            <span class="text-xs font-bold">${b.titleEn}</span>
-            <span class="text-[11px] text-gray-500">(${b.titleHi})</span>
-          </div>
-          ${b.type === 'lang' ? '<span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">Language Toggle</span>' :
-            `<button onclick="deleteToTrash('utilityBars', '${b.id}')" class="text-xs bg-red-50 text-red-600 border border-red-200 px-2.5 py-1 rounded-lg font-bold hover:bg-red-100"><i class="fa-solid fa-trash"></i> Delete</button>`}
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center border p-2.5 rounded-xl bg-gray-50">
+          <div class="sm:col-span-1 flex items-center gap-1"><span class="w-4 h-4 rounded-full inline-block border" style="background:${b.color}"></span></div>
+          <input type="text" value="${b.titleEn}" onchange="updateBarTitle('${b.id}','titleEn',this.value)" class="sm:col-span-5 border rounded px-2 py-1 text-xs bg-white" />
+          <input type="text" value="${b.titleHi}" onchange="updateBarTitle('${b.id}','titleHi',this.value)" class="sm:col-span-6 border rounded px-2 py-1 text-xs bg-white" />
         </div>
       `).join('');
 
-      // Content Lists
-      const renderEditableList = (arrName, targetId) => {
-        document.getElementById(targetId).innerHTML = state[arrName].map(item => `
-          <div class="flex items-start justify-between gap-3 border p-3 rounded-xl bg-gray-50">
-            <div>
-              <p class="text-xs font-bold text-gray-900">${item.title}</p>
-              <p class="text-[11px] text-gray-600">${item.desc}</p>
-            </div>
-            <button onclick="deleteToTrash('${arrName}', '${item.id}')" class="shrink-0 text-xs bg-red-50 text-red-600 border border-red-200 px-2.5 py-1 rounded-lg font-bold hover:bg-red-100">
-              <i class="fa-solid fa-trash"></i>
-            </button>
+      const listHelper = (arrName, elId) => {
+        document.getElementById(elId).innerHTML = state[arrName].map(item => `
+          <div class="flex items-start justify-between gap-2 border p-3 rounded-xl bg-gray-50">
+            <div class="text-xs"><p class="font-bold text-gray-900">${item.title}</p><p class="text-gray-600">${item.desc}</p></div>
+            <button type="button" onclick="deleteToTrash('${arrName}','${item.id}')" class="text-red-600 text-xs font-bold px-2 py-1 rounded hover:bg-red-50"><i class="fa-solid fa-trash"></i></button>
           </div>
-        `).join('') || '<p class="text-xs text-gray-400">No items.</p>';
+        `).join('') || '<p class="text-xs text-gray-400">Empty.</p>';
       };
-      renderEditableList('studentServices', 'adminStudentList');
-      renderEditableList('customerServices', 'adminCustomerList');
-      renderEditableList('notices', 'adminNoticesList');
-      renderEditableList('faqs', 'adminFaqsList');
+      listHelper('studentServices', 'adminStudentList');
+      listHelper('customerServices', 'adminCustomerList');
+      listHelper('notices', 'adminNoticesList');
+      listHelper('faqs', 'adminFaqsList');
 
-      // Submissions
-      document.getElementById('adminAdmissionsList').innerHTML = state.admissions.map(a => `
-        <div class="border p-3 rounded-xl bg-orange-50/40 flex justify-between gap-2">
-          <div class="text-xs">
-            <p class="font-bold text-gray-900">${a.name} — ${a.course}</p>
-            <p class="text-gray-600">Mob: ${a.mobile} | Father: ${a.father} | ${a.date}</p>
-          </div>
-          <button onclick="deleteToTrash('admissions', '${a.id}')" class="text-xs text-red-600 font-bold"><i class="fa-solid fa-trash"></i></button>
+      document.getElementById('adminRatesList').innerHTML = state.rateList.map(r => `
+        <div class="flex flex-wrap items-center justify-between gap-2 border p-2.5 rounded-xl bg-gray-50 text-xs">
+          <div><strong>${r.name}</strong> <span class="px-2 py-0.5 rounded bg-gray-200 text-[10px] font-bold ml-1">${r.category}</span> — <span class="text-[#7cb342] font-bold">₹${r.price}</span> (${r.time || '-'})</div>
+          <button type="button" onclick="deleteToTrash('rateList','${r.id}')" class="text-red-600 font-bold"><i class="fa-solid fa-trash"></i></button>
         </div>
-      `).join('') || '<p class="text-xs text-gray-400">No student submissions yet.</p>';
+      `).join('');
+
+      document.getElementById('adminAdmissionsList').innerHTML = state.admissions.map(a => `
+        <div class="border p-3 rounded-xl bg-orange-50/40 flex flex-wrap justify-between items-center gap-2 text-xs">
+          <div><p class="font-bold">${a.name} — ${a.course}</p><p class="text-gray-600">${a.id} | Mob: ${a.mobile} | ${a.date}</p></div>
+          <div class="flex gap-2">
+            <button type="button" onclick="printSavedAdmission('${a.id}')" class="bg-gray-900 text-white px-2.5 py-1 rounded font-bold"><i class="fa-solid fa-print"></i> A4</button>
+            <button type="button" onclick="deleteToTrash('admissions','${a.id}')" class="text-red-600 font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-gray-400">No admissions yet.</p>';
 
       document.getElementById('adminEnquiriesList').innerHTML = state.enquiries.map(q => `
-        <div class="border p-3 rounded-xl bg-green-50/40 flex justify-between gap-2">
-          <div class="text-xs">
-            <p class="font-bold text-gray-900">${q.name} — ${q.service}</p>
-            <p class="text-gray-600">Mob: ${q.mobile} | ${q.msg || '-'} | ${q.date}</p>
-          </div>
-          <button onclick="deleteToTrash('enquiries', '${q.id}')" class="text-xs text-red-600 font-bold"><i class="fa-solid fa-trash"></i></button>
+        <div class="border p-3 rounded-xl bg-green-50/40 flex justify-between items-center gap-2 text-xs">
+          <div><p class="font-bold">${q.name} — ${q.service}</p><p class="text-gray-600">Mob: ${q.mobile} | ${q.msg || '-'}</p></div>
+          <button type="button" onclick="deleteToTrash('enquiries','${q.id}')" class="text-red-600 font-bold"><i class="fa-solid fa-trash"></i></button>
         </div>
-      `).join('') || '<p class="text-xs text-gray-400">No customer enquiries yet.</p>';
+      `).join('') || '<p class="text-xs text-gray-400">No customer requests yet.</p>';
 
-      // Recycle Bin
-      document.getElementById('recycleBinList').innerHTML = state.recycleBin.map(r => `
-        <div class="flex flex-wrap items-center justify-between gap-2 border border-red-200 bg-red-50/50 p-3 rounded-xl">
-          <div class="text-xs">
-            <span class="uppercase text-[10px] font-bold bg-gray-800 text-white px-1.5 py-0.5 rounded mr-1.5">${r.source}</span>
-            <span class="font-bold text-gray-900">${r.item.title || r.item.titleEn || r.item.name || 'Item'}</span>
-            <span class="text-gray-500 ml-1 text-[10px]">Deleted ${r.deletedAt}</span>
-          </div>
-          <button onclick="restoreFromTrash('${r.trashId}')" class="bg-[#7cb342] hover:bg-green-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1">
-            <i class="fa-solid fa-rotate-left"></i> Restore (1-Click)
-          </button>
+      // Sales Summary by Category
+      const totalsByCat = {};
+      CATEGORIES.forEach(c => totalsByCat[c] = 0);
+      state.invoices.forEach(inv => {
+        (inv.items || []).forEach(it => {
+          totalsByCat[it.category] = (totalsByCat[it.category] || 0) + (it.price * it.qty);
+        });
+      });
+      document.getElementById('salesSummaryGrid').innerHTML = CATEGORIES.map(c => `
+        <div class="border rounded-xl p-3 bg-gray-50">
+          <p class="text-[10px] font-bold text-gray-500">${c}</p>
+          <p class="text-lg font-extrabold text-[#ff6f00]">₹ ${totalsByCat[c] || 0}</p>
         </div>
-      `).join('') || '<p class="text-xs text-gray-400">Recycle Bin is empty. Deleted items appear here for 1-click restore.</p>';
+      `).join('');
+
+      document.getElementById('adminInvoicesList').innerHTML = state.invoices.map(inv => `
+        <div class="border p-3 rounded-xl bg-gray-50 flex flex-wrap justify-between items-center gap-2 text-xs">
+          <div><p class="font-bold">${inv.id} — ${inv.customer} (${inv.payMode})</p><p class="text-gray-600">${inv.date} | Total: <strong class="text-[#7cb342]">₹${inv.total}</strong></p></div>
+          <div class="flex gap-2">
+            <button type="button" onclick="printSavedInvoice('${inv.id}')" class="bg-gray-900 text-white px-2.5 py-1 rounded font-bold"><i class="fa-solid fa-print"></i> Receipt</button>
+            <button type="button" onclick="deleteToTrash('invoices','${inv.id}')" class="text-red-600 font-bold"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>
+      `).join('') || '<p class="text-xs text-gray-400">No invoices saved yet.</p>';
+
+      document.getElementById('recycleBinList').innerHTML = state.recycleBin.map(r => `
+        <div class="flex flex-wrap items-center justify-between gap-2 border border-red-200 bg-red-50/50 p-3 rounded-xl text-xs">
+          <div><span class="uppercase text-[10px] font-bold bg-gray-800 text-white px-1.5 py-0.5 rounded mr-1">${r.source}</span><strong>${r.item.title || r.item.name || r.item.id}</strong></div>
+          <button type="button" onclick="restoreFromTrash('${r.trashId}')" class="bg-[#7cb342] text-white font-bold px-3 py-1.5 rounded-lg"><i class="fa-solid fa-rotate-left mr-1"></i>Restore</button>
+        </div>
+      `).join('') || '<p class="text-xs text-gray-400">Recycle Bin is empty.</p>';
     }
 
     function saveHeaderSettings() {
@@ -1334,89 +1500,58 @@
       state.header.subtitle = document.getElementById('admSubtitle').value.trim() || state.header.subtitle;
       state.header.phone = document.getElementById('admPhone').value.trim() || state.header.phone;
       state.header.logoEmoji = document.getElementById('admLogoEmoji').value.trim();
-
-      const fileInput = document.getElementById('admLogoFile');
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          state.header.logoDataUrl = ev.target.result;
-          saveState();
-          renderAll();
-          showToast('Header & Logo updated!');
-        };
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        saveState();
-        renderAll();
-        showToast('Header settings saved!');
-      }
+      saveState(); renderAll(); showToast('Header saved!');
     }
 
-    function addUtilityBar() {
-      const en = document.getElementById('newBarEn').value.trim();
-      if (!en) return showToast('Enter English title for bar', 'error');
-      state.utilityBars.unshift({
-        id: 'bar-' + Date.now(),
-        titleEn: en,
-        titleHi: document.getElementById('newBarHi').value.trim() || en,
-        color: document.getElementById('newBarColor').value,
-        type: 'modal',
-        content: document.getElementById('newBarContent').value.trim() || 'Visit Aradhya Digital Center for details.'
-      });
-      saveState();
-      renderAll();
-      document.getElementById('newBarEn').value = '';
-      document.getElementById('newBarHi').value = '';
-      document.getElementById('newBarContent').value = '';
-      showToast('Utility bar added!');
+    function updateBarTitle(id, field, val) {
+      const b = state.utilityBars.find(x => x.id === id);
+      if (b) { b[field] = val.trim(); saveState(); renderUtilityBars(); showToast('Bar updated!'); }
     }
 
     function addContentItem() {
       const type = document.getElementById('newItemType').value;
       const title = document.getElementById('newItemTitle').value.trim();
       const desc = document.getElementById('newItemDesc').value.trim();
-      if (!title) return showToast('Please enter a title!', 'error');
+      if (!title) return showToast('Enter title!', 'error');
       state[type].unshift({ id: type + '-' + Date.now(), title, desc });
-      saveState();
-      renderAll();
+      saveState(); renderAll();
       document.getElementById('newItemTitle').value = '';
       document.getElementById('newItemDesc').value = '';
-      showToast('New item added!');
+      showToast('Item added!');
     }
 
-    // Delete to Recycle Bin (Backup)
+    function addRateItem() {
+      const name = document.getElementById('newRateName').value.trim();
+      const category = document.getElementById('newRateCat').value;
+      const price = parseFloat(document.getElementById('newRatePrice').value);
+      const time = document.getElementById('newRateTime').value.trim() || 'Instant';
+      if (!name || isNaN(price)) return showToast('Enter valid service name & price!', 'error');
+      state.rateList.unshift({ id: 'rt-' + Date.now(), name, category, price, time });
+      saveState(); renderAll();
+      document.getElementById('newRateName').value = '';
+      document.getElementById('newRatePrice').value = '';
+      document.getElementById('newRateTime').value = '';
+      showToast('Rate list item added!');
+    }
+
     function deleteToTrash(source, id) {
       const idx = state[source].findIndex(i => i.id === id);
       if (idx === -1) return;
       const [removed] = state[source].splice(idx, 1);
-      state.recycleBin.unshift({
-        trashId: 'tr-' + Date.now(),
-        source,
-        item: removed,
-        deletedAt: new Date().toLocaleTimeString()
-      });
-      saveState();
-      renderAll();
-      showToast('Moved to Recycle Bin. 1-Click Restore available!', 'info');
+      state.recycleBin.unshift({ trashId: 'tr-' + Date.now(), source, item: removed });
+      saveState(); renderAll(); showToast('Moved to Recycle Bin!', 'info');
     }
 
     function restoreFromTrash(trashId) {
       const idx = state.recycleBin.findIndex(r => r.trashId === trashId);
       if (idx === -1) return;
       const [entry] = state.recycleBin.splice(idx, 1);
-      if (state[entry.source]) {
-        state[entry.source].unshift(entry.item);
-      }
-      saveState();
-      renderAll();
-      showToast('Item restored back to live website!');
+      if (state[entry.source]) state[entry.source].unshift(entry.item);
+      saveState(); renderAll(); showToast('Item restored!');
     }
 
     function emptyRecycleBin() {
-      state.recycleBin = [];
-      saveState();
-      renderAdminAll();
-      showToast('Recycle Bin emptied.', 'info');
+      state.recycleBin = []; saveState(); renderAdminAll(); showToast('Recycle Bin emptied.', 'info');
     }
 
     function downloadBackupJSON() {
@@ -1424,10 +1559,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `aradhya-csc-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = 'aradhya-digital-backup-' + new Date().toISOString().slice(0, 10) + '.json';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Full JSON Backup downloaded!');
+      showToast('JSON Backup downloaded!');
     }
 
     function restoreBackupJSON(event) {
@@ -1437,27 +1572,21 @@
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (parsed && parsed.header && parsed.utilityBars) {
-            state = parsed;
-            saveState();
-            renderAll();
-            showToast('Website restored from JSON Backup!');
-          } else {
-            showToast('Invalid backup file format!', 'error');
-          }
-        } catch (err) {
-          showToast('Error reading backup file!', 'error');
-        }
+          if (parsed && parsed.header) {
+            state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+            saveState(); renderAll(); showToast('Backup restored!');
+          } else showToast('Invalid JSON backup!', 'error');
+        } catch (err) { showToast('Error reading JSON file!', 'error'); }
       };
       reader.readAsText(file);
     }
 
-    // CHATBOT LOGIC
+    // ==================== BILINGUAL CHATBOT ====================
     let chatInitialized = false;
     function toggleChat(forceOpen, autoTopic) {
       const win = document.getElementById('chatWindow');
-      const shouldOpen = forceOpen === true ? true : forceOpen === false ? false : win.classList.contains('hidden');
-      if (shouldOpen) {
+      const open = forceOpen === true ? true : forceOpen === false ? false : win.classList.contains('hidden');
+      if (open) {
         win.classList.remove('hidden');
         if (!chatInitialized) {
           chatInitialized = true;
@@ -1466,52 +1595,48 @@
             : 'Hello! Welcome to Aradhya Digital Center. How can I help you today?');
         }
         if (autoTopic) sendQuickChat(autoTopic);
-      } else {
-        win.classList.add('hidden');
-      }
+      } else win.classList.add('hidden');
     }
 
     function appendUserMessage(text) {
       const box = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'flex justify-end';
-      div.innerHTML = `<div class="bg-[#ff6f00] text-white px-3 py-2 rounded-2xl rounded-br-sm max-w-[80%]">${text}</div>`;
-      box.appendChild(div);
+      box.innerHTML += `<div class="flex justify-end"><div class="bg-[#ff6f00] text-white px-3 py-2 rounded-2xl rounded-br-sm max-w-[80%]">${text}</div></div>`;
       box.scrollTop = box.scrollHeight;
     }
 
     function appendBotMessage(text) {
       const box = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'flex justify-start';
-      div.innerHTML = `<div class="bg-white border border-gray-200 text-gray-800 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[85%] shadow-sm">${text}</div>`;
-      box.appendChild(div);
+      box.innerHTML += `<div class="flex justify-start"><div class="bg-white border border-gray-200 text-gray-800 px-3 py-2 rounded-2xl rounded-bl-sm max-w-[85%] shadow-sm">${text}</div></div>`;
       box.scrollTop = box.scrollHeight;
     }
 
     function getBotReply(input) {
       const q = input.toLowerCase();
       if (q.includes('admission') || q.includes('form') || q.includes('एडमिशन')) {
-        return 'You can fill out the Student Admission Form in the "Student Services" tab and generate an A4 Print Preview immediately.';
+        return currentLang === 'hi'
+          ? '"छात्र एडमिशन फॉर्म" टैब में जाकर फॉर्म भरें और तुरंत A4 प्रिंट प्रीव्यू प्राप्त करें।'
+          : 'Open the "Student Admission Form" tile to fill out the form, save it, and generate an A4 print preview.';
       }
-      if (q.includes('doc') || q.includes('document') || q.includes('कागज')) {
-        return 'Required documents: Passport photo, previous marksheet, mobile number, and Aadhaar copy (bring directly to the center).';
+      if (q.includes('charge') || q.includes('rate') || q.includes('fee') || q.includes('शुल्क')) {
+        return currentLang === 'hi'
+          ? 'सभी सेवाओं के रेट देखने के लिए "सेवा शुल्क" (Service Charges) टैब खोलें।'
+          : 'Check the "Service Charges" tile to view and search our complete rate list.';
       }
-      if (q.includes('csc') || q.includes('pan') || q.includes('aeps') || q.includes('paynearby')) {
-        return 'We offer CSC / Jan Seva Kendra services, Income/Caste/Domicile certificates, PAN Card, Printing/Lamination, and PayNearby AePS banking.';
+      if (q.includes('bill') || q.includes('pos') || q.includes('stationery') || q.includes('cosmetic') || q.includes('mobile')) {
+        return 'Open "Billing Dashboard / POS" to bill Stationery, Cosmetic / Fancy, Mobile Accessories, and CSC Services separately.';
       }
-      if (q.includes('time') || q.includes('timing') || q.includes('address') || q.includes('समय') || q.includes('पता')) {
-        return `Address: ${state.header.subtitle}\nTiming: Monday–Sunday, 8:00 AM to 8:00 PM.`;
+      if (q.includes('time') || q.includes('timing') || q.includes('समय')) {
+        return 'Monday – Sunday: 8:00 AM to 8:00 PM.';
       }
-      if (q.includes('contact') || q.includes('phone') || q.includes('call') || q.includes('संपर्क')) {
-        return `Call us at: ${state.header.phone}`;
+      if (q.includes('location') || q.includes('address') || q.includes('पता')) {
+        return `${state.header.subtitle} | Phone: ${state.header.phone}`;
       }
-      return 'Thank you for your message! Click any quick button below or call us at ' + state.header.phone + ' for fast support.';
+      return `Call us at ${state.header.phone} or tap a quick button below for instant help.`;
     }
 
     function sendQuickChat(topic) {
       appendUserMessage(topic);
-      setTimeout(() => appendBotMessage(getBotReply(topic)), 300);
+      setTimeout(() => appendBotMessage(getBotReply(topic)), 250);
     }
 
     function handleChatSubmit(e) {
@@ -1521,10 +1646,10 @@
       if (!text) return;
       input.value = '';
       appendUserMessage(text);
-      setTimeout(() => appendBotMessage(getBotReply(text)), 350);
+      setTimeout(() => appendBotMessage(getBotReply(text)), 300);
     }
 
-    // Boot
+    // Boot Application
     renderAll();
   </script>
 </body>
